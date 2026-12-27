@@ -1,4 +1,5 @@
 -- title:  SUBSOLO 9
+-- author: GonzagaBrothers
 -- desc:   acao lateral estilo NES, sem musica, so ruidos
 -- script: lua
 -- saveid: subsolo9

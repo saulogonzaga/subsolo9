@@ -463,6 +463,18 @@ public class Build {
   }
   static void PutG(List<int> o, int v) { int c = 0; while (v >> (c + 1) > 0) c++; for (int i = 0; i < c; i++) o.Add(0); o.Add(1); for (int i = 0; i < c; i++) o.Add(v >> i & 1); }
   static readonly string PAL = "0000000a141c20305c3c68b07cb8e8f4f4f4581020b83028f07830f8d870103830286c5c78b09c30303c7c7c84ff00ff";
+  /* capa do cartucho: PNG de 240x136, cada ponto vai para a cor mais proxima da paleta */
+  public static string CoverFile = "";
+  static byte[] Cover(byte[] pal) {
+    var d = new byte[16320]; using (var b = new Bitmap(CoverFile)) {
+      if (b.Width != 240 || b.Height != 136) throw new Exception("a capa precisa ter 240x136 pontos");
+      for (int y = 0; y < 136; y++) for (int x = 0; x < 240; x++) {
+        var q = b.GetPixel(x, y); int best = 0, bd = int.MaxValue;
+        for (int i = 0; i < 16; i++) { int r = q.R - pal[i * 3], g = q.G - pal[i * 3 + 1], l = q.B - pal[i * 3 + 2], e = r * r + g * g + l * l; if (e < bd) { bd = e; best = i; } }
+        int n = y * 240 + x; d[n >> 1] |= (byte)(best << ((n & 1) * 4));
+      }
+    } return d;
+  }
   static void Chunk(List<byte> o, int type, int bank, byte[] d) { int n = d.Length; if (type != 5) while (n > 0 && d[n - 1] == 0) n--; o.Add((byte)(type | bank << 5)); o.Add((byte)n); o.Add((byte)(n >> 8)); o.Add(0); for (int i = 0; i < n; i++) o.Add(d[i]); }
   static string Hx(byte[] b, int o, int n, bool flip) { var s = new StringBuilder(); for (int i = 0; i < n; i++) { string h = b[o + i].ToString("x2"); s.Append(flip ? "" + h[1] + h[0] : h); } return s.ToString(); }
   static void Sect(StringBuilder s, string tag, byte[] d, int stride, bool flip) { s.Append("-- <" + tag + ">\n"); for (int i = 0; i * stride < d.Length; i++) { bool z = true; for (int k = 0; k < stride; k++) if (d[i * stride + k] != 0) z = false; if (!z) s.Append("-- " + i.ToString("000") + ":" + Hx(d, i * stride, stride, flip) + "\n"); } s.Append("-- </" + tag + ">\n\n"); }
@@ -509,9 +521,9 @@ public class Build {
     string code = src.Replace("--@DATA@", data.ToString()).Replace("--@EXTRA@", extra).Replace("\r", "");
     var cb = Encoding.ASCII.GetBytes(code); log.AppendLine("codigo: " + cb.Length + "/65535"); foreach (char ch in code) if (ch > 126) { log.AppendLine("AVISO: caractere nao ASCII"); break; }
     var pal = new byte[48]; for (int i = 0; i < 48; i++) pal[i] = Convert.ToByte(PAL.Substring(i * 2, 2), 16);
-    var o = new List<byte>(); Chunk(o, 1, 0, tilB); Chunk(o, 2, 0, sprB); Chunk(o, 4, 0, map); Chunk(o, 6, 0, flg); Chunk(o, 12, 0, pal); if (cb.Length <= 65535) Chunk(o, 5, 0, cb); else { var c1 = new byte[65000]; var c0 = new byte[cb.Length - 65000]; Array.Copy(cb, c1, 65000); Array.Copy(cb, 65000, c0, 0, c0.Length); Chunk(o, 5, 0, c0); Chunk(o, 5, 1, c1); log.AppendLine("AVISO: codigo dividido em dois bancos"); }
+    var o = new List<byte>(); Chunk(o, 1, 0, tilB); Chunk(o, 2, 0, sprB); Chunk(o, 4, 0, map); Chunk(o, 6, 0, flg); Chunk(o, 12, 0, pal); byte[] cov = CoverFile != "" ? Cover(pal) : null; if (cov != null) { Chunk(o, 18, 0, cov); log.AppendLine("capa: ok"); } if (cb.Length <= 65535) Chunk(o, 5, 0, cb); else { var c1 = new byte[65000]; var c0 = new byte[cb.Length - 65000]; Array.Copy(cb, c1, 65000); Array.Copy(cb, 65000, c0, 0, c0.Length); Chunk(o, 5, 0, c0); Chunk(o, 5, 1, c1); log.AppendLine("AVISO: codigo dividido em dois bancos"); }
     File.WriteAllBytes(Path.Combine(outDir, name + ".tic"), o.ToArray());
-    var s = new StringBuilder(code); s.Append("\n"); Sect(s, "TILES", tilB, 32, true); Sect(s, "SPRITES", sprB, 32, true); Sect(s, "MAP", map, 240, true); Sect(s, "FLAGS", flg, 256, true); Sect(s, "PALETTE", pal, 48, false);
+    var s = new StringBuilder(code); s.Append("\n"); Sect(s, "TILES", tilB, 32, true); Sect(s, "SPRITES", sprB, 32, true); Sect(s, "MAP", map, 240, true); Sect(s, "FLAGS", flg, 256, true); if (cov != null) Sect(s, "SCREEN", cov, 120, true); Sect(s, "PALETTE", pal, 48, false);
     File.WriteAllText(Path.Combine(outDir, name + ".lua"), s.ToString(), new UTF8Encoding(false));
     if (prev != "") {
       var sh = new Cv(240, 200); int px = 2, py = 2, rh = 0; foreach (var n in order) { var c = spr[n]; if (px + c.w > 238) { px = 2; py += rh + 2; rh = 0; } sh.Blit(c, px, py); px += c.w + 2; rh = Math.Max(rh, c.h); } Png(sh, Path.Combine(prev, "sprites.png"), 5);

@@ -6,4 +6,6 @@ Add-Type -Path (Join-Path $PSScriptRoot 'build.cs') -ReferencedAssemblies System
 $src = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'jogo.lua'))
 $ex = ''
 if ($Extra) { $ex = [IO.File]::ReadAllText($Extra) }
+$capa = Join-Path $PSScriptRoot 'capa.png'
+if (Test-Path $capa) { [Build]::CoverFile = $capa }
 [Build]::Run($src, $OutDir, $Preview, $ex, $Name)
