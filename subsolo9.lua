@@ -1,6 +1,6 @@
 -- title:  SUBSOLO 9
 -- author: GonzagaBrothers
--- desc:   acao lateral estilo NES, sem musica, so ruidos
+-- desc:   A dark NES-style run-and-gun where you fight your way down five underground sectors to destroy the machine at the core.
 -- script: lua
 -- saveid: subsolo9
 -- Setas: andar / abaixar   Z: pular   X: atirar   A: trocar arma
