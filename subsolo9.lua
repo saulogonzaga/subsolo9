@@ -224,7 +224,7 @@ function hit(i) return NW[i] and not PV[i] end
 function tf(px,py,b)
  local x,y=px//8,max(0,py//8)
  if x<0 or x>=L.w then return b==0 end
- if y>33 then return false end
+ if y>(L.rides[1] and 16 or 33) then return false end -- no elevador, abaixo da tela e sempre vazio: o mapa de la so guarda pecas do poco
  return fget(mget(x,y+L.y0),b)
 end
 function sol(x,y) return tf(x,y,0) end
