@@ -38,10 +38,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 34, gpu: swiftshader_indirect }
-          - { api: 34, gpu: swangle_indirect }
-          - { api: 35, gpu: swiftshader_indirect }
-          - { api: 30, gpu: swiftshader_indirect }
+          # os outros modos de video do emulador nao desenham o WebGL do motor
+          - { api: 34, gpu: swangle_indirect, modo: jogo }
+          # WebView antigo, de fabrica: deve pedir a atualizacao
+          - { api: 30, gpu: swiftshader_indirect, modo: antigo }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -60,7 +60,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu ${{ matrix.gpu }} -noaudio -no-boot-anim -no-snapshot
-          script: python3 android/teste.py
+          script: python3 android/teste.py ${{ matrix.modo }}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "telas-${{ matrix.api }}-${{ matrix.gpu }}", path: telas }
+        with: { name: "telas-${{ matrix.modo }}", path: telas }
