@@ -28,6 +28,10 @@ tasks.register('juntarJogo') {
     }
 }
 
+// Chave fixa: vem do segredo CHAVE_ANDROID do GitHub, no formato senha:chave-em-base64.
+// Sem ela, o APK sai com a assinatura de teste e nao instala por cima do oficial.
+def segredo = System.getenv('CHAVE_ANDROID')?.trim()
+
 android {
     namespace 'com.gonzagabrothers.subsolo9'
     compileSdk 35
@@ -35,8 +39,8 @@ android {
         applicationId 'com.gonzagabrothers.subsolo9'
         minSdk 26
         targetSdk 35
-        versionCode 2
-        versionName '1.1'
+        versionCode 3
+        versionName '1.1.1'
     }
     sourceSets.main {
         manifest.srcFile 'AndroidManifest.xml'
@@ -44,9 +48,23 @@ android {
         res.srcDirs = ['res']
         assets.srcDirs = ['web', pacote]
     }
+    if (segredo) {
+        def partes = segredo.split(':', 2)
+        def chave = layout.buildDirectory.file('chave/subsolo9.p12').get().asFile
+        chave.parentFile.mkdirs()
+        chave.bytes = partes[1].decodeBase64()
+        signingConfigs {
+            fixa {
+                storeFile chave
+                storeType 'PKCS12'
+                storePassword partes[0]
+                keyAlias 'subsolo9'
+                keyPassword partes[0]
+            }
+        }
+    }
     buildTypes {
-        // assinatura de teste: serve para instalar direto, nao para a Play Store
-        release { signingConfig signingConfigs.debug }
+        release { signingConfig segredo ? signingConfigs.fixa : signingConfigs.debug }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
