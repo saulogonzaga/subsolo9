@@ -105,5 +105,5 @@ time.sleep(3)
 volta = tela('6-voltou')
 confere(vermelho(volta) > 300, 'volta ao jogo depois de minimizar')
 confere(adb('shell', 'pidof', APP).strip() != '', 'app continua aberto')
-erros = [l for l in adb('logcat', '-d').splitlines() if 'FATAL EXCEPTION' in l or 'Uncaught' in l]
+erros = [l for l in adb('logcat', '-d', '-s', 'chromium:*', 'AndroidRuntime:*').splitlines() if 'FATAL EXCEPTION' in l or 'Uncaught' in l]
 confere(not erros, f'sem erros no registro {erros[:3]}')
