@@ -106,10 +106,15 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)limpa();aud
 toque.addEventListener('pointerup',()=>audio(true));
 
 function falha(t){$('erro').textContent=t;$('erro').style.display='flex'}
-var Module={canvas:$('canvas'),arguments:['subsolo9.tic'],print:s=>console.log(s),printErr:s=>console.warn(s),
+var Module={canvas:$('canvas'),arguments:['--skip','subsolo9.tic'],print:s=>console.log(s),printErr:s=>console.warn(s),
   onAbort:()=>falha('O jogo parou. Feche e abra de novo.')};
 if(!document.createElement('canvas').getContext('webgl2'))falha('Atualize o "Android System WebView" na Play Store para jogar.');
 </script>
 <script src="tic80.js" onerror="falha('Arquivo do jogo ausente.')"></script>
+<script>
+let qd=0;(function q(){qd++;requestAnimationFrame(q)})();
+for(const s of [5,15,30,50])setTimeout(()=>{const c=$('canvas'),g=c.getContext('webgl2');let r='';if(g){const x=g.getExtension('WEBGL_debug_renderer_info');r=(x&&g.getParameter(x.UNMASKED_RENDERER_WEBGL))+' erro='+g.getError()+' perdido='+g.isContextLost()}
+console.log('DIAG '+s+'s quadros='+qd+' canvas='+c.width+'x'+c.height+' dpr='+devicePixelRatio+' '+r+' audio='+(Module._saudio_context&&Module._saudio_context.state)+' '+navigator.userAgent)},s*1000);
+</script>
 </body>
 </html>
