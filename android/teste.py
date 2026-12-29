@@ -53,6 +53,12 @@ adb('shell', 'settings', 'put', 'secure', 'immersive_mode_confirmations', 'confi
 adb('install', '-r', glob.glob('apk/*.apk')[0])
 adb('shell', 'am', 'start', '-W', '-n', f'{APP}/.MainActivity')
 
+if 'antigo' in sys.argv:
+    time.sleep(20)
+    tela('1-aviso')
+    confere('FALHA: Atualize' in adb('logcat', '-d', '-s', 'chromium:*'), 'WebView antigo: pede a atualizacao')
+    sys.exit()
+
 for _ in range(20):
     time.sleep(3)
     titulo = tela('1-titulo', False)
@@ -82,9 +88,13 @@ for _ in range(12):
         break
 confere(vermelho(jogo) > 1500, 'fase aberta, com a barra de vida')
 
-toque(*direita, 1500)
+jogo = tela('3-jogo', False)
+time.sleep(3)
+parado = tela('3-parado', False)
+toque(*direita, 3000)
 andou = tela('4-andou')
-confere(mudou(jogo, andou) > .05, 'o direcional move o personagem')
+a, b = mudou(jogo, parado), mudou(parado, andou)
+confere(b > .02 and b > 2 * a, f'o direcional move o personagem (parado {a:.3f}, andando {b:.3f})')
 toque(*atirar, 600)
 tela('5-atirou')
 
