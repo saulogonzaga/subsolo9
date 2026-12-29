@@ -22,6 +22,7 @@ DF={
  pausa=45,     -- quadros minimos entre o ataque de um inimigo e o de outro
  tregua=true,  -- ninguem comeca a atirar enquanto voce atravessa um fosso, e o drone recua
  tdrone=190,   -- quadros entre os tiros do drone
+ baixo=100,    -- quadros do voo baixo do drone, um tiro sim, outro nao, ja contando a descida (0 desliga)
  vdrone=1.2,   -- velocidade dos tiros: drone, torreta e androide
  vtorre=1.35,
  vandro=1.6,
@@ -389,7 +390,9 @@ end
 function U.drone(e)
  if not e.on then if near(e,130) then e.on=true end else
   local op=DF.tregua and overpit() local o=op and 90 or 38+e.x0//8%4*15 local tx=max(e.x0-DF.coleira,min(e.x0+DF.coleira,P.x+(e.x>P.x and o or -o))) local a,m=op and .09 or .03,op and 1.5 or 1 e.vx=e.vx+max(-a,min(a,(tx-e.x)*(op and .01 or .002))) e.vx=max(-m,min(m,e.vx))
-  local ty=P.y-24-e.x0//8%3*9+sin(e.tm*.06)*9 e.vy=max(-.7,min(.7,(ty-e.y)*.04))
+  -- depois da hora do tiro ele desce ate a altura da arma do jogador; sobre um fosso, nao
+  local lo=not op and e.tm>125 and (e.tm-125+e.x0//8%2*DF.tdrone)%(DF.tdrone*2)<DF.baixo
+  local ty=lo and P.y+P.h-19+sin(e.tm*.06)*3 or P.y-24-e.x0//8%3*9+sin(e.tm*.06)*9 local s=lo and 1.1 or .7 e.vy=max(-s,min(s,(ty-e.y)*(lo and .06 or .04)))
   if mvx(e,e.vx) then e.vx=-e.vx end if e.vy~=0 then mvy(e,e.vy) end
   local k=e.tm%DF.tdrone if k==100 then e.go=onscr(e) and may() if e.go then FC=DF.pausa snd("lock",e.x) end end
   if op then e.go=false end if k==125 and e.go and onscr(e) then local x,y=aim(e.x+7,e.y+12,DF.vdrone) ebul(e.x+7,e.y+12,x,y) snd("eshot",e.x) end
