@@ -13,9 +13,11 @@ def adb(*a, bruto=False):
     return r.stdout if bruto else r.stdout.decode()
 
 
-def tela(nome):
+def tela(nome, mostra=True):
     im = Image.open(io.BytesIO(adb('exec-out', 'screencap', '-p', bruto=True))).convert('RGB')
     im.save(f'telas/{nome}.png')
+    if not mostra:
+        return im
     p = im.convert('L').resize((110, 30))
     print(f'--- {nome} {im.size}')
     for y in range(30):
@@ -42,20 +44,22 @@ def mudou(a, b):
 def confere(ok, texto):
     print(('OK    ' if ok else 'FALHA ') + texto, flush=True)
     if not ok:
-        print(adb('logcat', '-d', '-t', '300'))
+        print(adb('logcat', '-d', '-s', 'chromium:*', 'cr_*:*', 'AndroidRuntime:*', 'WebViewFactory:*')[-15000:])
         sys.exit(1)
 
 
+adb('logcat', '-G', '16M')
 adb('shell', 'settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed')
 adb('install', '-r', glob.glob('apk/*.apk')[0])
 adb('shell', 'am', 'start', '-W', '-n', f'{APP}/.MainActivity')
 
 for _ in range(20):
     time.sleep(3)
-    titulo = tela('1-titulo')
+    titulo = tela('1-titulo', False)
     claros = sum(titulo.convert('L').histogram()[150:])
     if titulo.size[0] > titulo.size[1] and claros > 20000:
         break
+titulo = tela('1-titulo')
 confere(titulo.size[0] > titulo.size[1], 'tela deitada')
 confere(claros > 20000, f'titulo desenhado ({claros} pontos claros)')
 
