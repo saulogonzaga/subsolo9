@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>SUBSOLO 9</title>
+<style>
+:root{--u:min(1vh,.56vw);--e:max(env(safe-area-inset-left),calc(var(--u)*2));--d:max(env(safe-area-inset-right),calc(var(--u)*2))}
+*{box-sizing:border-box;margin:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;touch-action:none;overscroll-behavior:none}
+#canvas{position:fixed;inset:0;margin:auto;width:min(100vw,177.78vh);height:min(100vh,56.25vw);display:block;image-rendering:pixelated;outline:0}
+#toque{position:fixed;inset:0;z-index:2;touch-action:none;font:700 calc(var(--u)*3.2)/1.15 monospace;color:#f4d35e}
+#toque.oculto .peca{visibility:hidden}
+.peca{position:absolute;pointer-events:none;background:rgba(20,22,28,.22);border:2px solid rgba(244,211,94,.42)}
+.peca.on{background:rgba(244,211,94,.45);border-color:#f4d35e;color:#111}
+#cruz{left:var(--e);bottom:calc(var(--u)*5);width:calc(var(--u)*38);height:calc(var(--u)*38);background:none;border:0}
+#cruz .peca{width:34%;height:34%}
+#d0{left:33%;top:0}#d1{left:33%;bottom:0}#d2{left:0;top:33%}#d3{right:0;top:33%}
+#cruz .peca:after{content:"";position:absolute;inset:28%;background:currentColor}
+#d0:after{clip-path:polygon(50% 0,100% 100%,0 100%)}#d1:after{clip-path:polygon(0 0,100% 0,50% 100%)}
+#d2:after{clip-path:polygon(0 50%,100% 0,100% 100%)}#d3:after{clip-path:polygon(0 0,100% 50%,0 100%)}
+.bt{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:calc(var(--u)*22);height:calc(var(--u)*22)}
+.bt b{font-size:calc(var(--u)*6.5);line-height:1}
+#b4{right:var(--d);bottom:calc(var(--u)*5)}
+#b5{right:var(--d);bottom:calc(var(--u)*29)}
+#b6{right:var(--d);bottom:calc(var(--u)*56);height:calc(var(--u)*14)}
+#erro{position:fixed;inset:0;z-index:3;display:none;align-items:center;justify-content:center;padding:8vw;background:#000;color:#f4d35e;font:16px/1.5 monospace;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="toque">
+  <div id="cruz" class="peca"><i id="d0" class="peca"></i><i id="d1" class="peca"></i><i id="d2" class="peca"></i><i id="d3" class="peca"></i></div>
+  <div id="b6" class="peca bt"><b>A</b>ARMA</div>
+  <div id="b5" class="peca bt"><b>X</b>ATIRAR</div>
+  <div id="b4" class="peca bt"><b>Z</b>PULAR</div>
+</div>
+<div id="erro"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), toque=$('toque');
+// indice do botao no TIC-80 -> tecla que o motor entende
+const TECLAS={0:['ArrowUp',38],1:['ArrowDown',40],2:['ArrowLeft',37],3:['ArrowRight',39],4:['KeyZ',90],5:['KeyX',88],6:['KeyA',65]};
+const PECAS={0:$('d0'),1:$('d1'),2:$('d2'),3:$('d3'),4:$('b4'),5:$('b5'),6:$('b6')};
+const MINIMO=50; // um toque rapido dura pelo menos 3 quadros
+const dedos=new Map(), ativo={}, desde={}, solta={};
+
+function tecla(i,baixo){
+  const [code,n]=TECLAS[i];
+  const e=new KeyboardEvent(baixo?'keydown':'keyup',{code,key:code.startsWith('Key')?code[3].toLowerCase():code,keyCode:n,which:n,bubbles:true,cancelable:true});
+  e.virtual=true;
+  window.dispatchEvent(e);
+  PECAS[i].classList.toggle('on',baixo);
+}
+function aperta(i){
+  clearTimeout(solta[i]); solta[i]=0;
+  if(!ativo[i]){ativo[i]=true;desde[i]=performance.now();tecla(i,true)}
+}
+function larga(i){
+  if(!ativo[i]||solta[i])return;
+  solta[i]=setTimeout(()=>{solta[i]=0;ativo[i]=false;tecla(i,false)},Math.max(0,MINIMO-(performance.now()-desde[i])));
+}
+function alvo(d){
+  const r=[];
+  if(d.cruz){
+    const c=$('cruz').getBoundingClientRect(), x=d.x-(c.left+c.width/2), y=d.y-(c.top+c.height/2), ax=Math.abs(x), ay=Math.abs(y);
+    if(Math.hypot(x,y)<c.width*.1)return r;
+    if(ax>ay*.45)r.push(x<0?2:3);
+    if(ay>ax*.8)r.push(y<0?0:1);
+    return r;
+  }
+  // o botao mais perto do dedo, com folga; na divisa entre X e Z valem os dois (pular atirando)
+  const folga=innerHeight*.05, longe=[4,5,6].map(i=>{
+    const c=PECAS[i].getBoundingClientRect();
+    return [Math.hypot(Math.max(c.left-d.x,0,d.x-c.right),Math.max(c.top-d.y,0,d.y-c.bottom)),i];
+  });
+  const [md,m]=longe.reduce((a,b)=>b[0]<a[0]?b:a);
+  if(md<innerHeight*.12)r.push(m);
+  if(m!==6&&longe[0][0]<folga&&longe[1][0]<folga)r.push(m===4?5:4);
+  return r;
+}
+function atualiza(){
+  const quer=new Set();
+  for(const d of dedos.values())for(const i of alvo(d))quer.add(i);
+  for(const i in TECLAS)quer.has(+i)?aperta(i):larga(i);
+}
+function limpa(){dedos.clear();atualiza()}
+toque.addEventListener('pointerdown',e=>{
+  e.preventDefault(); toque.classList.remove('oculto');
+  dedos.set(e.pointerId,{x:e.clientX,y:e.clientY,cruz:e.clientX<innerWidth/2}); atualiza();
+});
+toque.addEventListener('pointermove',e=>{const d=dedos.get(e.pointerId);if(d){d.x=e.clientX;d.y=e.clientY;atualiza()}});
+for(const n of ['pointerup','pointercancel'])toque.addEventListener(n,e=>{dedos.delete(e.pointerId);atualiza()});
+for(const n of ['touchstart','touchmove','touchend'])toque.addEventListener(n,e=>e.preventDefault(),{passive:false});
+addEventListener('contextmenu',e=>e.preventDefault());
+// teclado ou controle fisico: esconde os botoes ate o proximo toque
+addEventListener('keydown',e=>{if(!e.virtual)toque.classList.add('oculto')},true);
+addEventListener('gamepadconnected',()=>toque.classList.add('oculto'));
+
+function audio(liga){
+  const l=[Module._saudio_context,...((window.miniaudio&&miniaudio.devices)||[]).map(d=>d&&d.webaudio)];
+  for(const c of l)if(c)(liga?c.resume():c.suspend()).catch(()=>{});
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)limpa();audio(!document.hidden)});
+// o motor so religa o som em eventos do documento; os toques aqui nao chegam ate ele
+toque.addEventListener('pointerup',()=>audio(true));
+
+function falha(t){$('erro').textContent=t;$('erro').style.display='flex'}
+var Module={canvas:$('canvas'),arguments:['subsolo9.tic'],print:s=>console.log(s),printErr:s=>console.warn(s),
+  onAbort:()=>falha('O jogo parou. Feche e abra de novo.')};
+if(!document.createElement('canvas').getContext('webgl2'))falha('Atualize o "Android System WebView" na Play Store para jogar.');
+</script>
+<script src="tic80.js" onerror="falha('Arquivo do jogo ausente.')"></script>
+</body>
+</html>
