@@ -106,7 +106,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)limpa();aud
 toque.addEventListener('pointerup',()=>audio(true));
 
 function falha(t){$('erro').textContent=t;$('erro').style.display='flex'}
-var Module={canvas:$('canvas'),arguments:['--skip','subsolo9.tic'],print:s=>console.log(s),printErr:s=>console.warn(s),
+var Module={canvas:$('canvas'),arguments:['subsolo9.tic','--skip'] /* o cartucho vem primeiro: o motor so busca o argumento 1 */,print:s=>console.log(s),printErr:s=>console.warn(s),
   onAbort:()=>falha('O jogo parou. Feche e abra de novo.')};
 if(!document.createElement('canvas').getContext('webgl2'))falha('Atualize o "Android System WebView" na Play Store para jogar.');
 </script>
