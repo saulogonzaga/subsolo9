@@ -1,0 +1,58 @@
+import java.security.MessageDigest
+
+plugins { id 'com.android.application' version '8.7.3' }
+
+// Motor oficial do TIC-80 para web (licenca MIT), conferido pelo hash.
+def motor = 'https://tic80.com/js/v1.4.1/'
+def arquivos = [
+    'tic80.js'  : '5bb0d828995041d25edd0babd7da9d70a0d425ffc9fb6165419d3c12126903ea',
+    'tic80.wasm': 'ae0d66b245653ec3f26a038e1b06676f1265d9e05421144028d6107304a84c5a',
+]
+def pacote = layout.buildDirectory.dir('jogo').get().asFile
+
+tasks.register('juntarJogo') {
+    // o cartucho vem da raiz do repositorio: e sempre o mesmo do TIC-80
+    def cartucho = file('../subsolo9.tic')
+    inputs.file cartucho
+    inputs.property 'motor', arquivos
+    outputs.dir pacote
+    doLast {
+        pacote.mkdirs()
+        new File(pacote, 'subsolo9.tic').bytes = cartucho.bytes
+        arquivos.each { nome, esperado ->
+            def f = new File(pacote, nome)
+            def hash = { MessageDigest.getInstance('SHA-256').digest(f.bytes).encodeHex().toString() }
+            if (!f.exists() || hash() != esperado) f.bytes = new URL(motor + nome).bytes
+            if (hash() != esperado) { f.delete(); throw new GradleException("$nome mudou em $motor") }
+        }
+    }
+}
+
+android {
+    namespace 'com.gonzagabrothers.subsolo9'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.gonzagabrothers.subsolo9'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    sourceSets.main {
+        manifest.srcFile 'AndroidManifest.xml'
+        java.srcDirs = ['java']
+        res.srcDirs = ['res']
+        assets.srcDirs = ['web', pacote]
+    }
+    buildTypes {
+        // assinatura de teste: serve para instalar direto, nao para a Play Store
+        release { signingConfig signingConfigs.debug }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint { checkReleaseBuilds false }
+}
+
+tasks.named('preBuild') { dependsOn 'juntarJogo' }

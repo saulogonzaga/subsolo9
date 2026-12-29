@@ -1,0 +1,95 @@
+"""Instala o APK em um Android emulado, joga por toques e confere as telas."""
+import glob, io, os, subprocess, sys, time
+from PIL import Image, ImageChops
+
+APP = 'com.gonzagabrothers.subsolo9'
+os.makedirs('telas', exist_ok=True)
+
+
+def adb(*a, bruto=False):
+    r = subprocess.run(['adb', *a], capture_output=True, timeout=120)
+    if r.returncode:
+        sys.exit(f'adb {a}: {r.stderr.decode()}')
+    return r.stdout if bruto else r.stdout.decode()
+
+
+def tela(nome):
+    im = Image.open(io.BytesIO(adb('exec-out', 'screencap', '-p', bruto=True))).convert('RGB')
+    im.save(f'telas/{nome}.png')
+    p = im.convert('L').resize((110, 30))
+    print(f'--- {nome} {im.size}')
+    for y in range(30):
+        print(''.join(' .:-=+*#%@'[min(9, p.getpixel((x, y)) // 20)] for x in range(110)))
+    return im
+
+
+def toque(x, y, ms=120):
+    adb('shell', 'input', 'swipe', *map(str, (int(x), int(y), int(x), int(y), ms)))
+
+
+def vermelho(im):
+    # barra de vida, no alto da tela
+    w, h = im.size
+    t = im.crop((int(w * .15), 0, int(w * .5), int(h * .12)))
+    return sum(1 for r, g, b in t.getdata() if r > 130 and g < 90 and b < 110)
+
+
+def mudou(a, b):
+    d = ImageChops.difference(a, b).convert('L')
+    return sum(d.histogram()[40:]) / (a.size[0] * a.size[1])
+
+
+def confere(ok, texto):
+    print(('OK    ' if ok else 'FALHA ') + texto, flush=True)
+    if not ok:
+        print(adb('logcat', '-d', '-t', '300'))
+        sys.exit(1)
+
+
+adb('shell', 'settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed')
+adb('install', '-r', glob.glob('apk/*.apk')[0])
+adb('shell', 'am', 'start', '-W', '-n', f'{APP}/.MainActivity')
+
+for _ in range(20):
+    time.sleep(3)
+    titulo = tela('1-titulo')
+    claros = sum(titulo.convert('L').histogram()[150:])
+    if titulo.size[0] > titulo.size[1] and claros > 20000:
+        break
+confere(titulo.size[0] > titulo.size[1], 'tela deitada')
+confere(claros > 20000, f'titulo desenhado ({claros} pontos claros)')
+
+w, h = titulo.size
+u = h / 100
+pular = (w - 15 * u, h - 16 * u)
+atirar = (w - 15 * u, h - 40 * u)
+direita = (38 * u, h - 24 * u)
+
+toque(*pular)
+time.sleep(2)
+historia = tela('2-historia')
+confere(mudou(titulo, historia) > .05, 'PULAR sai do titulo')
+
+for _ in range(12):
+    toque(*pular)
+    time.sleep(2)
+    jogo = tela('3-jogo')
+    if vermelho(jogo) > 1500:
+        break
+confere(vermelho(jogo) > 1500, 'fase aberta, com a barra de vida')
+
+toque(*direita, 1500)
+andou = tela('4-andou')
+confere(mudou(jogo, andou) > .05, 'o direcional move o personagem')
+toque(*atirar, 600)
+tela('5-atirou')
+
+adb('shell', 'input', 'keyevent', 'KEYCODE_HOME')
+time.sleep(2)
+adb('shell', 'am', 'start', '-W', '-n', f'{APP}/.MainActivity')
+time.sleep(3)
+volta = tela('6-voltou')
+confere(vermelho(volta) > 300, 'volta ao jogo depois de minimizar')
+confere(adb('shell', 'pidof', APP).strip() != '', 'app continua aberto')
+erros = [l for l in adb('logcat', '-d').splitlines() if 'FATAL EXCEPTION' in l or 'Uncaught' in l]
+confere(not erros, f'sem erros no registro {erros[:3]}')
