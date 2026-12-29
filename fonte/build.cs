@@ -378,7 +378,7 @@ public class Build {
     var L = new Level(1, 200, "DRENAGEM"); var c = L.main; Far1(L.far);
     L.Room(0, 99, 3, 13); L.Fill(22, 23, 12, 13, 1); L.Fill(34, 39, 12, 13, 1); L.Fill(40, 45, 10, 13, 1); L.Fill(50, 60, 12, 13, 1); L.Plat(64, 11, 4); L.Plat(70, 8, 4);
     L.Room(42, 99, 20, 30); L.Room(46, 49, 14, 19); L.Room(84, 87, 14, 19); L.Room(100, 107, 3, 30); L.Plat(100, 17, 3); L.Plat(104, 24, 4);
-    L.Fill(54, 57, 29, 30, 1); L.Fill(66, 69, 28, 30, 1); L.Fill(78, 81, 29, 30, 1); L.water.Add(new[] { 42, 99, 238 });
+    L.Fill(54, 57, 29, 30, 1); L.Fill(66, 69, 28, 30, 1); L.Fill(78, 81, 29, 30, 1); L.Fill(100, 101, 29, 30, 1); L.water.Add(new[] { 42, 99, 238 });
     L.Room(108, 161, 20, 30); L.Acid(129, 132, 31, 33, 260); L.Fill(139, 148, 20, 24, 1);
     L.Room(150, 161, 3, 30); L.Plat(155, 28, 4); L.Plat(151, 25, 4); L.Plat(156, 22, 4); L.Plat(151, 19, 4); L.Plat(156, 16, 5); L.zones.Add(new[] { 150, 161 }); L.zones.Add(new[] { 100, 107 });
     L.Room(162, 199, 3, 13); L.Acid(176, 185, 14, 17, 132); L.Plat(178, 12, 3); L.Plat(182, 11, 3);
