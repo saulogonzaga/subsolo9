@@ -550,8 +550,10 @@ end
 ---------------------------------------------------------------- ELEVADOR
 -- cada descida e uma lista de grupos; cada item: tipo, x na tela, espera (quadros)
 RW={
- {{{"crawler",60,40},{"crawler",168,70}},{{"drone",40,40},{"junk",120,90},{"junk",70,150}},{{"sent",180,40}},{{"i_hp",112,30}},{{"turret",0,20},{"crawler",150,60},{"junk",100,120}},{{"guard",180,40}}},
- {{{"sent",46,40},{"crawler",170,90}},{{"turret",0,20},{"turret",1,140},{"junk",60,80},{"junk",150,130},{"junk",100,190}},{{"guard",170,40},{"drone",50,120}},{{"i_hp",112,30}},{{"crawler",60,40},{"crawler",110,70},{"crawler",170,100},{"junk",140,170}},{{"guard",46,40},{"sent",182,150}}},
+ {{{"crawler",60,40},{"crawler",168,70}},{{"drone",40,40},{"drone",190,100},{"junk",120,90},{"junk",70,150}},{{"sent",180,40}},{{"crawler",50,40},{"sent",176,90}},{{"i_hp",112,30}},
+  {{"turret",0,20},{"crawler",150,60},{"junk",100,120}},{{"crawler",60,40},{"turret",1,60},{"crawler",168,110},{"junk",130,150}},{{"i_hp",112,30}},{{"guard",180,40}},{{"guard",46,40},{"crawler",176,120}}},
+ {{{"sent",46,40},{"crawler",170,90}},{{"turret",0,20},{"turret",1,140},{"junk",60,80},{"junk",150,130},{"junk",100,190}},{{"guard",170,40},{"drone",50,120},{"drone",190,180}},{{"sent",46,40},{"sent",180,130}},{{"i_hp",112,30}},
+  {{"crawler",60,40},{"crawler",110,70},{"crawler",170,100},{"junk",140,170}},{{"guard",180,40},{"crawler",60,110},{"junk",90,170}},{{"i_hp",112,30}},{{"turret",0,20},{"sent",176,70},{"junk",120,130}},{{"guard",46,40},{"sent",182,150}}},
 }
 function blk(r,k) for x=0,29 do for y=0,16 do if not ((y==14 or y==15) and x>3 and x<26) then mset(r.x+x,y,mget(k*30+x,17+y)) end end end end
 function setrides()
@@ -579,7 +581,7 @@ function upride()
   if o.k<=0 then o.dead=true local t,x=o[1],r.x*8+o[2]
    if t=="turret" then local e=add(t,o[2]==0 and r.x*8+22 or r.x*8+203,142) e.wall=o[2]
    elseif t:sub(1,2)=="i_" then local e=add(t,x,14) if e then e.grav=true end
-   else local e=add(t,x,0) if t=="junk" then e.y=-16 elseif t=="drone" then e.y=14 e.on=true e.rd=true e.x0=(r.x*8+140)//96*96 else e.rd=true end end
+   else local e=add(t,x,0) if t=="junk" then e.y=-16 elseif t=="drone" then e.y=14 e.on=true e.rd=true e.x0=(r.x*8+140)//96*96+(o[2]>120 and 8 or 0) else e.rd=true end end
   end
  end sweep(r.q)
  if r.tot and r.y>=r.tot-.4 then r.st=3 blk(r,1) RD=nil SHK=10 snd("slam") MSG={"FIM DA DESCIDA",90} end
@@ -830,7 +832,7 @@ function scene()
  for _,r in ipairs(RS) do cables(r,cx) end
  -- esteiras em movimento
  if LN==2 then for _,r in ipairs{14,31} do local y=r*8-cy if y>-8 and y<136 then for i=0,30 do local tx=cx//8+i if tx<240 and fget(mget(tx,L.y0+r),2) then local x=tx*8-cx for j=0,1 do pix(x+(j*4-T//2)%8,y,5) end end end end end end
- if RD then for _,o in ipairs(RD.q) do if o.k<34 and o.k%8<5 and o[1]~="turret" then local x=o[2]+(o[1]=="junk" and 8 or 6) tri(x-4,15,x+4,15,x,20,o[1]=="junk" and 8 or 9) end end print(string.format("-%d M",(RD.i==1 and 180 or 420)+(RD.y or 0)//16),200,16,14,true,1,true) end
+ if RD then for _,o in ipairs(RD.q) do if o.k<34 and o.k%8<5 and o[1]~="turret" then local x=o[2]+(o[1]=="junk" and 8 or 6) tri(x-4,15,x+4,15,x,20,o[1]=="junk" and 8 or 9) end end print(string.format("-%d M",(RD.i==1 and 180 or 420)+(RD.y or 0)//32),200,16,14,true,1,true) end
  for pass=1,2 do for _,e in ipairs(ES) do if (pass==1)==(not e.foe) and e.x>CX-70 and e.x<CX+260 and e.y>CY-110 and e.y<CY+150 then
   local f=e.item and D.item or D[e.t]
   if f then if e.fl>0 then white(true) end f(e,floor(e.x)-cx,floor(e.y)-cy) if e.fl>0 then white(false) end end
