@@ -34,6 +34,14 @@ jobs:
     needs: apk
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 34, gpu: swiftshader_indirect }
+          - { api: 34, gpu: swangle_indirect }
+          - { api: 35, gpu: swiftshader_indirect }
+          - { api: 30, gpu: swiftshader_indirect }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -46,13 +54,13 @@ jobs:
       - run: pip install --break-system-packages pillow
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -noaudio -no-boot-anim -no-snapshot
           script: python3 android/teste.py
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: telas-do-teste, path: telas }
+        with: { name: "telas-${{ matrix.api }}-${{ matrix.gpu }}", path: telas }
