@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- o 9 em blocos da capa, com as faixas de perigo -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#1A1C2C"
+        android:pathData="M0,0h108v22h-108z M0,86h108v22h-108z" />
+    <path android:fillColor="#F4D35E"
+        android:pathData="M8,22l12,-22h12l-12,22z M32,22l12,-22h12l-12,22z M56,22l12,-22h12l-12,22z M80,22l12,-22h12l-12,22z M8,108l12,-22h12l-12,22z M32,108l12,-22h12l-12,22z M56,108l12,-22h12l-12,22z M80,108l12,-22h12l-12,22z" />
+    <path android:fillColor="#1A1C2C" android:fillType="evenOdd"
+        android:pathData="M42,29h24v5h6v40h-6v5h-24v-5h-6v-7h11v4h14v-11h-19v-5h-6v-21h6z M47,38v13h14v-13z" />
+</vector>
