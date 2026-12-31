@@ -28,6 +28,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;touch-action:no
 #b4{right:var(--d);bottom:calc(var(--u)*5)}
 #b5{right:var(--d);bottom:calc(var(--u)*29)}
 #b6{right:var(--d);bottom:calc(var(--u)*56);height:calc(var(--u)*14)}
+#pausa{position:fixed;inset:0;z-index:1;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.72);color:#f4d35e;font:400 calc(var(--u)*5)/1.4 Geo,monospace;text-align:center}
+#pausa.on{display:flex}#pausa b{font-size:calc(var(--u)*15);font-weight:400;line-height:1.1}
 #erro{position:fixed;top:0;left:0;width:100%;height:100%;z-index:3;display:none;align-items:center;justify-content:center;padding:8vw;background:#000;color:#f4d35e;font:20px/1.4 Geo,monospace;text-align:center}
 </style>
 </head>
@@ -40,6 +42,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;touch-action:no
   <div id="b5" class="peca bt"><b>X</b>ATIRAR</div>
   <div id="b4" class="peca bt"><b>Z</b>PULAR</div>
 </div>
+<div id="pausa"><b>PAUSA</b>TOQUE NA TELA OU APERTE START</div>
 <div id="erro"></div>
 <script>
 'use strict';
@@ -94,6 +97,7 @@ function atualiza(){
 function limpa(){dedos.clear();atualiza()}
 toque.addEventListener('pointerdown',e=>{
   e.preventDefault(); toque.classList.remove('oculto');
+  if(HD.pausado){HD.pausa(false);return}
   dedos.set(e.pointerId,{x:e.clientX,y:e.clientY,cruz:e.clientX<innerWidth/2}); atualiza();
 });
 toque.addEventListener('pointermove',e=>{const d=dedos.get(e.pointerId);if(d){d.x=e.clientX;d.y=e.clientY;atualiza()}});
@@ -102,10 +106,17 @@ for(const n of ['touchstart','touchmove','touchend'])toque.addEventListener(n,e=
 addEventListener('contextmenu',e=>e.preventDefault());
 // teclado ou controle fisico: esconde os botoes ate o proximo toque
 addEventListener('keydown',e=>{if(!e.virtual)toque.classList.add('oculto')},true);
+// Esc abriria o menu do motor, que nao aparece na HD: quem pausa e o app
+for(const n of ['keydown','keyup'])addEventListener(n,e=>{
+  const esc=e.code==='Escape'||e.key==='Escape'; if(!esc&&(!HD.pausado||e.virtual||n==='keyup'))return;
+  e.preventDefault(); e.stopImmediatePropagation(); if(n==='keydown'&&!e.repeat)HD.pausa(esc&&!HD.pausado);
+},true);
+addEventListener('pausa',e=>{if(e.detail)limpa();$('pausa').classList.toggle('on',e.detail);if(window.Module)audio(!e.detail)});
 addEventListener('gamepadconnected',()=>toque.classList.add('oculto'));
 
 function audio(liga){
   const l=[Module._saudio_context,...((window.miniaudio&&miniaudio.devices)||[]).map(d=>d&&d.webaudio)];
+  liga=liga&&!HD.pausado;
   for(const c of l)if(c)(liga?c.resume():c.suspend()).catch(()=>{});
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)limpa();audio(!document.hidden)});

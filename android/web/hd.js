@@ -253,13 +253,15 @@ function interfaceHD(){
 // ------------------------------------------------ ligacao com o motor
 function memoria(){ return typeof HEAPU8!=='undefined'?HEAPU8:window.Module&&Module.HEAPU8 }
 function acha(h){ // a memoria do TIC-80 fica em algum ponto da memoria do motor; a assinatura diz onde
-  for(let i=h.indexOf(0x53);i>=0&&i<h.length-0x18000;i=h.indexOf(0x53,i+1)){ let k=1; while(k<8&&h[i+k]===MAGIA[k])k++; if(k===8)return i } return -1;
+  // o motor pode guardar uma copia antiga do jogo: se a imagem estava parada numa, passa para a seguinte
+  const l=[]; for(let i=h.indexOf(0x53);i>=0&&i<h.length-0x18000;i=h.indexOf(0x53,i+1)){ let k=1; while(k<8&&h[i+k]===MAGIA[k])k++; if(k===8)l.push(i) }
+  const r=l.find(i=>i>presa)??l[0]??-1; presa=-1; return r;
 }
 function desenha(m){ quadro=m[8]|m[9]<<8|m[10]<<16; monta(m); pinta(); interfaceHD() }
 // O motor mede o tempo por conta propria e, com qualquer variacao da tela, anda 0 ou 2 passos em vez de 1: e isso que
 // se ve como quadro pulado. Aqui a tela marca o compasso e o motor recebe um relogio que anda sempre 1/60 s.
 const PASSO=1000/60, CURTO=16, agoraReal=performance.now.bind(performance), pedeTela=window.requestAnimationFrame.bind(window);
-let fila=[], relogio=0, dentro=false, sobra=0, ultima=0;
+let presa=-1, pausado=false, start=false, fila=[], relogio=0, dentro=false, sobra=0, ultima=0;
 let desenhados=0,desde=0,lento=0,parado=0,pulos=0,cansaco=0;
 const gasto={jogo:[0,0,0],tela:[0,0,0]}; // soma, maior e vezes, em ms: mostra no registro o que pesa
 function conta(g,t){ t=agoraReal()-t; g[0]+=t; if(t>g[1])g[1]=t; g[2]++ }
@@ -269,8 +271,14 @@ const lido=()=>{ const h=memoria(); return ram<0||!h?-1:h[ram+8]|h[ram+9]<<8|h[r
 function umPasso(){ // um passo do jogo, nem mais nem menos: o relogio anda um pouco menos que 1/60 s e completa se faltar
   const q=lido(); chama(CURTO); if(q>=0)for(let i=0;i<6&&lido()===q;i++)chama(1);
 }
+// Pausa propria: o menu do motor ficaria invisivel atras da cena. O Start do controle nunca chega ao motor.
+const controles=navigator.getGamepads?navigator.getGamepads.bind(navigator):()=>[], MENU=[8,9,16];
+function semMenu(){ return Array.from(controles(),c=>c&&{id:c.id,index:c.index,connected:c.connected,timestamp:c.timestamp,mapping:c.mapping,axes:c.axes,
+  buttons:c.buttons.map((b,i)=>MENU.includes(i)?{pressed:false,touched:false,value:0}:b)}) }
+function pausa(v){ if(v===pausado)return; pausado=v; sobra=desde=0; dispatchEvent(new CustomEvent('pausa',{detail:v})) }
+function vePausa(){ let b=false; for(const c of controles())if(c&&c.buttons[9]&&c.buttons[9].pressed)b=true; if(b&&!start)pausa(!pausado); start=b }
 function compasso(t){
-  pedeTela(compasso); let d=ultima?t-ultima:PASSO; ultima=t; if(d<=0)return;
+  pedeTela(compasso); let d=ultima?t-ultima:PASSO; ultima=t; vePausa(); if(d<=0||pausado)return;
   if(d>1500){d=PASSO;sobra=0;desde=0}                                 // voltou de uma pausa
   const n=Math.round(d/(PASSO/2)); if(n&&Math.abs(d-n*PASSO/2)<1.6)d=n*PASSO/2; // 60 e 120 Hz: encaixa certinho
   sobra=Math.min(sobra+d,PASSO*4); let k=0; while(sobra>=PASSO-.01&&k<3){sobra-=PASSO;const a=agoraReal();umPasso();conta(gasto.jogo,a);k++}
@@ -278,13 +286,13 @@ function compasso(t){
 }
 function liga(){
   relogio=agoraReal(); performance.now=()=>dentro?relogio:agoraReal();
-  window.requestAnimationFrame=f=>{fila.push(f);return fila.length}; pedeTela(compasso);
+  window.requestAnimationFrame=f=>{fila.push(f);return fila.length}; navigator.getGamepads=semMenu; pedeTela(compasso);
 }
 function volta(agora){
   if(gl.isContextLost())return; const h=memoria(); if(!h)return;
   if(ram<0||h[ram]!==0x53||h[ram+4]!==0xA7){ if(++procura%15)return; ram=acha(h); if(ram<0)return }
   const m=h.subarray(ram,ram+0x18000), q=m[8]|m[9]<<8|m[10]<<16;
-  if(q===quadro){ if(++parado>90){parado=0;ram=-1} return } parado=0; const antes=agoraReal(); desenha(m); conta(gasto.tela,antes);
+  if(q===quadro){ if(++parado>90){parado=0;presa=ram;ram=-1} return } parado=0; const antes=agoraReal(); desenha(m); conta(gasto.tela,antes);
   // conta os quadros mostrados a cada segundo e meio; se faltam muitos, baixa a resolucao da cena
   if(!desde){desde=agora;desenhados=pulos=0;zera();return} desenhados++; const d=agora-desde; if(d<1500)return;
   const qps=desenhados*1000/d, pl=pulos; desde=agora; desenhados=pulos=0;
@@ -307,5 +315,5 @@ function inicia(cena,textosEl){
   cena.addEventListener('webglcontextlost',e=>e.preventDefault()); cena.addEventListener('webglcontextrestored',()=>{alvo={};cria();qualidade(Q)});
   return true;
 }
-return {inicia,liga,cala,desenha,qualidade,get estado(){return est},get nivel(){return Q},get quadro(){return quadro}};
+return {inicia,liga,cala,desenha,qualidade,pausa,get pausado(){return pausado},get estado(){return est},get nivel(){return Q},get quadro(){return quadro}};
 })();

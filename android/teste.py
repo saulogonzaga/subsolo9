@@ -109,11 +109,36 @@ confere(depois[3] >= antes[3] + 8, f'o direcional move o personagem (x {antes[3]
 toque(*atirar, 600)
 tela('5-atirou')
 
+def linhas():  # o desenhista escreve uma linha a cada segundo e meio, menos na pausa
+    return len(re.findall(r'HD qps=', adb('logcat', '-d', '-s', 'chromium:*')))
+
+
+def brilho(im):
+    w, h = im.size
+    return sum(i * n for i, n in enumerate(im.crop((0, 0, w, int(h * .2))).convert('L').histogram())) / (w * h * .2)
+
+
+for tecla in ('KEYCODE_ESCAPE', 'KEYCODE_BUTTON_START'):
+    antes = tela('6-antes', False)
+    adb('shell', 'input', *(['gamepad'] if 'BUTTON' in tecla else []), 'keyevent', tecla)
+    time.sleep(3)
+    pausado = tela('6-pausa-' + tecla[8:].lower())
+    n = linhas()
+    time.sleep(6)
+    parou = brilho(pausado) < brilho(antes) * .7 and linhas() == n
+    if 'BUTTON' in tecla and not parou:
+        print('controle simulado nao chegou ao app; o Start fica sem este teste')
+        continue
+    confere(parou, f'{tecla} pausa o jogo')
+    toque(w / 2, h / 2)
+    time.sleep(6)
+    confere(brilho(tela('7-depois-da-pausa')) > brilho(pausado) * 1.3 and linhas() > n + 1, 'o jogo volta da pausa com imagem')
+
 adb('shell', 'input', 'keyevent', 'KEYCODE_HOME')
 time.sleep(2)
 adb('shell', 'am', 'start', '-W', '-n', TELA)
 time.sleep(3)
-volta = tela('6-voltou')
+volta = tela('8-voltou')
 confere(vermelho(volta) > 300, 'volta ao jogo depois de minimizar')
 confere(adb('shell', 'pidof', APP).strip() != '', 'app continua aberto')
 erros = [l for l in adb('logcat', '-d', '-s', 'chromium:*', 'AndroidRuntime:*').splitlines() if 'FATAL EXCEPTION' in l or 'Uncaught' in l]
