@@ -47,7 +47,7 @@ const $=id=>document.getElementById(id), toque=$('toque');
 const TECLAS={0:['ArrowUp',38],1:['ArrowDown',40],2:['ArrowLeft',37],3:['ArrowRight',39],4:['KeyZ',90],5:['KeyX',88],6:['KeyA',65]};
 const PECAS={0:$('d0'),1:$('d1'),2:$('d2'),3:$('d3'),4:$('b4'),5:$('b5'),6:$('b6')};
 const MINIMO=50; // um toque rapido dura pelo menos 3 quadros
-const dedos=new Map(), ativo={}, desde={}, solta={};
+const dedos=new Map(), ativo={}, desde={}, solta={}, visto={};
 
 function tecla(i,baixo){
   const [code,n]=TECLAS[i];
@@ -58,11 +58,13 @@ function tecla(i,baixo){
 }
 function aperta(i){
   clearTimeout(solta[i]); solta[i]=0;
-  if(!ativo[i]){ativo[i]=true;desde[i]=performance.now();tecla(i,true)}
+  if(!ativo[i]){ativo[i]=true;desde[i]=performance.now();visto[i]=HD.quadro;tecla(i,true)}
 }
 function larga(i){
   if(!ativo[i]||solta[i])return;
-  solta[i]=setTimeout(()=>{solta[i]=0;ativo[i]=false;tecla(i,false)},Math.max(0,MINIMO-(performance.now()-desde[i])));
+  // em aparelho lento, o toque espera o jogo passar por dois quadros para nao se perder
+  const fim=()=>{ if(HD.quadro<visto[i]+2&&performance.now()-desde[i]<1500){solta[i]=setTimeout(fim,16);return} solta[i]=0;ativo[i]=false;tecla(i,false) };
+  solta[i]=setTimeout(fim,Math.max(0,MINIMO-(performance.now()-desde[i])));
 }
 function alvo(d){
   const r=[];

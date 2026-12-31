@@ -154,7 +154,7 @@ function passo(nome,para,tex,uni){
 }
 function borra(de,aux,para,s){ passo('borra',aux,{t:de},u=>{gl.uniform2f(u.d,1/aux.w,0);gl.uniform1f(u.s,s)}); passo('borra',para,{t:aux},u=>{gl.uniform2f(u.d,0,1/para.h);gl.uniform1f(u.s,s)}) }
 
-const NIVEIS=[5,4,3,2.25];
+const NIVEIS=[5,4,3,2,1.5]; // pontos por pixel do jogo; os dois ultimos dispensam a camada de 1920
 function cria(){
   gl.disable(gl.BLEND); meio=!!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float'));
   vao=gl.createVertexArray(); gl.bindVertexArray(vao); for(const k in FS)prog[k]=programa(k);
@@ -167,10 +167,10 @@ function qualidade(q){ Q=Math.max(0,Math.min(NIVEIS.length-1,q)); if(alvo.s){gl.
 function pinta(){
   const a=alvo,esc=meio?1:.25,joga=est.modo===3||est.modo===4;
   gl.bindTexture(gl.TEXTURE_2D,a.i1.t); gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,W,H,gl.RGBA,gl.UNSIGNED_BYTE,base);
-  passo('dobra',a.i2,{t:a.i1}); passo('dobra',a.i4,{t:a.i2}); passo('dobra',a.i8,{t:a.i4});
+  passo('dobra',a.i2,{t:a.i1}); passo('dobra',a.i4,{t:a.i2}); const fina=NIVEIS[Q]>2; if(fina)passo('dobra',a.i8,{t:a.i4});
   passo('altura',a.h2,{t:a.i4},u=>gl.uniform1f(u.esc,esc)); borra(a.h2,a.h1,a.h2,2);
   passo('corpo',a.c2,{t:a.i2}); borra(a.c2,a.c1,a.c2,3.4);
-  passo('cena',a.s,{t:a.i8,alt:a.h2,crp:a.c2},u=>{ gl.uniform1i(u.n,joga?est.n:0); gl.uniform4fv(u.la,luzA); gl.uniform4fv(u.lb,luzB); gl.uniform1fv(u.ras,raios);
+  passo('cena',a.s,{t:fina?a.i8:a.i4,alt:a.h2,crp:a.c2},u=>{ gl.uniform1i(u.n,joga?est.n:0); gl.uniform4fv(u.la,luzA); gl.uniform4fv(u.lb,luzB); gl.uniform1fv(u.ras,raios);
     gl.uniform4f(u.fei,est.fx+(est.vira?-4:4)+.5,est.fy+.5,est.vira?-1:1,est.vivo); gl.uniform2f(u.tam,a.s.w,a.s.h); gl.uniform1f(u.esc,esc); gl.uniform1f(u.escuro,joga?1:0) });
   passo('emite',a.e0,{t:a.i4}); borra(a.e0,a.e1,a.e2,2.2);
   passo('copia',a.f0,{t:a.e0}); borra(a.f0,a.f1,a.f2,3.2); passo('copia',a.g0,{t:a.f0}); borra(a.g0,a.g1,a.g2,4); passo('copia',a.k0,{t:a.g0}); borra(a.k0,a.k1,a.k2,5);
@@ -206,7 +206,7 @@ function acha(h){ // a memoria do TIC-80 fica em algum ponto da memoria do motor
   for(let i=h.indexOf(0x53);i>=0&&i<h.length-0x18000;i=h.indexOf(0x53,i+1)){ let k=1; while(k<8&&h[i+k]===MAGIA[k])k++; if(k===8)return i } return -1;
 }
 function desenha(m){ quadro=m[8]|m[9]<<8|m[10]<<16; monta(m); pinta(); interfaceHD() }
-let antes=0,media=16.7,conta=0,parado=0,medidor;
+let antes=0,marca=0,ultimo=0,lento=0,parado=0,medidor;
 function volta(agora){
   requestAnimationFrame(volta); if(gl.isContextLost())return;
   const h=memoria(); if(!h)return;
@@ -214,7 +214,11 @@ function volta(agora){
   const m=h.subarray(ram,ram+0x18000), q=m[8]|m[9]<<8|m[10]<<16;
   if(q===quadro){ if(++parado>90){parado=0;ram=-1} return } parado=0; desenha(m);
   // se o aparelho nao acompanha, baixa a resolucao interna
-  const d=agora-antes; antes=agora; if(d>0&&d<200){ media+=(d-media)*.03; if(++conta>150){ if(media>19.5&&Q<NIVEIS.length-1){qualidade(Q+1);media=16.7} conta=0 } if(conta%30===0&&medidor)medidor.textContent=Math.round(1000/media)+' qps · HD '+(NIVEIS.length-Q) }
+  // conta os quadros do jogo em janelas de um segundo e meio; pausas nao valem
+  if(agora-ultimo>1000||q<marca)antes=0; ultimo=agora; if(!antes){antes=agora;marca=q;return}
+  const d=agora-antes; if(d<1500)return; const qps=(q-marca)*1000/d; antes=agora; marca=q;
+  if(qps<52){ if(++lento>1||qps<30){ lento=0; if(Q<NIVEIS.length-1)qualidade(Q+(qps<30?2:1)) } } else lento=0;
+  if(medidor)medidor.textContent=Math.round(qps)+' qps · HD '+(NIVEIS.length-Q);
 }
 function tamanho(){ const r=gl.canvas.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,1920/Math.max(1,r.width)); for(const c of [gl.canvas,ui]){c.width=Math.max(1,Math.round(r.width*d));c.height=Math.max(1,Math.round(r.height*d))} uiAntes='' }
 function inicia(cena,textosEl,med){
@@ -223,5 +227,5 @@ function inicia(cena,textosEl,med){
   cena.addEventListener('webglcontextlost',e=>e.preventDefault()); cena.addEventListener('webglcontextrestored',()=>{alvo={};cria()});
   return true;
 }
-return {inicia,liga:()=>requestAnimationFrame(volta),desenha,qualidade,get estado(){return est},get nivel(){return Q}};
+return {inicia,liga:()=>requestAnimationFrame(volta),desenha,qualidade,get estado(){return est},get nivel(){return Q},get quadro(){return quadro}};
 })();
