@@ -247,6 +247,10 @@ function desenha(m){ quadro=m[8]|m[9]<<8|m[10]<<16; monta(m); pinta(); interface
 const PASSO=1000/60, CURTO=16, agoraReal=performance.now.bind(performance), pedeTela=window.requestAnimationFrame.bind(window);
 let fila=[], relogio=0, dentro=false, sobra=0, ultima=0;
 let desenhados=0,desde=0,lento=0,parado=0,medidor,pulos=0,cansaco=0;
+let ritmo=1,passos=0;                 // passos do jogo por quadro mostrado: 1 = 60 quadros, 2 = 30
+const gasto={jogo:[0,0,0],tela:[0,0,0]}; // soma, maior e vezes, em ms: mostra no rodape o que pesa
+function conta(g,t){ t=agoraReal()-t; g[0]+=t; if(t>g[1])g[1]=t; g[2]++ }
+const media=g=>(g[0]/Math.max(1,g[2])).toFixed(0)+'/'+g[1].toFixed(0), zera=()=>{for(const k in gasto)gasto[k].fill(0)};
 function chama(ms){ const f=fila; fila=[]; relogio+=ms; dentro=true; try{for(const g of f)g(relogio)}finally{dentro=false} }
 const lido=()=>{ const h=memoria(); return ram<0||!h?-1:h[ram+8]|h[ram+9]<<8|h[ram+10]<<16 };
 function umPasso(){ // um passo do jogo, nem mais nem menos: o relogio anda um pouco menos que 1/60 s e completa se faltar
@@ -256,8 +260,8 @@ function compasso(t){
   pedeTela(compasso); let d=ultima?t-ultima:PASSO; ultima=t; if(d<=0)return;
   if(d>1500){d=PASSO;sobra=0;desde=0}                                 // voltou de uma pausa
   const n=Math.round(d/(PASSO/2)); if(n&&Math.abs(d-n*PASSO/2)<1.6)d=n*PASSO/2; // 60 e 120 Hz: encaixa certinho
-  sobra=Math.min(sobra+d,PASSO*4); let k=0; while(sobra>=PASSO-.01&&k<3){sobra-=PASSO;umPasso();k++}
-  if(k>1)pulos+=k-1; if(k)volta(t);
+  sobra=Math.min(sobra+d,PASSO*4); let k=0; while(sobra>=PASSO-.01&&k<3){sobra-=PASSO;const a=agoraReal();umPasso();conta(gasto.jogo,a);k++}
+  passos+=k; if(passos<ritmo)return; pulos+=passos-ritmo; passos=0; volta(t);
 }
 function liga(){
   relogio=agoraReal(); performance.now=()=>dentro?relogio:agoraReal();
@@ -267,25 +271,30 @@ function volta(agora){
   if(gl.isContextLost())return; const h=memoria(); if(!h)return;
   if(ram<0||h[ram]!==0x53||h[ram+4]!==0xA7){ if(++procura%15)return; ram=acha(h); if(ram<0)return }
   const m=h.subarray(ram,ram+0x18000), q=m[8]|m[9]<<8|m[10]<<16;
-  if(q===quadro){ if(++parado>90){parado=0;ram=-1} return } parado=0; desenha(m);
+  if(q===quadro){ if(++parado>90){parado=0;ram=-1} return } parado=0; const antes=agoraReal(); desenha(m); conta(gasto.tela,antes);
   // conta os quadros mostrados a cada segundo e meio; se faltam muitos, baixa a resolucao da cena
-  if(!desde){desde=agora;desenhados=pulos=0;return} desenhados++; const d=agora-desde; if(d<1500)return;
+  if(!desde){desde=agora;desenhados=pulos=0;zera();return} desenhados++; const d=agora-desde; if(d<1500)return;
   const qps=desenhados*1000/d, pl=pulos; desde=agora; desenhados=pulos=0;
-  if(qps<54){ if(++lento>1||qps<30){ lento=0; if(Q<NIVEIS.length-1)qualidade(Q+1) } } else lento=0;
+  if(qps<54/ritmo){ if(++lento>1||qps<30/ritmo){ lento=0; if(Q<NIVEIS.length-1)qualidade(Q+1) } } else lento=0;
   // quase 60, mas pulando sempre: troca um pouco de nitidez por folga, uma vez so
   cansaco=pl?cansaco+1:Math.max(0,cansaco-1); if(cansaco>4&&Q===0){cansaco=0;qualidade(1)}
-  if(medidor)medidor.textContent=Math.round(qps)+' qps · '+pl+(pl===1?' pulo':' pulos')+' · HD '+(NIVEIS.length-Q);
-  console.log(`HD qps=${Math.round(qps)} pulos=${pl} nivel=${NIVEIS.length-Q} setor=${est.setor} x=${est.x} vida=${est.vida}`); // o teste do APK le esta linha
+  if(medidor)medidor.textContent=Math.round(qps)+' qps · '+pl+(pl===1?' pulo':' pulos')+' · HD '+(NIVEIS.length-Q)+' · jogo '+media(gasto.jogo)+' · tela '+media(gasto.tela)+' ms · toque: '+(ritmo>1?60:30);
+  console.log(`HD qps=${Math.round(qps)} pulos=${pl} nivel=${NIVEIS.length-Q} setor=${est.setor} x=${est.x} vida=${est.vida} jogo=${media(gasto.jogo)} tela=${media(gasto.tela)}`); zera(); // o teste do APK le esta linha
 }
+function troca(r){ ritmo=r; passos=0; desde=0; lento=cansaco=0; qualidade(0); try{localStorage.setItem('hd-ritmo',r)}catch(e){} if(medidor)medidor.textContent=60/r+' quadros por segundo' }
+// O motor continua achando que desenha, mas nada chega a placa de video: a imagem dele nunca aparece.
+function cala(tela){ const abre=tela.getContext.bind(tela); tela.getContext=(...a)=>{ const g=abre(...a), nada=()=>{};
+  if(g)for(const k of ['clear','clearBufferfv','clearBufferfi','clearBufferiv','clearBufferuiv','drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced','texSubImage2D','blitFramebuffer'])g[k]=nada; return g } }
 function tamanho(){ const r=gl.canvas.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,1440/Math.max(1,r.width)), w=Math.max(1,Math.round(r.width*d));
   ui.width=w; ui.height=Math.max(1,Math.round(r.height*d)); barra.width=w; barra.height=Math.max(1,Math.round(w*TIRA/W));
   barra.style.cssText+=`;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.width*TIRA/W}px`; uiAntes=''; barraAntes=[] }
 function inicia(cena,textosEl,med){
   barra=document.createElement('canvas'); barra.style.cssText='position:fixed;pointer-events:none;display:none'; textosEl.after(barra); cb=barra.getContext('2d');
   gl=cena.getContext('webgl2',{alpha:false,antialias:false,depth:false,powerPreference:'high-performance'}); if(!gl)return false;
-  ui=textosEl; ctx=ui.getContext('2d'); medidor=med; cria(); qualidade(0); tamanho(); addEventListener('resize',tamanho);
+  ui=textosEl; ctx=ui.getContext('2d'); medidor=med; cria(); try{if(localStorage.getItem('hd-ritmo')==='2')ritmo=2}catch(e){}
+  if(med)med.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();troca(3-ritmo)}); qualidade(0); tamanho(); addEventListener('resize',tamanho);
   cena.addEventListener('webglcontextlost',e=>e.preventDefault()); cena.addEventListener('webglcontextrestored',()=>{alvo={};cria();qualidade(Q)});
   return true;
 }
-return {inicia,liga,desenha,qualidade,get estado(){return est},get nivel(){return Q},get quadro(){return quadro}};
+return {inicia,liga,cala,desenha,qualidade,get estado(){return est},get nivel(){return Q},get quadro(){return quadro}};
 })();
