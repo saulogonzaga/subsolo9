@@ -58,7 +58,7 @@ public class Cv {
 public class Ent { public string t; public int x, y, a; }
 
 public class Level {
-  public int n, w; public string name; public Cv main, far; public int[,] s = new int[260, 34]; // 1 solido 2 plataforma 5 esteira
+  public int n, w, part = 1; public string name; public Cv main, far; public int[,] s = new int[260, 34]; // 1 solido 2 plataforma 5 esteira
   public List<Ent> e = new List<Ent>(); public List<int[]> cps = new List<int[]>(), pits = new List<int[]>(), water = new List<int[]>(), zones = new List<int[]>(), wind = new List<int[]>(), rides = new List<int[]>();
   public Level(int n, int w, string name) { this.n = n; this.w = w; this.name = name; main = new Cv(240 * 8, 272); far = new Cv(480, 136); Fill(0, 239, 0, 33, 1); }
   public void Fill(int x0, int x1, int y0, int y1, int v) { for (int x = x0; x <= x1; x++) for (int y = y0; y <= y1; y++) if (x >= 0 && x < 240 && y >= 0 && y < 34) s[x, y] = v; }
@@ -75,8 +75,9 @@ public class Level {
 public class Build {
   static int[] FG = { 10, 11, 12 }, BG = { 1, 10, 11 }, DK = { 1, 1, 10 };
   static int[] G4 = { 13, 13, 14, 5 }, G5 = { 13, 14, 14, 5 }; static int[] ST = { 2, 3, 4 }, ST5 = { 2, 3, 4, 5 }, GR = { 13, 14, 5 }, GRD = { 13, 13, 14 }, RD = { 6, 7, 8 };
-  static List<string> order = new List<string>(); static Dictionary<string, Cv> spr = new Dictionary<string, Cv>();
+  static List<string> order = new List<string>(); static Dictionary<string, Cv> spr = new Dictionary<string, Cv>(); static Dictionary<string, int> bossBank = new Dictionary<string, int>();
   static void Add(string n, Cv c) { order.Add(n); spr[n] = c; }
+  static void Chefe(int setor, string n, Cv c) { c.Outline(); Add(n, c); bossBank[n] = setor - 1; } // sprite que so existe no banco daquele setor
 
   // ---------------------------------------------------------------- SPRITES
   static string[] heroTop = {
@@ -209,7 +210,7 @@ public class Build {
     { var c = new Cv(16, 16); c.Rect(1, 3, 14, 11, 2); c.H(1, 3, 14, 3); c.V(1, 3, 11, 3); c.H(2, 2, 12, 4); c.Rect(3, 5, 10, 7, 0); c.Line(4, 8, 11, 6, 9); c.H(4, 8, 8, 5); c.Line(4, 8, 11, 10, 9); c.Outline(); Add("i_w2", c); }
     { var c = new Cv(16, 16); c.Rect(1, 3, 14, 11, 2); c.H(1, 3, 14, 3); c.V(1, 3, 11, 3); c.H(2, 2, 12, 4); c.Rect(3, 5, 10, 7, 0); c.H(4, 7, 8, 7); c.H(4, 8, 8, 5); c.H(4, 9, 8, 7); c.Set(12, 8, 9); c.Outline(); Add("i_w3", c); }
     { var c = new Cv(16, 8); c.Cap(4, 4, 2.2, 12, 4, 1.4, GR, false); c.Rect(2, 2, 2, 5, 7); c.Set(13, 4, 8); c.V(7, 2, 4, 6); c.Outline(); Add("missile", c); }
-    Boss();
+    Boss(); Draga(); Cadinho(); Turbina(); Tecela();
   }
   static void Boss() { // maquina escavadora, virada para a esquerda
     var c = new Cv(64, 56);
@@ -233,7 +234,77 @@ public class Build {
     c.Cap(14, 48, 6.6, 52, 48, 6.6, new[] { 13, 13, 14 }, true); c.Cap(14, 48, 4.4, 52, 48, 4.4, new[] { 0 }, false);
     for (int i = 0; i < 5; i++) { c.Ell(14.5 + i * 9.4, 48, 3.6, 3.6, G4); c.Set(14 + (int)(i * 9.4), 48, 0); c.Set(15 + (int)(i * 9.4), 48, 0); }
     for (int i = 0; i < 12; i++) { c.V(11 + i * 4, 41, 2, 0); c.V(11 + i * 4, 53, 2, 0); }
-    c.Outline(); Add("boss", c);
+    Chefe(5, "boss", c);
+  }
+
+  // Setor 1, DRAGA S-1: verme de limpeza de esgoto. Cabeca com broca, gomos blindados e cauda; o codigo monta o corpo.
+  static void Draga() {
+    var c = new Cv(48, 40);
+    c.Cap(36, 20, 12, 26, 20, 13.5, G5, false);                                   // cranio
+    c.Line(30, 6, 34, 33, 0); c.Line(31, 6, 35, 33, 13); c.Line(39, 9, 42, 30, 0); // chapas
+    c.Cap(38, 8, 2.6, 22, 5, 2.2, RD, true); c.Cap(38, 32, 2.6, 22, 35, 2.2, RD, true); // travas vermelhas
+    c.Ell(17, 20, 11, 13.2, G5); c.Ell(16, 20, 9, 11, new[] { 13, 13, 14 }); c.Ell(15.5, 20, 7.6, 9.4, new[] { 0 }); // boca
+    for (int i = 0; i < 10; i++) { // dentes da broca apontam para dentro
+      double a = i * Math.PI / 5 + .3, x = 15.5 + 8.6 * Math.Cos(a), y = 20 + 10.6 * Math.Sin(a), x2 = 15.5 + 4.6 * Math.Cos(a + .35), y2 = 20 + 5.8 * Math.Sin(a + .35);
+      c.Line((int)x, (int)y, (int)x2, (int)y2, 14); c.Line((int)x, (int)y - 1, (int)x2, (int)y2, 5); }
+    c.Rect(25, 11, 7, 4, 0); c.Rect(26, 12, 5, 2, 7); c.H(26, 12, 2, 9);             // olho
+    c.H(35, 14, 4, 0); c.H(35, 17, 4, 0); c.H(35, 20, 4, 0); c.H(35, 15, 4, 13); c.H(35, 18, 4, 13);
+    foreach (var q in new[] { new[] { 28, 27 }, new[] { 33, 28 }, new[] { 37, 25 }, new[] { 28, 8 } }) c.Set(q[0], q[1], 5);
+    Chefe(1, "draga", c);
+    c = new Cv(24, 24); c.Ell(12, 12, 10.6, 10.6, G5); c.Ell(12, 12, 6.6, 6.6, new[] { 13, 13, 14 }); c.Ell(12, 12, 4.4, 4.4, new[] { 0 }); c.Ell(12, 12, 3, 3, new[] { 6, 6, 7 });
+    for (int i = 0; i < 6; i++) { double a = i * Math.PI / 3 + .5; c.Set((int)(12 + 8.6 * Math.Cos(a)), (int)(12 + 8.6 * Math.Sin(a)), 0); c.Set((int)(12 + 8.6 * Math.Cos(a)) + 1, (int)(12 + 8.6 * Math.Sin(a)), 5); }
+    Chefe(1, "gomo", c);
+    c = new Cv(16, 16); c.Ell(8, 8, 6.6, 6.6, G5); c.Ell(8, 8, 3.4, 3.4, new[] { 6, 7, 8 }); Chefe(1, "cauda", c);
+  }
+  // Setor 2, CADINHO F-2: panela de metal derretido sobre duas pernas, com um martelo de forja.
+  static void Cadinho() {
+    var c = new Cv(72, 64);
+    // pernas
+    foreach (int k in new[] { 1, 0 }) { double x = 30 + k * 18; var r = k == 1 ? GRD : G4;
+      c.Cap(x, 40, 5, x - 5 + k * 9, 49, 4, r, true); c.Cap(x - 5 + k * 9, 49, 4, x - 2 + k * 3, 57, 3.2, r, false); c.Ell(x - 5 + k * 9, 49, 2.4, 2.4, RD);
+      int fx = (int)x - 9 + k * 3; c.Rect(fx, 57, 17, 5, 13); c.H(fx, 57, 17, 5); c.H(fx, 58, 17, 14); c.Rect(fx + 2, 60, 4, 2, 0); c.Rect(fx + 9, 60, 4, 2, 0); }
+    // panela
+    c.Cap(39, 24, 17.5, 39, 30, 13.5, G5, true); c.Rect(21, 6, 37, 8, 15);
+    for (int x = 20; x < 59; x++) { double u = (x - 39) / 19.5; int d = (int)(2.2 * Math.Sqrt(Math.Max(0, 1 - u * u))); c.V(x, 14 - d, 2 * d + 1, x < 30 ? 9 : 8); }
+    c.Rect(19, 14, 41, 5, 13); c.H(19, 14, 41, 5); c.H(19, 15, 41, 14); c.H(19, 19, 41, 0); for (int i = 0; i < 6; i++) c.Set(23 + i * 7, 17, 5);
+    c.H(24, 12, 28, 9); c.H(26, 11, 20, 5); c.H(30, 13, 22, 8);
+    // escorridos de metal
+    c.V(27, 15, 9, 8); c.V(28, 15, 6, 9); c.V(50, 15, 12, 8); c.V(51, 15, 9, 7);
+    // comporta do nucleo e faixas
+    c.Rect(29, 25, 19, 13, 0); c.Rect(30, 26, 17, 11, 6); c.Rect(31, 27, 15, 9, 7); c.Rect(33, 29, 11, 5, 8); c.H(34, 30, 8, 9); for (int i = 0; i < 5; i++) c.V(31 + i * 4, 25, 13, 0);
+    c.Line(22, 22, 25, 36, 0); c.Line(55, 22, 52, 36, 0);
+    // braco do martelo
+    c.Cap(56, 22, 6, 61, 10, 4.4, RD, true); c.Cap(61, 9, 3.6, 40, 3, 3, G5, true);  // sobe e vem para a frente
+    c.Rect(3, 8, 16, 17, 13); c.Rect(3, 8, 16, 2, 5); c.Rect(3, 10, 16, 3, 14); c.V(3, 8, 17, 14); c.V(18, 8, 17, 0); for (int i = 0; i < 16; i++) for (int j = 0; j < 4; j++) c.Set(3 + i, 21 + j, (i + j) / 3 % 2 == 0 ? 8 : 0);
+    c.Cap(40, 3, 3, 11, 6, 2.6, G5, false); c.Ell(40, 3, 3, 3, RD); c.Rect(9, 4, 5, 5, 14); c.V(9, 4, 5, 5);
+    // olho
+    c.Rect(33, 20, 11, 4, 0); c.H(34, 21, 9, 7); c.H(34, 22, 9, 6); c.H(35, 21, 3, 9);
+    Chefe(2, "cadinho", c);
+  }
+  // Setor 3, TURBINA V-3: motor voador; o codigo gira as pas dentro do aro.
+  static void Turbina() {
+    var c = new Cv(64, 64);
+    c.Cap(49, 12, 5, 59, 6, 3, RD, false); c.Cap(49, 52, 5, 59, 58, 3, RD, false);   // aletas
+    c.Rect(50, 24, 12, 16, 13); c.Rect(50, 25, 12, 3, 5); c.Rect(50, 28, 12, 4, 14); c.V(58, 24, 16, 0); c.V(61, 26, 12, 8); c.V(60, 26, 12, 7); // exaustor
+    c.Ell(30, 32, 28.5, 28.5, G5); c.Ell(30, 32, 24.5, 24.5, new[] { 13, 13, 14 }); c.Ell(30, 32, 22.5, 22.5, new[] { 0 });
+    for (int y = 0; y < 64; y++) for (int x = 0; x < 64; x++) { double dx = x + .5 - 30, dy = y + .5 - 32; if (dx * dx + dy * dy < 21.5 * 21.5) c.Set(x, y, 1); }
+    for (int i = 0; i < 12; i++) { double a = i * Math.PI / 6 + .26; int x = (int)(30 + 26.6 * Math.Cos(a)), y = (int)(32 + 26.6 * Math.Sin(a)); c.Rect(x, y, 2, 2, 0); c.Set(x, y, 5); }
+    foreach (double a in new[] { -2.5, -0.64, 0.64, 2.5 }) { int x = (int)(30 + 26 * Math.Cos(a)), y = (int)(32 + 26 * Math.Sin(a)); c.Rect(x - 3, y - 3, 7, 7, 0); c.Rect(x - 2, y - 2, 5, 5, 6); c.H(x - 2, y - 2, 5, 8); c.V(x - 2, y - 2, 5, 7); }
+    // canhoes laterais
+    foreach (int y in new[] { 4, 58 }) { c.Cap(32, y, 3.4, 20, y, 2.6, G5, true); c.Rect(17, y - 2, 3, 5, 14); c.V(17, y - 2, 5, 5); c.Rect(16, y - 1, 2, 3, 0); }
+    Chefe(3, "turbina", c);
+    c = new Cv(24, 24); c.Ell(12, 12, 10.4, 10.4, G5); c.Ell(12, 12, 7.4, 7.4, new[] { 0 }); c.Ell(12, 12, 6, 6, new[] { 13, 14, 14 }); for (int i = 0; i < 4; i++) c.H(6, 8 + i * 2, 12, 0); Chefe(3, "cubo", c);
+  }
+  // Setor 4, TECELA E-4: aranha mecanica pendurada nos cabos do poco; as pernas sao desenhadas pelo codigo.
+  static void Tecela() {
+    var c = new Cv(56, 48);
+    c.Cap(28, 2, 2, 28, 10, 2.4, GRD, false); c.Rect(22, 6, 13, 5, 13); c.H(22, 6, 13, 5); c.H(22, 7, 13, 14);  // engate do cabo
+    c.Cap(28, 18, 12, 28, 16, 11, G5, true); c.Line(18, 10, 23, 26, 0); c.Line(38, 10, 33, 26, 0); c.Line(19, 10, 24, 26, 13); // abdome
+    c.Cap(20, 13, 3, 17, 21, 2.4, RD, true); c.Cap(36, 13, 3, 39, 21, 2.4, RD, true);
+    c.Ell(28, 32, 14.5, 10.5, G5); c.Ell(28, 33, 11.5, 7.6, new[] { 13, 13, 14 }); c.Ell(28, 33, 9.4, 6, new[] { 0 });              // cabeca
+    foreach (var q in new[] { new[] { 16, 27 }, new[] { 20, 24 }, new[] { 34, 24 }, new[] { 38, 27 } }) { c.Rect(q[0] - 1, q[1] - 1, 4, 4, 0); c.Rect(q[0], q[1], 2, 2, 7); c.Set(q[0], q[1], 9); } // olhos
+    foreach (int k in new[] { -1, 1 }) { c.Cap(28 + k * 7, 40, 2.6, 28 + k * 4, 45, 1.2, G5, true); c.Set(28 + k * 4, 46, 8); c.Set(28 + k * 4, 45, 5); c.Ell(28 + k * 14, 30, 3, 3, G4); c.Set(28 + k * 14, 30, 0); }
+    Chefe(4, "tecela", c);
   }
 
   // ---------------------------------------------------------------- CENARIO
@@ -397,6 +468,31 @@ public class Build {
     OnFloor(L, 4, 5, (x, y) => { Door(c, x, y); L.E("door", x / 8, y / 8 + 5); }, 195);
     L.Cp(3, 14); L.Cp(62, 14); L.Cp(109, 31); L.Cp(134, 31); L.Cp(164, 14); PaintSolids(L); return L;
   }
+  // Segunda parte do setor 1: canal inundado, poco, galeria dos jatos, subida, comportas e a arena da draga.
+  static Level L1b() {
+    var L = new Level(1, 240, "DRENAGEM"); L.part = 2; var c = L.main; Far1(L.far);
+    L.Room(0, 61, 3, 13); L.Fill(17, 20, 12, 13, 1); L.Fill(27, 31, 11, 13, 1); L.water.Add(new[] { 9, 34, 102 }); L.Fill(35, 37, 12, 13, 1);
+    L.Acid(44, 47, 14, 17, 132); L.Acid(53, 56, 14, 17, 132);
+    L.Room(62, 71, 3, 30); L.Plat(62, 17, 4); L.Plat(68, 20, 4); L.Plat(62, 24, 4); L.Plat(68, 27, 4); L.zones.Add(new[] { 62, 71 });
+    L.Room(72, 133, 20, 30); L.Fill(80, 83, 29, 30, 1); L.Acid(88, 97, 31, 33, 260); L.Plat(90, 29, 3); L.Plat(95, 29, 2); L.Fill(104, 111, 29, 30, 1); L.Fill(107, 111, 27, 28, 1); L.Plat(101, 28, 3);
+    L.Room(134, 145, 3, 30); L.Plat(139, 28, 4); L.Plat(135, 25, 4); L.Plat(140, 22, 4); L.Plat(135, 19, 4); L.Plat(140, 16, 6); L.zones.Add(new[] { 134, 145 });
+    L.Room(146, 187, 3, 13); L.Fill(152, 153, 12, 13, 1); L.Acid(160, 163, 14, 17, 132); L.Fill(168, 175, 3, 8, 1); L.Acid(178, 181, 14, 17, 132);
+    L.Room(188, 197, 3, 30); L.Plat(188, 17, 4); L.Plat(194, 20, 4); L.Plat(188, 24, 4); L.Plat(194, 27, 4); L.zones.Add(new[] { 188, 197 });
+    L.Room(198, 239, 20, 30); L.Acid(217, 221, 31, 33, 260); L.Acid(229, 233, 31, 33, 260);
+    for (int yo = 0; yo < 272; yo += 136) {
+      foreach (int x in new[] { 12, 78, 148, 200 }) Bricks(c, x * 8, 24 + yo, 80, 88, BG);
+      foreach (int x in new[] { 6, 34, 58, 76, 100, 128, 156, 184, 206, 236 }) { VPipe(c, x * 8, yo, yo + 136, BG); VFl(c, x * 8, 40 + yo, BG); VFl(c, x * 8, 96 + yo, BG); }
+      HPipe(c, 0, 32 + yo, 240 * 8, BG); foreach (int x in new[] { 10, 30, 48, 74, 92, 116, 144, 172, 196, 214, 228 }) HJ(c, x * 8, 32 + yo, BG);
+      foreach (int x in new[] { 22, 50, 124, 166 }) Vent(c, x * 8, 64 + yo, BG);
+    }
+    Sign9(c, 80 * 8, 192, BG); Sign9(c, 150 * 8, 56, BG); Sign9(c, 202 * 8, 192, BG);
+    OnFloor(L, 3, 3, (x, y) => Console(c, x, y, BG), 5, 74, 156, 206); Lamps(L, 4, 14, 24, 36, 50, 58, 76, 90, 102, 116, 128, 148, 158, 166, 178, 200, 212, 224, 235);
+    L.E("i_hp", 6, 14); L.E("crawler", 14, 14); L.E("drone", 23, 5); L.E("crawler", 29, 11); L.E("sent", 41, 14); L.E("drone", 50, 5); L.E("turret", 59, 3);
+    L.E("crawler", 77, 31); L.E("turret", 86, 20); L.E("i_en", 102, 28); L.E("sent", 109, 27); L.E("jet", 115, 31); L.E("jet", 119, 31, 47); L.E("jet", 123, 31, 94); L.E("sent", 130, 31); L.E("i_hp", 126, 31);
+    L.E("drone", 140, 12); L.E("sent", 156, 14); L.E("drone", 166, 5); L.E("crawler", 170, 14); L.E("jet", 176, 14); L.E("turret", 184, 3);
+    L.E("i_hp", 208, 31); L.E("i_en", 211, 31); L.E("draga", 231, 31);
+    L.Cp(3, 14); L.Cp(39, 14); L.Cp(74, 31); L.Cp(113, 31); L.Cp(149, 14); L.Cp(166, 14); L.Cp(200, 31); PaintSolids(L); return L;
+  }
   static Level L2() {
     var L = new Level(2, 220, "FUNDI}C~AO"); var c = L.main; Far2(L.far);
     L.Room(0, 83, 20, 30); L.Belt(20, 30, 31); L.Acid(54, 57, 31, 33, 260);
@@ -442,26 +538,6 @@ public class Build {
   // ---------------------------------------------------------------- SAIDA
   static string Lst(List<int[]> l) { var s = new StringBuilder(); foreach (var p in l) s.Append("{" + string.Join(",", p) + "},"); return s.ToString(); }
   static byte[] Tile(Cv c, int x, int y) { var b = new byte[32]; for (int j = 0; j < 8; j++) for (int i = 0; i < 4; i++) b[j * 4 + i] = (byte)(c.Get(x + i * 2, y + j) | c.Get(x + i * 2 + 1, y + j) << 4); return b; }
-  // LZ simples em bits, 6 bits por caractere; o par dele e unz() no jogo.lua
-  static int Gb(int v) { int c = 0; while (v >> (c + 1) > 0) c++; return 2 * c + 1; }
-  static string Pack(byte[] d) {
-    int N = d.Length; var cost = new int[N + 1]; var bl = new int[N]; var bo = new int[N];
-    for (int i = N - 1; i >= 0; i--) {
-      int best = 9 + cost[i + 1], mx = 1, lim = Math.Min(400, N - i);
-      for (int j = i - 1; j >= 0 && mx < lim; j--) {
-        if (d[j] != d[i] || d[j + mx] != d[i + mx]) continue; int k = 1; while (k < lim && d[j + k] == d[i + k]) k++;
-        if (k > mx) { int oc = 5 + Gb((i - j - 1 >> 4) + 1); for (int l = mx + 1; l <= k; l++) { int q = oc + Gb(l - 1) + cost[i + l]; if (q < best) { best = q; bl[i] = l; bo[i] = i - j; } } mx = k; }
-      }
-      cost[i] = best;
-    }
-    var bits = new List<int>();
-    for (int i = 0; i < N;) {
-      if (bl[i] == 0) { bits.Add(0); for (int b = 0; b < 8; b++) bits.Add(d[i] >> b & 1); i++; continue; }
-      bits.Add(1); PutG(bits, bl[i] - 1); int o = bo[i] - 1; PutG(bits, (o >> 4) + 1); for (int b = 0; b < 4; b++) bits.Add(o >> b & 1); i += bl[i];
-    }
-    var s = new StringBuilder(); for (int i = 0; i < bits.Count; i += 6) { int v = 0; for (int b = 0; b < 6 && i + b < bits.Count; b++) v |= bits[i + b] << b; v += 48; if (v >= 92) v++; s.Append((char)v); } return s.ToString();
-  }
-  static void PutG(List<int> o, int v) { int c = 0; while (v >> (c + 1) > 0) c++; for (int i = 0; i < c; i++) o.Add(0); o.Add(1); for (int i = 0; i < c; i++) o.Add(v >> i & 1); }
   static readonly string PAL = "0000000a141c20305c3c68b07cb8e8f4f4f4581020b83028f07830f8d870103830286c5c78b09c30303c7c7c84ff00ff";
   /* capa do cartucho: PNG de 240x136, cada ponto vai para a cor mais proxima da paleta */
   public static string CoverFile = "";
@@ -484,50 +560,49 @@ public class Build {
   public static string Run(string src, string outDir, string prev, string extra, string name) {
     order.Clear(); spr.Clear(); Sprites();
     var log = new StringBuilder(); var data = new StringBuilder();
-    var sprB = new byte[8192]; var tilB = new byte[8192]; var map = new byte[240 * 136]; var flg = new byte[512];
+    // Um banco por setor: blocos, sprites, mapa e flags. O banco 0 (setor 1) serve tambem a tela de titulo.
+    // Os sprites comuns ficam no mesmo lugar em todos os bancos; o chefe de cada setor entra depois deles.
+    const int NB = 5; var sprB = new byte[NB][]; var tilB = new byte[NB][]; var map = new byte[NB][]; var flg = new byte[NB][];
+    for (int b = 0; b < NB; b++) { sprB[b] = new byte[8192]; tilB[b] = new byte[8192]; map[b] = new byte[240 * 136]; flg[b] = new byte[512]; }
     var ids = new Dictionary<string, int>(); data.Append("SP={\n");
-    foreach (var n in order) {
-      var c = spr[n]; data.Append(n + "={" + c.w + ",{");
-      for (int y = 0; y < c.h; y += 8) for (int x = 0; x < c.w; x += 8) {
-        var t = Tile(c, x, y); string k = Convert.ToBase64String(t); bool empty = true; foreach (var q in t) if (q != 0xff) empty = false; if (empty) continue;
-        int id; if (!ids.TryGetValue(k, out id)) { id = ids.Count; ids[k] = id; if (id < 256) Array.Copy(t, 0, sprB, id * 32, 32); } data.Append((id + 256) + "," + x + "," + y + ",");
-      }
-      data.Append("}},\n");
-    }
-    data.Append("}\n"); log.AppendLine("sprites: " + ids.Count + "/256");
-    var lv = new[] { L1(), L2(), LVent(), LElev(), L3() }; int[] slot = { 0, 1, -1, -1, 2 }; /* -1: fase comprimida no codigo */ var tid = new Dictionary<string, int>(); data.Append("LV={\n");
-    { var bl = new byte[32]; for (int i = 0; i < 32; i++) bl[i] = 0xff; tid["0" + Convert.ToBase64String(bl)] = 0; Array.Copy(bl, 0, tilB, 0, 32); }
-    for (int n = 0; n < lv.Length; n++) {
-      var L = lv[n]; int before = tid.Count, li = slot[n]; string zip = "";
-      if (li < 0) {
-        li = 0; var pt = new Dictionary<string, int>(); var tb = new List<byte>(); var fb = new List<byte>(); var mb = new List<byte>(); for (int i = 0; i < 32; i++) tb.Add(0xff); fb.Add(0); pt["0" + Convert.ToBase64String(tb.ToArray())] = 0;
-        for (int band = 0; band < 2; band++) for (int x = 0; x < (band == 0 ? L.w : 60); x++) for (int y = 0; y < (band == 0 ? 34 : 17); y++) {
-          var t = Tile(band == 0 ? L.main : L.far, x * 8, y * 8); int f = band == 0 ? L.s[x, y] : 0; string k = f + Convert.ToBase64String(t); int id; if (!pt.TryGetValue(k, out id)) { id = pt.Count; pt[k] = id; tb.AddRange(t); fb.Add((byte)f); } mb.Add((byte)id);
+    for (int b = -1; b < NB; b++) {
+      var dic = b < 0 ? ids : new Dictionary<string, int>(ids); bool usou = false;
+      foreach (var n in order) {
+        int dono; if (!bossBank.TryGetValue(n, out dono)) dono = -1; if (dono != b) continue; usou = true;
+        var c = spr[n]; data.Append(n + "={" + c.w + ",{");
+        for (int y = 0; y < c.h; y += 8) for (int x = 0; x < c.w; x += 8) {
+          var t = Tile(c, x, y); string k = Convert.ToBase64String(t); bool empty = true; foreach (var q in t) if (q != 0xff) empty = false; if (empty) continue;
+          int id; if (!dic.TryGetValue(k, out id)) { id = dic.Count; dic[k] = id; if (id < 256) for (int g = b < 0 ? 0 : b; g <= (b < 0 ? NB - 1 : b); g++) Array.Copy(t, 0, sprB[g], id * 32, 32); } data.Append((id + 256) + "," + x + "," + y + ",");
         }
-        var all = new List<byte>(tb); all.AddRange(fb); all.AddRange(mb); zip = Pack(all.ToArray()); log.AppendLine("fase " + L.n + ": conjunto proprio de " + pt.Count + "/256 tiles, " + zip.Length + " caracteres"); zip = "nt=" + pt.Count + ",zn=" + all.Count + ",z=\"" + zip + "\",";
-      } else {
-      for (int band = 0; band < 2; band++) for (int y = 0; y < (band == 0 ? 34 : 17); y++) for (int x = 0; x < (band == 0 ? 240 : 60); x++) {
-        bool on = band == 1 || x < L.w; if (!on) continue;
-        var t = band == 0 ? Tile(L.main, x * 8, y * 8) : Tile(L.far, x * 8, y * 8); int f = band == 0 ? L.s[x, y] : 0;
-        string k = f + Convert.ToBase64String(t); int id; if (!tid.TryGetValue(k, out id)) { id = tid.Count; tid[k] = id; if (id < 256) { Array.Copy(t, 0, tilB, id * 32, 32); flg[id] = (byte)f; } }
-        if (band == 0) map[(li * 34 + y) * 240 + x] = (byte)id; else map[(102 + y) * 240 + li * 60 + x] = (byte)id;
+        data.Append("}},\n");
       }
-      log.AppendLine("fase " + L.n + ": +" + (tid.Count - before) + " tiles"); }
+      if (b < 0 || usou) log.AppendLine("sprites" + (b < 0 ? " comuns" : " com o chefe " + (b + 1)) + ": " + dic.Count + "/256");
+    }
+    var lv = new[] { L1(), L1b(), L2(), LVent(), LElev(), L3() }; var tids = new Dictionary<string, int>[NB]; data.Append("}\nLV={\n");
+    { var bl = new byte[32]; for (int i = 0; i < 32; i++) bl[i] = 0xff; for (int b = 0; b < NB; b++) { tids[b] = new Dictionary<string, int>(); tids[b]["0" + Convert.ToBase64String(bl)] = 0; Array.Copy(bl, 0, tilB[b], 0, 32); } }
+    for (int n = 0; n < lv.Length; n++) {
+      var L = lv[n]; int bk = L.n - 1, li = L.part - 1; var tid = tids[bk];
+      for (int band = 0; band < 2; band++) for (int y = 0; y < (band == 0 ? 34 : 17); y++) for (int x = 0; x < (band == 0 ? L.w : 60); x++) {
+        var t = Tile(band == 0 ? L.main : L.far, x * 8, y * 8); int f = band == 0 ? L.s[x, y] : 0;
+        string k = f + Convert.ToBase64String(t); int id; if (!tid.TryGetValue(k, out id)) { id = tid.Count; tid[k] = id; if (id < 256) { Array.Copy(t, 0, tilB[bk], id * 32, 32); flg[bk][id] = (byte)f; } }
+        map[bk][((band == 0 ? li * 34 : 102) + y) * 240 + x] = (byte)id;
+      }
+      log.AppendLine("setor " + L.n + " parte " + L.part + ": " + tid.Count + "/256 blocos no banco " + bk);
       string rd = ""; foreach (var q in L.rides) rd += q[0] + ",";
-      data.Append("{" + zip + "wind={" + Lst(L.wind) + "},rides={" + rd + "},w=" + L.w + ",y0=" + li * 34 + ",f0=" + li * 60 + ",name=\"" + L.name + "\",cps={" + Lst(L.cps) + "},pits={" + Lst(L.pits) + "},water={" + Lst(L.water) + "},zones={" + Lst(L.zones) + "},e={\n");
+      data.Append("{n=" + L.n + ",pt=" + L.part + ",wind={" + Lst(L.wind) + "},rides={" + rd + "},w=" + L.w + ",y0=" + li * 34 + ",f0=0,name=\"" + L.name + "\",cps={" + Lst(L.cps) + "},pits={" + Lst(L.pits) + "},water={" + Lst(L.water) + "},zones={" + Lst(L.zones) + "},e={\n");
       foreach (var e in L.e) data.Append("{\"" + e.t + "\"," + e.x + "," + e.y + "," + e.a + "},"); data.Append("}},\n");
     }
-    data.Append("}\n"); log.AppendLine("tiles: " + tid.Count + "/256");
+    data.Append("}\n");
     string code = src.Replace("--@DATA@", data.ToString()).Replace("--@EXTRA@", extra).Replace("\r", "");
     var cb = Encoding.ASCII.GetBytes(code); log.AppendLine("codigo: " + cb.Length + "/65535"); foreach (char ch in code) if (ch > 126) { log.AppendLine("AVISO: caractere nao ASCII"); break; }
     var pal = new byte[48]; for (int i = 0; i < 48; i++) pal[i] = Convert.ToByte(PAL.Substring(i * 2, 2), 16);
-    var o = new List<byte>(); Chunk(o, 1, 0, tilB); Chunk(o, 2, 0, sprB); Chunk(o, 4, 0, map); Chunk(o, 6, 0, flg); Chunk(o, 12, 0, pal); byte[] cov = CoverFile != "" ? Cover(pal) : null; if (cov != null) { Chunk(o, 18, 0, cov); log.AppendLine("capa: ok"); } if (cb.Length <= 65535) Chunk(o, 5, 0, cb); else { var c1 = new byte[65000]; var c0 = new byte[cb.Length - 65000]; Array.Copy(cb, c1, 65000); Array.Copy(cb, 65000, c0, 0, c0.Length); Chunk(o, 5, 0, c0); Chunk(o, 5, 1, c1); log.AppendLine("AVISO: codigo dividido em dois bancos"); }
+    var o = new List<byte>(); for (int b = 0; b < NB; b++) { Chunk(o, 1, b, tilB[b]); Chunk(o, 2, b, sprB[b]); Chunk(o, 4, b, map[b]); Chunk(o, 6, b, flg[b]); } Chunk(o, 12, 0, pal); byte[] cov = CoverFile != "" ? Cover(pal) : null; if (cov != null) { Chunk(o, 18, 0, cov); log.AppendLine("capa: ok"); } if (cb.Length <= 65535) Chunk(o, 5, 0, cb); else { var c1 = new byte[65000]; var c0 = new byte[cb.Length - 65000]; Array.Copy(cb, c1, 65000); Array.Copy(cb, 65000, c0, 0, c0.Length); Chunk(o, 5, 0, c0); Chunk(o, 5, 1, c1); log.AppendLine("AVISO: codigo dividido em dois bancos"); }
     File.WriteAllBytes(Path.Combine(outDir, name + ".tic"), o.ToArray());
-    var s = new StringBuilder(code); s.Append("\n"); Sect(s, "TILES", tilB, 32, true); Sect(s, "SPRITES", sprB, 32, true); Sect(s, "MAP", map, 240, true); Sect(s, "FLAGS", flg, 256, true); if (cov != null) Sect(s, "SCREEN", cov, 120, true); Sect(s, "PALETTE", pal, 48, false);
+    var s = new StringBuilder(code); s.Append("\n"); for (int b = 0; b < NB; b++) { string z = b == 0 ? "" : "" + b; Sect(s, "TILES" + z, tilB[b], 32, true); Sect(s, "SPRITES" + z, sprB[b], 32, true); Sect(s, "MAP" + z, map[b], 240, true); Sect(s, "FLAGS" + z, flg[b], 256, true); } if (cov != null) Sect(s, "SCREEN", cov, 120, true); Sect(s, "PALETTE", pal, 48, false);
     File.WriteAllText(Path.Combine(outDir, name + ".lua"), s.ToString(), new UTF8Encoding(false));
     if (prev != "") {
-      var sh = new Cv(240, 200); int px = 2, py = 2, rh = 0; foreach (var n in order) { var c = spr[n]; if (px + c.w > 238) { px = 2; py += rh + 2; rh = 0; } sh.Blit(c, px, py); px += c.w + 2; rh = Math.Max(rh, c.h); } Png(sh, Path.Combine(prev, "sprites.png"), 5);
-      for (int i = 0; i < lv.Length; i++) { var a = new Cv(960, 272 * 2 + 4); for (int k = 0; k < 2; k++) for (int y = 0; y < 272; y++) for (int x = 0; x < 960; x++) { if (k * 960 + x >= lv[i].w * 8) continue; int m = lv[i].main.Get(k * 960 + x, y); a.Set(x, k * 276 + y, m == 15 ? lv[i].far.Get(x % 480, y % 136) : m); } Png(a, Path.Combine(prev, "fase" + (i + 1) + ".png"), 2); }
+      var sh = new Cv(240, 420); int px = 2, py = 2, rh = 0; foreach (var n in order) { var c = spr[n]; if (px + c.w > 238) { px = 2; py += rh + 2; rh = 0; } sh.Blit(c, px, py); px += c.w + 2; rh = Math.Max(rh, c.h); } Png(sh, Path.Combine(prev, "sprites.png"), 5);
+      for (int i = 0; i < lv.Length; i++) { var a = new Cv(960, 272 * 2 + 4); for (int k = 0; k < 2; k++) for (int y = 0; y < 272; y++) for (int x = 0; x < 960; x++) { if (k * 960 + x >= lv[i].w * 8) continue; int m = lv[i].main.Get(k * 960 + x, y); a.Set(x, k * 276 + y, m == 15 ? lv[i].far.Get(x % 480, y % 136) : m); } Png(a, Path.Combine(prev, "setor" + lv[i].n + "-parte" + lv[i].part + ".png"), 2); }
     }
     return log.ToString();
   }
