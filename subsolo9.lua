@@ -41,18 +41,27 @@ i_en={16,{379,0,0,380,8,0,381,0,8,382,8,8,}},
 i_w2={16,{383,0,0,384,8,0,385,0,8,386,8,8,}},
 i_w3={16,{387,0,0,388,8,0,389,0,8,390,8,8,}},
 missile={16,{391,0,0,392,8,0,}},
+draga={48,{393,8,0,394,16,0,395,24,0,396,32,0,397,40,0,398,0,8,399,8,8,400,16,8,401,24,8,402,32,8,403,40,8,404,0,16,405,8,16,406,16,16,407,24,16,408,32,16,409,40,16,410,0,24,411,8,24,412,16,24,413,24,24,414,32,24,415,40,24,416,8,32,417,16,32,418,24,32,419,32,32,420,40,32,}},
+gomo={24,{421,0,0,422,8,0,423,16,0,424,0,8,425,8,8,426,16,8,427,0,16,428,8,16,429,16,16,}},
+cauda={16,{430,0,0,431,8,0,432,0,8,433,8,8,}},
+cadinho={72,{393,0,0,394,8,0,395,16,0,396,24,0,397,32,0,398,40,0,399,48,0,400,56,0,401,64,0,402,0,8,403,8,8,404,16,8,405,24,8,406,32,8,407,40,8,408,48,8,409,56,8,410,64,8,411,0,16,412,8,16,413,16,16,414,24,16,415,32,16,416,40,16,417,48,16,418,56,16,419,64,16,420,0,24,421,8,24,422,16,24,423,24,24,424,32,24,425,40,24,426,48,24,427,56,24,428,24,32,429,32,32,430,40,32,431,48,32,432,16,40,433,24,40,434,32,40,435,40,40,436,48,40,437,56,40,438,16,48,439,24,48,440,40,48,441,48,48,442,56,48,443,16,56,444,24,56,445,32,56,446,40,56,447,48,56,448,56,56,}},
+turbina={64,{393,8,0,394,16,0,395,24,0,396,32,0,397,40,0,398,48,0,399,56,0,400,0,8,401,8,8,402,16,8,403,24,8,404,32,8,405,40,8,406,48,8,407,56,8,408,0,16,409,8,16,410,16,16,410,24,16,410,32,16,411,40,16,412,48,16,413,56,16,414,0,24,415,8,24,410,16,24,410,24,24,410,32,24,410,40,24,416,48,24,417,56,24,418,0,32,419,8,32,410,16,32,410,24,32,410,32,32,410,40,32,420,48,32,421,56,32,422,0,40,423,8,40,410,16,40,410,24,40,410,32,40,424,40,40,425,48,40,426,56,40,427,0,48,428,8,48,429,16,48,430,24,48,431,32,48,432,40,48,433,48,48,434,56,48,435,8,56,436,16,56,437,24,56,438,32,56,439,40,56,440,48,56,441,56,56,}},
+cubo={24,{442,0,0,443,8,0,444,16,0,445,0,8,446,8,8,447,16,8,448,0,16,449,8,16,450,16,16,}},
+tecela={56,{393,16,0,394,24,0,395,32,0,396,8,8,397,16,8,398,24,8,399,32,8,400,40,8,401,8,16,402,16,16,403,24,16,404,32,16,405,40,16,406,8,24,407,16,24,408,24,24,409,32,24,410,40,24,411,8,32,412,16,32,413,24,32,414,32,32,415,40,32,416,16,40,417,24,40,418,32,40,}},
 boss={64,{393,40,0,394,48,0,395,8,8,396,16,8,397,24,8,398,32,8,399,40,8,400,48,8,401,56,8,402,0,16,403,8,16,404,16,16,405,24,16,406,32,16,407,40,16,408,48,16,409,56,16,410,0,24,411,8,24,412,16,24,413,24,24,414,32,24,415,40,24,416,48,24,417,56,24,418,8,32,419,16,32,420,24,32,421,32,32,422,40,32,423,48,32,424,56,32,425,0,40,426,8,40,427,16,40,428,24,40,429,32,40,430,40,40,431,48,40,432,56,40,433,0,48,434,8,48,435,16,48,436,24,48,437,32,48,438,40,48,439,48,48,440,56,48,}},
 }
 LV={
-{wind={},rides={},w=200,y0=0,f0=0,name="DRENAGEM",cps={{3,14},{62,14},{109,31},{134,31},{164,14},},pits={{129,132,260},{176,185,132},},water={{42,99,238},},zones={{150,161},{100,107},},e={
+{n=1,pt=1,wind={},rides={},w=200,y0=0,f0=0,name="DRENAGEM",cps={{3,14},{62,14},{109,31},{134,31},{164,14},},pits={{129,132,260},{176,185,132},},water={{42,99,238},},zones={{150,161},{100,107},},e={
 {"lamp",14,3,0},{"lamp",30,3,0},{"lamp",36,3,0},{"lamp",56,3,0},{"lamp",56,20,0},{"lamp",66,3,0},{"lamp",66,20,0},{"lamp",80,3,0},{"lamp",80,20,0},{"lamp",94,3,0},{"lamp",94,20,0},{"lamp",112,20,0},{"lamp",126,20,0},{"lamp",134,20,0},{"lamp",154,3,0},{"lamp",166,3,0},{"lamp",180,3,0},{"lamp",192,3,0},{"crawler",29,14,0},{"drone",56,6,0},{"i_hp",72,8,0},{"turret",77,3,0},{"sent",80,14,0},{"crawler",94,14,0},{"i_hp",43,31,0},{"sent",68,28,0},{"drone",74,23,0},{"i_w2",79,29,0},{"crawler",90,31,0},{"jet",114,31,0},{"jet",118,31,70},{"sent",125,31,0},{"crawler",136,31,0},{"crawler",145,31,0},{"drone",157,9,0},{"sent",171,14,0},{"drone",181,5,0},{"i_hp",187,14,0},{"sent",192,14,0},{"door",195,14,0},}},
-{wind={},rides={},w=220,y0=34,f0=60,name="FUNDI}C~AO",cps={{3,31},{64,31},{87,14},{133,14},{165,31},{188,31},},pits={{54,57,260},{168,185,260},},water={},zones={{66,84},{151,162},},e={
+{n=1,pt=2,wind={},rides={},w=240,y0=34,f0=0,name="DRENAGEM",cps={{3,14},{39,14},{74,31},{113,31},{149,14},{166,14},{200,31},},pits={{44,47,132},{53,56,132},{88,97,260},{160,163,132},{178,181,132},{217,221,260},{229,233,260},},water={{9,34,102},},zones={{62,71},{134,145},{188,197},},e={
+{"lamp",4,3,0},{"lamp",14,3,0},{"lamp",24,3,0},{"lamp",36,3,0},{"lamp",50,3,0},{"lamp",58,3,0},{"lamp",76,20,0},{"lamp",90,20,0},{"lamp",102,20,0},{"lamp",116,20,0},{"lamp",128,20,0},{"lamp",148,3,0},{"lamp",158,3,0},{"lamp",166,3,0},{"lamp",178,3,0},{"lamp",200,20,0},{"lamp",212,20,0},{"lamp",224,20,0},{"lamp",235,20,0},{"i_hp",6,14,0},{"crawler",14,14,0},{"drone",23,5,0},{"crawler",29,11,0},{"sent",41,14,0},{"drone",50,5,0},{"turret",59,3,0},{"crawler",77,31,0},{"turret",86,20,0},{"i_en",102,28,0},{"sent",109,27,0},{"jet",115,31,0},{"jet",119,31,47},{"jet",123,31,94},{"sent",130,31,0},{"i_hp",126,31,0},{"drone",140,12,0},{"sent",156,14,0},{"drone",166,5,0},{"crawler",170,14,0},{"jet",176,14,0},{"turret",184,3,0},{"i_hp",208,31,0},{"i_en",211,31,0},{"draga",231,31,0},}},
+{n=2,pt=1,wind={},rides={},w=220,y0=0,f0=0,name="FUNDI}C~AO",cps={{3,31},{64,31},{87,14},{133,14},{165,31},{188,31},},pits={{54,57,260},{168,185,260},},water={},zones={{66,84},{151,162},},e={
 {"lamp",10,20,0},{"lamp",32,20,0},{"lamp",47,20,0},{"lamp",62,20,0},{"lamp",90,3,0},{"lamp",106,3,0},{"lamp",106,20,0},{"lamp",120,3,0},{"lamp",120,20,0},{"lamp",138,3,0},{"lamp",148,3,0},{"lamp",166,20,0},{"lamp",176,20,0},{"lamp",186,20,0},{"lamp",206,20,0},{"lamp",216,20,0},{"crawler",24,31,0},{"crawler",29,31,0},{"press",36,20,0},{"press",43,20,50},{"press",50,20,100},{"sent",62,31,0},{"jet",71,22,0},{"turret",81,3,0},{"press",97,3,0},{"sent",108,14,0},{"drone",119,6,0},{"crawler",121,14,0},{"i_hp",90,14,0},{"i_w3",102,31,0},{"crawler",110,31,0},{"crawler",118,31,0},{"i_en",122,31,0},{"sent",141,14,0},{"press",146,3,0},{"jet",154,24,40},{"drone",178,23,0},{"i_hp",187,31,0},{"turret",196,25,0},{"crawler",197,31,0},{"sent",208,31,0},{"door",213,31,0},}},
-{nt=173,zn=13529,z="o?e3g^2FUZ7]:F^lWK9han]?Z:2[N9j2P:4=j?5U_o2gk2F:82AmjlWfeWo6lInn9p6lIc7p=pfm3dYQVpnh2D8Keh6bWRjc3p3ST8RY4C8B]GXZ[`RX2jm=Lm;Re@c=k@Coi_bpRWnbSlS7l7?_34eUZe8L?jmAX5][TS5cNAQi^@bD:]0]>4So5kWb0lK<Eg=L8Om@kYQ0>4_W<`g@4Co`9W;9`LDO70JbFPFp]dp?02AO0SIc_0Q8n;lL8pT@_2b3Rk6_WLO9TC]=IKoo?W>Qp?7p65mWTSI<@gS84Q0AX9_@>8l7`BSdQj96OYQi0EG72pO>L7AD]_?RCTOc`RALbLKiVhRjWRiX@O3h3ajo1@[l3^OplCEYZ?cDVo?Z@mHoiQbD4W35bf@OWechpCk?b5R5dI31<[pM`An9WP`OdVXa?Q2eOb6;HIaLJ0`5g33f735@T=jT2f3`0=odLoS8c_U7m2g9GV>lgJo6^pRZH^?=a;[biCd1[NOkK:@0ihY?WkOTWD@YghX?Se`mlcWifFPm`HOX@o1jO8j`QaRQD8]I`5QQBHpKXob1DKlh:pnYFYkS7Xj7?@Q?52K:V^ObPJKc7?aX?Nc7O:Nnb3TjSGOm8p6I77c?NDOY<NDOi1f;]PeGe<>8n9PQ3]Q2XiS7Tmb3JN@TnSWmbC_i15OLPU?m17OSnR7b7?pS7d7?chZ5lRmPfo9R?b0W;EGg;m?b3^pk1P[Z30Gh72[S6Fp74E7S4LNc0ZL7eMBil7@:d]G_R38k028c124pYTB0dL8j6LZ`?bQiOoAVB8l57R7@560<Uj@iDJ1CbQo6LZ`?Y8N5e0hVaj00@p1AfQ81^Wi0:Nn;LoQ2PFgf6<60JMXJOZ:5RYhfT38:9OFBO4@9C4nYTULFJHMXkF2?^=j4@MJ_8PTdVlC6pFHOJ4O6VlLOBdj2R7j_oXKPigeYYBCnZULR^gWX3R88<8PZD4;3HMM9i8TSHdb]AVKLp8hSfYQhD:>VQoR>6Bao_@f_]S^MjFdVRBO_mYabhB2IpFK@G8i1:C@3<gA`IXoeC6Z;7hVSlp4kQD?l?U]ERZWoea9l4@OWW2;<F2@:_]VpWmbQ7llJcXG;>mQof>C8FX52=RV2Q?4bp28n][mdnPiCLX^<eG>LDZgdCMXWM8J@aWPOZC7dIB>McbM1Ganp45eooL8lT;@0^SAUOXk7QoILD]WfTMJnl^mfXe]dfPU38Rl4NPa;pV1Wi05cNM7XA0gUgGmPp;L@@288l0Rjf^?eidQed2RoTZ?>Hb=I3?iNnjLi3hjC_ja3_hb;n_YI41PV3U?m1co^W6jU3Ra<H=9Y[A0:gPk382R0J<=Dg@4Hh4N@jd1Nm1105V;j@mS6RGOS0bT0go66?5R7>O>@@:;np=54@UVe`Kfjao3KP4dVdm63XT`544:26]4RWP=OJIASjdAm0^Ao=g[boGZIeip80oReiOF<CQ0J5j@H1AMFA=>VM_4ZPn;7ij5>XWa26Ji18Q]@LhoDKZgHoi04bgioK7NWMcAZOcdn960QPP8:0QP;8EHOJQRid8S2p4B71e`al@fTCb_oeeKVWLJZM`?;;B0pijiVH@_QM042MN4_WAL72h30kdQCY^TJX1FUe018aUmFNHR4iHH4P1>Q05aP]^36Q72388Q2BP5aP6BM8Qpb?iP76Rp@9?mY3>a3pSO@2CP2Ea2ELiC7LP9o7pXbL=`2BaL_06c8eaLIHGJH3LX3N4JH_<gi3P84RHT@3dQTD70A9Q7VS9bi8maLbi8TbL>1:@A:08eaLjHGK@U@46OP8H_gAHRj2OHmAQM3IXNM8TbLY>2o15pQ@66O@?V;7l6i?V3911aiIBPbPm;aOXNF1;JY6`3C<G:V8DbLYHR@5dUR92EXNYa83AXNQ?V[b_1nH>043V;H76?Gm2HZbl@7ZG0A0]j2V1kM1=0K_6l6DPjiRH8SH2KPEO7L@HPjRhAHPjRhAi2emdL4_0K_a6dfQa6dfQa3d5`S@36Oa?V[b_1FPjJ0=e=aR:D1gL5P6k@7HfG0JX3MPE`Ic1Fn3>VN47ikBb_X956[JB4m=<0kM]956[KB4m=<1FnajGRSXQbKVHPb:WD7A3S7=UoL<GZSXQbCWBO>V;fAe@n]CLH_<]Km@n2G<Gm0O?fT88DPbO8876O_S6TO?aCRP]Ki0>OnL9A@Fe1Q2ikXdU<17K7Q2imAC_SS^S@1LM]9hbbgAePd??T;87d5c>R7LojHp41Q4V;7lW88LbLX980dbVHbLLP?o9g1PR3@5@Sj2QQLR3@5@Sj2QQJR3i6fH_@HiVH0BjYH_i7a19Y>:P1LXQjHBZS2H07JH_X0mX6cH_6i65NH_Xa_Q6V;:]KXSjgA@1<N_8825>H_XLDQa4dU3452CXNjQa4dU72C<G72K<GN84Qb7eSjR2lJU1IGHSj2GXNj>o7gH_a6LM9Q@4LMQ?V;:@m4JH_X0bCa<V;@BHm;<>P=GPQ@nJaj7m3__090W`E<4R2A<GH3S?P<Qk5oH_0o0Xj`S@4Lo1[0n_POPV`H8C]3m47`270Io7R7dAQ@gASj2K7Q3P<p3bQM370Io7eC;8T14bCWX15OHi0=^P@6a87Kc44c0Vj;09oI324BH_VXQ9P<pL7Q9P<pL7Q8PE`L4O@80di@B@00diHB@0PppX0`BX1in;:a[4X003jd0mo5a=0Jo2obL=Pd>05g0NpZQL2K<W0D4SLD0G2ip?78SIU2@RGa=0MlJ0p9Q>0Ej2C0pp89fAH2ipW91T10plPTTXeQ@66`UaTVe4W2I<WW0UX45Y2I0:dK:DYZ31[0][SE_REb5N7D:0F_2Fb5NW9@FecFiBGm:61o2H2SH63I:SIj2L6eT6f]6ge6hm6iB58>RA>dQ>fb>h1?jU:PNg3OkSOo3P24F4]g=2dPa2Q:TQ>4RBTRF4SIH>=cA?2BABBCRBRYcDD8;M9bPY<YY=A6>fI>_TWo4F0UH2UX65SAP;AZBIZCQZDYJ:V;;m>5Y6?gfZb7aJmQ@P81i5@K2a7Qg0",wind={{12,26,3,13,-55,0},{32,35,6,13,0,34},{56,67,8,17,0,34},{84,93,12,28,0,11},{101,116,20,33,60,0},{124,140,20,33,-50,0},{152,155,19,30,0,34},{160,163,7,21,0,34},{172,185,10,17,0,34},},rides={},w=200,y0=0,f0=0,name="VENTILA}C~AO",cps={{3,14},{49,14},{70,14},{96,31},{118,31},{144,31},{166,14},},pits={{56,67,132},{106,113,260},{130,132,260},{172,185,132},},water={},zones={{84,93},{152,163},},e={
+{n=3,pt=1,wind={{12,26,3,13,-55,0},{32,35,6,13,0,34},{56,67,8,17,0,34},{84,93,12,28,0,11},{101,116,20,33,60,0},{124,140,20,33,-50,0},{152,155,19,30,0,34},{160,163,7,21,0,34},{172,185,10,17,0,34},},rides={},w=200,y0=0,f0=0,name="VENTILA}C~AO",cps={{3,14},{49,14},{70,14},{96,31},{118,31},{144,31},{166,14},},pits={{56,67,132},{106,113,260},{130,132,260},{172,185,132},},water={},zones={{84,93},{152,163},},e={
 {"lamp",8,3,0},{"lamp",28,3,0},{"lamp",40,3,0},{"lamp",52,3,0},{"lamp",72,3,0},{"lamp",72,20,0},{"lamp",80,3,0},{"lamp",80,20,0},{"lamp",98,20,0},{"lamp",118,20,0},{"lamp",122,20,0},{"lamp",146,20,0},{"lamp",166,3,0},{"lamp",190,3,0},{"fan",20,9,22},{"fan",50,9,20},{"fan",88,10,26},{"fan",109,26,22},{"fan",136,26,22},{"fan",157,15,26},{"crawler",17,14,0},{"sent",28,14,0},{"crawler",43,8,0},{"mine",50,6,0},{"mine",63,5,0},{"sent",79,14,0},{"i_hp",76,8,0},{"turret",86,3,0},{"i_en",74,26,0},{"crawler",79,26,0},{"crawler",99,31,0},{"mine",116,25,0},{"sent",121,31,0},{"turret",127,20,0},{"sent",138,31,0},{"i_hp",145,31,0},{"crawler",149,31,0},{"mine",157,16,0},{"mine",161,9,0},{"mine",176,7,0},{"mine",184,8,0},{"i_en",168,14,0},{"sent",191,14,0},{"door",195,14,0},}},
-{nt=137,zn=11525,z="o?e3g^2FUZ7]:FpTmX000PEYQ84QEYK[;<feWEM8JcO8:MQc54Y7JL1XfS29W[[jgWKO_nYn:R:L=;epV=jkRC;VC3^ooK1:T=c9Gm8piA=Ed2ES2jW2fAQM:D:DX[@E3UCfM8Nc7k@i;mFbkXSb[:>8mEMQ;1X5R7X5R`fF7:WmJ`5ElKo9N`b[9Ncn^dM]i?@5lWO1dWiICCGp7M886<mQ:lCe7XC8miOa?]piI?V?PfoePE[nFP]UZn9WLYXO:D4G0G]bW31bWiICCGaFD6]DXNeO<KiLRGOm@iS7n7?j;Y2X]8PWN=T>b[?Bk7:PP?NcWP1:pb0VVpO04Ro06dTM12AkGgj@o9792Rk6_WL<ODPR9jH63Tn82A8@4JR;41Xk40=>7Z7Pdn3PFh70@70YZD550Y<UILPU?7ibT3jALRmCoE<R;VlmT6A2p;5b72PX?Nap7oPl`@jLX@jJXf>ZF2PHDnWX0hO82Ll3Z0[?@3Gc32k>J<L?j@n5J1<^B>F8lUdoiAnb3Fpi1SOmXoQFM8L?I8NK8RjahTdUTGi2TiQ84000QH<^?h_F^a2XaO0]5k7]H=3<OOo5nQ_fb2OX;@pHQpe^mPQBG:XoS3emohW3lida>RSob3U?mn7O8T0Bo2^o5DciOn9NadhXp<Pf3UKPlEQ^1JQ^pLldRo<M[ODWR5A24pS5DnchpS[p4_PV?mn7O8NabW3Nh2BFm`o42PU?N@ppI4ALPe?J@l3PEp9>P0?N;T=N`n34C1mFP1]pn9GGmJRhKm0:iS7@0?`Df1_G1NGH8>D2j84[C1Z@>N3RLiFM>4WNN[pQcaOO[p?opD[CEYTGhYiW1KFmP_p@Dk1^p;cUENgkRCO33ZfU8>UoH>=Ph29PQB?6:0n]9W4XNQ54VoWOS7@>Om0ZI:T_ZKeN>ZOTOMP@Mo2l2j3lFC[?:T`_;DZ``mZfUd`a3ZWE`0D[>Vi3=4b7kJh?pd?jamcoHnCii^H35alBo0RAoCWEhp?D>jUc?;eho4>NC0CCQW0NQm3[d@]Z3RZSA2>?IP]lP_C2Op<i3cNj:>PX38P878@mWB:1<dQTKaYoo47RpjW1YNg;>4?P:<0H:dQaYe2VR3n=iDOOBAm:X1INiL6T4O@DM8B@lIaPNX1oBQh9G?E[a?1DpBCD0Z027c7[p3Aj?N`l8Xje]pG=:6FUOY]?HhOaDXIOCRVbP8:g7mlGXU`a2l]hmC@Xoap4eSj3_HO36]Z1Ri?l<VCaPoPfCiQj3LUp35m@`k@F>Zaj@?]nmFo?o@<N3OVB03P05aPm^38P0N0QNV;i`4XP5aP6Rb15T07m08RdbkdHS8819<AO:g0PlIRAQ:HAD]b5a06cX?5K0an<7ea6iiT>m07cHC_SiIC7cH3?mQ?0BO:g8Tl299@4KHTTG8Pj@cMTT4DR:HBc;:<WCPRDR7dfQXaLDb:H9eaLJ95db5`iS<gem`I3H8b1be]Q<b1^YICCSV=V167@30R7JCdVgAd6fe>caL]Y2_YCI]YA<=KPS?>8W<g@W:HW>53g5?k9B]K:`iSONh]1@9>V=2R@0a@8:B<WRHelV=>:U=@BB0PBF:Q=bSMdiE]@ncM4>aiS5ZGH2S`feW@36?VR1DmQ6<N=53Xi3?X`jH_26Oi1NVDNEai3Aade>V55K2AadeHVIAbVa0d5R@K>4Z@KRW=b3:N>jYX7Q0Xi3QA8PjRN4B01gX7=D`P0][V2K]KX3Ti?4?Xi3CXNj>2IXNn9a1<GH2ogL7Q9iKdbLQ9iKpW52CahVl8>P0KX1:o@18a6=Xi3KP0K1LZ3MP0K1LZ3AHmI>:PCM@<aX^D6_ai7<MPZD6VPW9?4VP[;oa]b3Q0iIRfQX85021ad4[3CQZ?Q<VK7ZkCTH>F=8p2Kge0`p@P=3oKG5;@o94Hd@9PE4naR=5i`S28Ap><HC804H3K]K72BQb7o]9eQk=K23XN1BQjR7m^Q1KR7m^Q1KR7m^Q2KR7m^Q7gM@M5VHhi12]b6T5^o4?@P=NajlYX12]jQa5@0hPUdFUc@7a8GY<m1<c5o0Sgi1Bm1p0`p@3XjSYP00=^J:@10=^H8>0=^Q?af9T04a5?af946b2LMe1_ef]:kA]0GW2Q5g0BHl@X38Q=4IC>afY3Q0KR5ika:Nj[070]b42SHQo6J]AC1G@K:g4k@K2?g4gH_iPoc7pm>]bL:RA`3K<G2K2IX=5K2JPg4m3f;i76pW@4kKi3fCC1R0f;78a6_P`=38a6_P`^02]1Z1^YD6_]93a:KicVBFXdV@0a:KHdV6a:KHdV6il5g]I7Z:PcIC0o8KJ0[]11PdhCQ3K2M@mT1HU=e12]Uc0M0Z=1D4al`1R5Q>al`0R5Q>@`[0R5Q7K2D4@0Gm0_O3M0SL14=al7H2SH72I<Wb@VcD6d2IXN>3JBCJD;TQkI=]Y^31N1^QKNSKI1a9_]7j<7jc2XCMI?gj>gU5PWmBS;PNg3Ok[5a?pj?c1aFP09X1AH;@Q<TQ>4R7SW81Um:XD@0o8g=0O4l6`0",wind={},rides={50,120,},w=176,y0=0,f0=0,name="ELEVADOR",cps={{3,14},{46,14},{82,14},{116,14},{152,14},},pits={{91,94,132},{50,79,138,1},{120,149,138,1},},water={},zones={},e={
+{n=4,pt=1,wind={},rides={50,120,},w=176,y0=0,f0=0,name="ELEVADOR",cps={{3,14},{46,14},{82,14},{116,14},{152,14},},pits={{91,94,132},{50,79,138,1},{120,149,138,1},},water={},zones={},e={
 {"lamp",9,3,0},{"lamp",20,3,0},{"lamp",32,3,0},{"lamp",42,3,0},{"lamp",84,3,0},{"lamp",98,3,0},{"lamp",112,3,0},{"lamp",154,3,0},{"lamp",168,3,0},{"crawler",12,14,0},{"sent",19,14,0},{"crawler",29,14,0},{"i_en",24,10,0},{"guard",37,14,0},{"i_hp",44,14,0},{"drone",95,6,0},{"guard",101,14,0},{"sent",105,12,0},{"turret",110,3,0},{"i_hp",116,14,0},{"i_en",153,14,0},{"crawler",160,14,0},{"sent",165,14,0},{"door",170,14,0},}},
-{wind={},rides={},w=182,y0=68,f0=120,name="N{UCLEO",cps={{3,14},{36,12},{58,14},{76,31},{120,31},{147,31},},pits={{15,19,132},{31,34,132},{43,56,132},{104,117,260},},water={},zones={{65,74},},e={
+{n=5,pt=1,wind={},rides={},w=182,y0=0,f0=0,name="N{UCLEO",cps={{3,14},{36,12},{58,14},{76,31},{120,31},{147,31},},pits={{15,19,132},{31,34,132},{43,56,132},{104,117,260},},water={},zones={{65,74},},e={
 {"lamp",8,3,0},{"lamp",26,3,0},{"lamp",38,3,0},{"lamp",60,3,0},{"lamp",78,20,0},{"lamp",92,20,0},{"lamp",120,20,0},{"lamp",128,20,0},{"lamp",142,20,0},{"lamp",160,20,0},{"lamp",172,20,0},{"arc",11,3,0},{"arc",24,3,60},{"stalk",28,3,0},{"sent",40,12,0},{"drone",50,5,0},{"turret",61,3,0},{"i_hp",59,14,0},{"press",82,20,0},{"stalk",89,20,0},{"arc",94,20,0},{"sent",99,31,0},{"drone",111,22,0},{"i_hp",119,31,0},{"arc",123,20,40},{"stalk",132,20,0},{"turret",139,20,0},{"sent",143,31,0},{"i_hp",148,31,0},{"i_en",150,31,0},{"boss",172,31,0},}},
 }
 
@@ -78,7 +87,8 @@ DF={
  drop=.42,     -- chance de um inimigo soltar um item
  prensa=2,     -- dano da prensa
  coleira=110,  -- distancia que o drone persegue a partir do seu posto
- chefe=84,     -- vida do chefe
+ chefe=84,     -- vida dos chefes: ESCAVADEIRA K-9 (setor 5)
+ draga=48,     -- DRAGA S-1 (setor 1)
  vento=1,      -- forca do vento que empurra para os lados (setor 3)
  mina=1,       -- dano da explosao da mina (setor 3)
  desce=2,      -- velocidade da descida do elevador (setor 4)
@@ -267,26 +277,14 @@ function upfx()
  sweep(PT) sweep(BM)
 end
 
----------------------------------------------------------------- MAPAS COMPRIMIDOS
--- os setores 3 e 4 trazem blocos e mapa proprios dentro do codigo; os outros usam o mapa do cartucho
-function unz(l)
- local s,p,b,k,o,n=l.z,1,0,0,{},0
- local function g(c) while k<c do local v=s:byte(p) or 48 p=p+1 if v>92 then v=v-1 end b=b|(v-48)<<k k=k+6 end local r=b&((1<<c)-1) b=b>>c k=k-c return r end
- local function e() local c=0 while g(1)==0 do c=c+1 end return (1<<c)|g(c) end
- while n<l.zn do
-  if g(1)==0 then o[n]=g(8) n=n+1 else local c=e()+1 local h=e()-1 local d=(h<<4|g(4))+1 for i=1,c do o[n]=o[n-d] n=n+1 end end
- end
- n=l.nt*32 for i=0,n-1 do poke(0x4000+i,o[i]) end
- for i=0,l.nt-1 do for j=0,2 do fset(i,j,o[n+i]>>j&1==1) end end n=n+l.nt
- for x=0,l.w-1 do for y=0,33 do mset(x,y,o[n]) n=n+1 end end
- for x=0,59 do for y=0,16 do mset(x,102+y,o[n]) n=n+1 end end
-end
-function maps(n) sync(69,0,false) if LV[n].z then unz(LV[n]) end end
+---------------------------------------------------------------- BANCOS
+-- cada setor tem um banco com blocos, sprites, mapa e flags; sync so vale uma vez por quadro
+function maps(i) sync(71,LV[i].n-1,false) end
 
 ---------------------------------------------------------------- JOGO
 WNAME={"PULSO","DISPERSOR","PERFURANTE"}
 function newgame() lives=3 score=0 WP=1 HV={true,false,false} EN=0 loadlv(1) end
-function loadlv(n) LN=n L=LV[n] PN=n maps(n) CP=1 BOSSD=false spawn() mode="card" MT=0 FD=4 FT=0 end
+function loadlv(i) LI=i L=LV[i] LN=L.n PN=LN maps(i) CP=1 BOSSD=false spawn() mode="card" MT=0 FD=4 FT=0 end
 function spawn()
  ES={} SH={} EB={} PT={} BM={} BOSS=nil ARENA=false
  setrides() for _,e in ipairs(L.e) do add(e[1],e[2]*8,e[3]*8,e[4]) end
@@ -295,7 +293,8 @@ function spawn()
  CX=max(0,min(L.w*8-240,P.x-90)) CY=camy() SHK=0 FC=60
 end
 
-SZ={crawler={14,14,2},drone={14,12,2},sent={12,22,3},turret={14,13,3},stalk={12,12,3},mine={12,12,2},guard={12,22,4},miss={12,6,1},boss={44,48,84}}
+SZ={crawler={14,14,2},drone={14,12,2},sent={12,22,3},turret={14,13,3},stalk={12,12,3},mine={12,12,2},guard={12,22,4},miss={12,6,1},boss={44,48,84},draga={30,24,48}}
+BN={boss="ESCAVADEIRA K-9",draga="DRAGA S-1"} -- nomes dos chefes
 function add(t,x,y,a)
  local z=SZ[t] local e={t=t,x=x,y=y,w=16,h=16,a=a or 0,tm=a or 0,f=1,vx=0,vy=0,fl=0,x0=x,y0=y}
  if z then e.w=z[1] e.h=z[2] e.hp=z[3] e.foe=true end
@@ -303,10 +302,9 @@ function add(t,x,y,a)
  if t=="turret" or t=="drone" then e.x=x+1 end
  if t=="i_w2" and HV and HV[2] or t=="i_w3" and HV and HV[3] then return end
  if t:sub(1,2)=="i_" then e.y=y-16 e.item=true end
- if t=="boss" then e.hp=DF.chefe end
  if t=="press" or t=="arc" then local r=y//8 while r<33 and not fget(mget(x//8,r+L.y0),0) do r=r+1 end e.fy=r*8 end
  if t=="door" then e.w=12 e.h=30 e.x=x+10 e.y=y-30 end
- if t=="boss" then BOSS=e e.st="wait" e.on=false end
+ if BN[t] then BOSS=e e.boss=true e.st="wait" e.on=false e.hp=t=="boss" and DF.chefe or DF[t] e.mx=e.hp end
  ES[#ES+1]=e return e
 end
 
@@ -608,7 +606,7 @@ function U.wave(e)
  if ov(P,e) then damage(1,e.x+4) end if e.x<CX-10 then e.dead=true end
 end
 function U.door(e)
- if P.gr and not P.dead and ov(P,e) and mode=="play" then mode="clear" MT=0 snd("door") score=score+1000 end
+ if P.gr and not P.dead and ov(P,e) and mode=="play" then local n=LV[LI+1] mode=n and n.n==LN and "pass" or "clear" MT=0 snd("door") score=score+1000 end
 end
 function U.item(e)
  if e.grav then e.vy=min(3,e.vy+.12) if mvy(e,e.vy) then e.vy=0 end if e.tm>420 then e.dead=true end end
@@ -619,18 +617,23 @@ function U.item(e)
   e.dead=true score=score+50 snd("item") spark(e.x+e.w/2,e.y+e.h/2,8,9,.8)
  end
 end
--- chefe: o nucleo so sofre dano com a comporta aberta
+-- chefes: entrada na arena e explosao final sao iguais para todos
+function arena(e,d)
+ if not ARENA and P.x>(L.w*8-240)+d then ARENA=true e.st="enter" e.k=0 MSG={BN[e.t],140} snd("groan") end
+ e.k=(e.k or 0)+1 return ARENA
+end
+function dying(e,x,y,w,h)
+ if e.k%6==0 then boom(x+rnd(w)-8,y+rnd(h)-8) snd("boom") SHK=4 end
+ if e.k==150 then snd("bigb") SHK=24 for i=1,14 do boom(x+rnd(w)-8,y+rnd(h)-8) spark(x+w/2,y+h/2,6,i%2==0 and 9 or 8,3) end e.dead=true score=score+5000 mode="clear" MT=0 end
+end
+-- ESCAVADEIRA K-9: o nucleo so sofre dano com a comporta aberta
 function U.boss(e)
- if not ARENA then
-  if P.x>(L.w*8-240)+44 then ARENA=true e.x=L.w*8+20 e.st="enter" e.k=0 MSG={"ESCAVADEIRA K-9",140} snd("groan") end
-  return
- end
- e.k=e.k+1
+ if not ARENA then e.x=L.w*8+20 end
+ if not arena(e,44) then return end
  local fast=e.hp<DF.chefe/2 local R=L.w*8
  local function go(s) e.st=s e.k=0 end
  if e.st=="dying" then
-  if e.k%6==0 then boom(e.x+rnd(50)-6,e.y+rnd(46)-4) snd("boom") SHK=4 end
-  if e.k==150 then snd("bigb") SHK=24 for i=1,14 do boom(e.x+rnd(60)-10,e.y+rnd(50)-6) spark(e.x+20,e.y+24,6,i%2==0 and 9 or 8,3) end e.dead=true score=score+5000 mode="clear" MT=0 end
+  dying(e,e.x,e.y,50,46)
   return
  end
  if e.st=="enter" then e.x=e.x-.7 if e.k%12==0 then snd("tread",e.x) end if e.x<R-66 then go("wait") end return end
@@ -659,11 +662,75 @@ function U.boss(e)
  if fast and T%9==0 then smoke(e.x+36,e.y-6,14) end
  if ov(P,{x=e.x,y=e.y+6,w=44,h=42}) then damage(2,e.x+20) P.x=min(P.x,e.x-10) end
 end
+-- DRAGA S-1: vive nos fossos. O borbulhar avisa de onde ela sai; so a boca aberta sofre dano
+function U.draga(e)
+ local R=L.w*8-240 local q,B=e.q or 1,L.pits
+ local function px(i) local p=B[#B-2+i] return (p[1]+p[2]+1)*4 end -- os dois ultimos fossos sao os da arena
+ local function go(s) e.st=s e.k=0 end
+ if not e.sg then e.sg={} e.cx=px(2) e.cy=330 for i=1,8 do e.sg[i]={x=e.cx,y=330} end end
+ if not arena(e,30) then return end
+ local fast=e.hp<e.mx/2
+ e.open=false
+ if e.st=="dying" then e.open=true e.cy=min(e.cy+.12,246) dying(e,e.cx-22,e.cy-18,44,40)
+ elseif e.st=="enter" then e.cy=330 if e.k>110 then e.n=0 go("wait") end
+ elseif e.st=="wait" then -- escondida: escolhe o fosso e o golpe
+  if e.k==1 then
+   e.n=e.n+1 local o={"lob","jump","jato","jump"} e.nx=o[(e.n-1)%4+1]
+   e.q=abs(P.x-px(1))>abs(P.x-px(2)) and 1 or 2 if e.nx=="jump" then e.q=3-e.q end
+   e.cx=px(e.q) e.cy=330 for _,g in ipairs(e.sg) do g.x=e.cx g.y=330 end
+  end
+  if e.k>12 then if e.k%4==0 then spark(e.cx-14+rnd(28),258,2,12,1) smoke(e.cx-14+rnd(28),256,11) end if e.k%16==0 then snd("splash",e.cx) end end
+  if e.k>(fast and 46 or 62) then go(e.nx) snd("fall",e.cx) spark(e.cx,256,20,12,2.2) SHK=4 end
+ elseif e.st=="lob" or e.st=="jato" then
+  if e.k<150 then e.cy=e.cy+(229+sin(e.k*.07)*3-e.cy)*.09 else e.cy=e.cy+min(3.2,(e.k-150)*.12) end
+  if e.k<56 then e.f=P.x+5>e.cx and 1 or -1 end
+  e.open=e.k>34 and e.k<150
+  if e.st=="lob" then
+   if e.k>=56 and e.k<=(fast and 122 or 100) and (e.k-56)%22==0 then local g=add("glob",e.cx+e.f*20-4,e.cy-6) g.vy=-2.7 g.vx=max(-2,min(2,(P.x+1-g.x+P.vx*18)/52)) e.f=P.x+5>e.cx and 1 or -1 snd("spread",e.cx) e.rc=5 end
+  else
+   if e.k==50 then snd("charge") end if e.k>=84 and e.k<126 and e.k%10==4 then snd("beam") end
+   if e.k>=84 and e.k<126 and ov(P,{x=e.f>0 and e.cx+16 or R,y=e.cy-6,w=e.f>0 and R+240-e.cx-16 or e.cx-16-R,h=9}) then damage(2,e.cx) end
+  end
+  if e.k>182 then go("wait") end
+ elseif e.st=="jump" then
+  local a,b=px(e.q),px(3-e.q) local t=e.k/(fast and 58 or 66) local function arc(t) t=max(0,min(1,t)) return a+(b-a)*t,290-420*t*(1-t) end
+  if t<=1 then e.f=b>a and 1 or -1 e.cx,e.cy=arc(t) else if e.cy<300 then spark(b,256,20,12,2.2) snd("splash",b) SHK=4 end e.cy=330 end
+  for i,g in ipairs(e.sg) do g.x,g.y=arc(t-i*.066) end -- o corpo passa pelo mesmo arco
+  if e.k>(fast and 96 or 112) then e.jn=(e.jn or 0)+1 if fast and e.jn%2==1 then e.q=3-e.q e.k=0 e.cx=px(e.q) for _,g in ipairs(e.sg) do g.x=e.cx g.y=330 end else e.jn=0 go("wait") end end
+ end
+ if e.rc and e.rc>0 then e.rc=e.rc-1 end
+ local y=e.cy+8
+ for i,g in ipairs(e.sg) do
+  if e.st~="jump" then g.x=g.x+(e.cx-(e.f or 1)*(i<3 and 9 or 5)+sin(T*.05+i)*2-g.x)*.2 g.y=y+i*14-6 end
+  if e.st~="dying" and g.y<262 and ov(P,{x=g.x-8,y=g.y-8,w=16,h=16}) then damage(1,g.x) end
+ end
+ e.x=e.cx-15 e.y=e.cy-12
+ if e.st~="dying" and e.cy<262 and ov(P,e) then damage(2,e.cx) end
+end
+-- bolha de acido: sobe, cai e respinga
+function U.glob(e)
+ e.w=8 e.h=8 e.vy=e.vy+.1 e.x=e.x+e.vx e.y=e.y+e.vy
+ if e.tm%5==0 then smoke(e.x+4,e.y+4,11) end
+ if ov(P,e) then damage(1,e.x+4) e.dead=true end
+ if sol(e.x+4,e.y+8) or e.y>268 then e.dead=true snd("splash",e.x) end
+ if e.dead then spark(e.x+4,e.y+4,10,12,1.3) end
+end
+-- onde o tiro pega: 1 fere, 2 bate na couraca
+BH={}
+function BH.boss(e,s)
+ if s.x>e.x+4 and s.x<e.x+26 and s.y>e.y+17 and s.y<e.y+42 then return e.open and 1 or 2 end
+ if s.x>e.x+14 and s.x<e.x+50 and s.y>e.y and s.y<e.y+48 then return 2 end
+end
+function BH.draga(e,s)
+ if e.cy>262 then return end
+ if abs(s.x-e.cx)<19 and abs(s.y-e.cy)<15 then return e.open and s.vx*e.f<0 and 1 or 2 end
+ for _,g in ipairs(e.sg) do if abs(s.x-g.x)<9 and abs(s.y-g.y)<9 then return 2 end end
+end
 
 function hurt(e,d)
  e.hp=e.hp-d e.fl=4 snd("ping",e.x)
  if e.hp>0 then return end
- if e.t=="boss" then e.st="dying" e.k=0 e.open=true EB={} for _,o in ipairs(ES) do if o.t=="miss" or o.t=="wave" then o.dead=true end end return end
+ if e.boss then e.st="dying" e.k=0 e.open=true EB={} for _,o in ipairs(ES) do if o.t=="miss" or o.t=="wave" or o.t=="glob" then o.dead=true end end return end
  e.dead=true boom(e.x+e.w/2,e.y+e.h/2) if e.t=="sent" then boom(e.x+e.w/2+3,e.y+4) end
  spark(e.x+e.w/2,e.y+e.h/2,12,14,1.8) spark(e.x+e.w/2,e.y+e.h/2,6,8,1.4) snd("boom",e.x) SHK=max(SHK,3)
  score=score+({crawler=100,drone=150,sent=300,turret=250,stalk=350,mine=120,guard=500,miss=50})[e.t]
@@ -673,11 +740,11 @@ end
 function upents()
  if FC>0 then FC=FC-1 end
  for i=1,#ES do local e=ES[i]
-  if e.t=="boss" or abs(e.x-CX-120)<190 and abs(e.y-CY-68)<125 then
+  if e.boss or abs(e.x-CX-120)<190 and abs(e.y-CY-68)<125 then
    e.tm=e.tm+1 if e.fl>0 then e.fl=e.fl-1 end
    if e.item then U.item(e) elseif U[e.t] then U[e.t](e) end
-   if e.foe and e.t~="boss" and e.t~="miss" and not e.dead and ov(P,e) then if e.t=="mine" then e.k=99 end damage(1,e.x+e.w/2) end
-   if e.foe and e.t~="drone" and e.t~="miss" and e.t~="boss" then for _,q in ipairs(L.pits) do if e.x+6>q[1]*8 and e.x+6<q[2]*8+8 and e.y+e.h>q[3]+4 and e.y<q[3]+40 and e.t~="mine" and not e.wall then e.dead=true if not q[4] then spark(e.x+6,q[3],10,12,1.5) snd(LN==3 and "crash" or "splash") end end end end
+   if e.foe and not e.boss and e.t~="miss" and not e.dead and ov(P,e) then if e.t=="mine" then e.k=99 end damage(1,e.x+e.w/2) end
+   if e.foe and e.t~="drone" and e.t~="miss" and not e.boss then for _,q in ipairs(L.pits) do if e.x+6>q[1]*8 and e.x+6<q[2]*8+8 and e.y+e.h>q[3]+4 and e.y<q[3]+40 and e.t~="mine" and not e.wall then e.dead=true if not q[4] then spark(e.x+6,q[3],10,12,1.5) snd(LN==3 and "crash" or "splash") end end end end
   end
  end
  sweep(ES)
@@ -687,12 +754,8 @@ function upents()
   elseif sol(s.x,s.y) then s.dead=true spark(s.x-s.vx,s.y,3,9,.8) snd("clink",s.x)
   else for _,e in ipairs(ES) do
    if e.foe and not e.dead and not s.dead and not s.h[e] then
-    if e.t=="boss" then
-     if e.st~="dying" then
-      if s.x>e.x+4 and s.x<e.x+26 and s.y>e.y+17 and s.y<e.y+42 then
-       s.dead=true if e.open then hurt(e,s.d) spark(s.x,s.y,4,8) else snd("clink",s.x) spark(s.x,s.y,3,5,.9) end
-      elseif s.x>e.x+14 and s.x<e.x+50 and s.y>e.y and s.y<e.y+48 then s.dead=true snd("clink",s.x) spark(s.x,s.y,3,5,.9) end
-     end
+    if e.boss then local r=ARENA and e.st~="dying" and BH[e.t](e,s)
+     if r then s.dead=true if r==1 then hurt(e,s.d) spark(s.x,s.y,4,8) else snd("clink",s.x) spark(s.x,s.y,3,5,.9) end end
     elseif s.x>e.x-3 and s.x<e.x+e.w+3 and s.y>e.y-2 and s.y<e.y+e.h+1 and e.t=="guard" and e.st~="aim" and s.k~=3 and s.vx*e.f<0 then s.dead=true snd("clink",s.x) spark(s.x,s.y,4,5,1) e.sh=4
     elseif s.x>e.x-3 and s.x<e.x+e.w+3 and s.y>e.y-2 and s.y<e.y+e.h+1 then
      hurt(e,s.d) spark(s.x,s.y,4,9) s.h[e]=true if s.k~=3 then s.dead=true end
@@ -807,6 +870,23 @@ function D.boss(e,x,y)
  end
  if e.rc and e.rc>2 then flash(bx-3,by+25) end
 end
+function tapa(c,x,y) map(c,L.y0+31,3,3,x,y,15) end
+function D.glob(e,x,y) circ(x+4,y+4,4,0) circ(x+4,y+4,3,11) circ(x+4,y+4,2,12) pix(x+3,y+3,5) line(x+4,y+4,x+4-e.vx*3,y+4-e.vy*3,12) end
+function D.draga(e,x,y)
+ if not ARENA or not e.sg then return end
+ local ox,oy=x-e.x,y-e.y local fl=(e.f or -1)>0 and 1 or 0 local cx,cy=e.cx+ox-(e.f or 1)*(e.rc or 0),e.cy+oy
+ for i=#e.sg,1,-1 do local g=e.sg[i] if g.y+oy<150 then if i==#e.sg then ms("cauda",g.x+ox-8,g.y+oy-8,fl) else ms("gomo",g.x+ox-12,g.y+oy-12,fl) end end end
+ if cy<160 then
+  ms("draga",cx-(fl==1 and 28 or 20),cy-20,fl)
+  local mx=cx+(fl==1 and 4 or -4) if e.fl>0 then white(false) end
+  if e.open then local p=e.st=="jato" and min(3,e.k/28) or T//6%3 circ(mx,cy,5,6) circ(mx,cy,4,7) circ(mx,cy,2+p*.6,8) circ(mx-1,cy-1,1,e.fl>0 and 5 or 9) else circ(mx,cy,5,0) line(mx-5,cy,mx+5,cy,14) line(mx,cy-6,mx,cy+6,13) end
+  if e.st=="jato" and e.k<126 then local a=mx+(fl==1 and 8 or -8) local b=fl==1 and 240 or 0
+   if e.k>50 and e.k<84 then if e.k%4<2 then line(a,cy,b,cy,4) end
+   elseif e.k>=84 then local l,w,h=min(a,b),abs(b-a),4+T%2 rect(l,cy-h,w,h*2,2) rect(l,cy-h+1,w,h*2-2,3) rect(l,cy-2,w,4,4) rect(l,cy-1,w,2,5) for i=1,6 do pix(l+(i*37+T*7)%w,cy-h-1+i%2*(h*2+2),4) end end end
+ end
+ -- a borda do fosso e o acido ficam na frente do corpo
+ local cc,yy=floor(CX),floor(CY) for i=#L.pits-1,#L.pits do local q=L.pits[i] local a=q[1]*8-cc acid(a,(q[2]-q[1]+1)*8,q[3]-yy) tapa(q[1]-3,a-24,248-yy) tapa(q[2]+1,(q[2]+1)*8-cc,248-yy) end
+end
 function drawplayer()
  local p=P if p.dead or (p.inv>0 and p.inv%6<3 and mode=="play") then return end
  local n="h_idle"
@@ -815,6 +895,7 @@ function drawplayer()
  ms(n,p.f==0 and x-4 or x-10,y+(p.dk and 0 or 0),p.f)
  if p.mz and p.mz>0 then flash(x+5+(p.f==0 and 17 or -17),(p.dk and p.y+5 or p.y+9)-cy) end
 end
+function acid(x,w,s) rect(x,s,w,14,10) for i=0,w-1 do local h=sin(i*.35+T*.06)+sin(i*.13-T*.04) pix(x+i,s-1+floor(h+.5),h>.6 and 12 or 11) if (i*7+T//9)%23==0 then line(x+i,s+4,x+i+3,s+4,11) end end end
 function scene()
  cls(0)
  local cx,cy=floor(CX),floor(CY) local ox,oy=floor(cx*.4)%480,floor(cy*.4+EO)%136
@@ -825,7 +906,7 @@ function scene()
  -- acido no fundo dos fossos
  for _,q in ipairs(L.pits) do local x,w,s=q[1]*8-cx,(q[2]-q[1]+1)*8,q[3]-cy
   if q[4] then elseif LN==3 then if x<240 and x+w>0 and s<140 and s>-20 then rect(x,s+1,w,16,0) rotor(x,s+2,w) end
-  elseif x<240 and x+w>0 and s<140 and s>-20 then rect(x,s,w,14,10) for i=0,w-1 do local h=sin(i*.35+T*.06)+sin(i*.13-T*.04) pix(x+i,s-1+floor(h+.5),h>.6 and 12 or 11) if (i*7+T//9)%23==0 then line(x+i,s+4,x+i+3,s+4,11) end end
+  elseif x<240 and x+w>0 and s<140 and s>-20 then acid(x,w,s)
    if T%26==0 then smoke(q[1]*8+rnd(w),q[3]-2,11) end end
  end
  if RD and RD.st==2 then drawride(RD) else map(cx//8,L.y0+cy//8,min(31,240-cx//8),min(L.rides[1] and 17 or 18,34-cy//8),-(cx%8),-(cy%8),15) end
@@ -862,7 +943,7 @@ function hud()
  rectb(110,3,30,5,13) if EN>0 then rect(111,4,EN,3,9) end
  print(string.format("%06d",score),150,3,5,true)
  print("x"..max(0,lives),222,3,14,true) rect(211,2,8,7,3) rect(213,4,6,2,8) line(211,2,218,2,4)
- if ARENA and BOSS and BOSS.st~="enter" then rect(60,126,120,8,0) rectb(60,126,120,8,14) rect(62,128,floor(116*max(0,BOSS.hp)/DF.chefe),4,7) line(62,128,62+floor(115*max(0,BOSS.hp)/DF.chefe),128,8) end
+ if ARENA and BOSS and BOSS.st~="enter" then rect(60,126,120,8,0) rectb(60,126,120,8,14) rect(62,128,floor(116*max(0,BOSS.hp)/BOSS.mx),4,7) line(62,128,62+floor(115*max(0,BOSS.hp)/BOSS.mx),128,8) end
  if MSG then MSG[2]=MSG[2]-1 if MSG[2]%8>1 or MSG[2]<80 then local w=tlen(MSG[1]) rect(116-w//2,36,w+8,11,0) ctr(MSG[1],39,9) end if MSG[2]<=0 then MSG=nil end end
 end
 
@@ -891,15 +972,18 @@ function MD.card() cls(0) ctr("SETOR "..LN,52,14) big(L.name:gsub("[{~^}]",""),1
 function accents(s,x,y) for i=1,#s do local k=s:sub(i,i) if k=="{" then line(x+4,y-2,x+6,y-4,5) line(x+5,y-2,x+7,y-4,5) elseif k=="~" then line(x+1,y-2,x+3,y-4,5) line(x+3,y-4,x+6,y-2,5) line(x+6,y-2,x+8,y-4,5) elseif k=="}" then line(x+4,y+12,x+5,y+13,11) line(x+5,y+13,x+3,y+15,11) else x=x+12 end end end
 function MU.play() upplayer() if mode~="play" then return end upride() upents() upcam() upfx() end
 function MD.play() scene() hud() end
+-- passagem para a segunda parte do setor: leva a vida e as armas
+function MU.pass() P.vx=0 P.inv=0 upfx() if MT>12 then FT=4 end if MT>40 then local h=P.hp loadlv(LI+1) P.hp=h mode="play" MSG={"SETOR "..LN.." - PARTE "..L.pt,110} end end
+function MD.pass() scene() hud() end
 function MU.clear()
  MSG=nil
- P.vx=0 P.inv=0 upfx() for _,e in ipairs(ES) do if e.t=="boss" then U.boss(e) end end
+ P.vx=0 P.inv=0 upfx() for _,e in ipairs(ES) do if e.boss then U[e.t](e) end end
  if MT>90 then FT=4 end
- if MT>125 then FT=0 if LN<#LV then loadlv(LN+1) else mode="win" MT=0 FD=4 rec() end end
+ if MT>125 then FT=0 if LI<#LV then loadlv(LI+1) else mode="win" MT=0 FD=4 rec() end end
 end
-function MD.clear() scene() hud() if MT%10<8 then ctr(LN<#LV and "SETOR LIMPO" or "ALVO DESTRU{IDO",50,5) end end
+function MD.clear() scene() hud() if MT%10<8 then ctr(LI<#LV and "SETOR LIMPO" or "ALVO DESTRU{IDO",50,5) end end
 function rec() if score>HI then HI=score pmem(0,HI) end end
-function MU.over() if MT==1 then rec() snd("groan") end if MT>40 and (hit(4) or hit(5)) then lives=3 score=0 loadlv(LN) end end
+function MU.over() if MT==1 then rec() snd("groan") end if MT>40 and (hit(4) or hit(5)) then lives=3 score=0 loadlv(LI) end end
 function MD.over() cls(0) big("SINAL PERDIDO",42,46,2,{8,7,6}) ctr("PONTOS "..string.format("%06d",score),72,14) if MT>40 and T%50<34 then ctr("Z PARA VOLTAR AO SETOR "..LN,96,5) end end
 function MU.win() if MT%2==0 and MT<310 and rnd()<.6 then snd("key") end if MT==330 or MT==352 or MT==374 then CX=0 snd("thud") end if MT>400 and (hit(4) or hit(5)) then maps(1) mode="title" MT=0 end end
 function MD.win() cls(0) if typed(FIM,6,MT//2) then ctr("PONTOS "..string.format("%06d",score),118,14) end end
@@ -1005,158 +1089,1599 @@ function TIC() step() draw() sndtick() end
 -- 090:00000000aaaaaaaa11aaa11111aaa11111a0a11111aaa1111111111100000000
 -- 091:00000000aaaaa111111110101111101011101010111110101111111100000000
 -- 092:1111111101000000010000000100000001000000010000000100000001000000
--- 093:bbbbbbbbbaaaaaaabaaaaaaabaacaaaabaaa0aaabaaaaaaabaaaaa00baaaaa11
--- 094:bbbbbbb0aaaaaaa0aaaaaaa0aaaacaa0aaaaa0a0aaaaaaa000aaaaa011aaaaa0
--- 095:baaaaa11baaaaa11baaaaaaabaaaaaaabaacaaaabaaa0aaabaaaaaaa00000000
--- 096:11aaaaa011aaaaa0aaaaaaa0aaaaaaa0aaaacaa0aaaaa0a0aaaaaaa000000000
--- 097:bbbbbbbbbaaaaaaabaaaaaaabaacaaaaaaaaaaaa00000000bbbbbbbbaaaaaaaa
--- 098:bbbbbbb0aaaaaaa0aaaaaaa0aaaacaa0aaaaaaaa00000000bbbbbbbbaaaaaaaa
--- 099:11aaaa0a11aaaa0aaaaaaa0aaaaaaa0aaaaaca0aaaaaa00aaaaaaa0a0000000a
--- 100:00000000aaaaaaaa111111111111111111111111111111111111111111111111
--- 101:00000000aaaaaaa0111111101111b11011111110111111101111111011111110
--- 102:000000000aaaaaaa0a1111110a1b11110a1111110a1111110a1111110a111111
--- 103:faaaaaaafb1faffffb1faffffb1ffafffb1ffafffb1fffaffb1ffffafb1ffffb
--- 104:aaaaaaaffff1fa1ffff1fa1fff1ffa1fff1ffa1ff1fffa1f1ffffa1fbffffa1f
--- 105:0eeeeeee0ddddddd000000001119555511199999111111111111111111111111
--- 106:eeeeeee0ddddddd0000000005555911099999110111111101111111011111110
--- 107:cb0aaaa0cb0aaaa0cb0aaaa0cb0aaaa0cb0acaa0cb0aa0a0cb0aaaa0cb000000
--- 108:bbbbbb0aaaaaaa0aaaaaaa0aaaaaca0aaaaaa00aaaaaaa0a00aaaa0a11aaaa0a
--- 109:cb0bbbb0cb0aaaa0cb0aaaa0cb0acaa0cb0aa0a0cb0aaaa0cb0aaaa0cb0aaaa0
--- 110:1111111111111111111111111111111111111111111111111111111111111111
--- 111:0a1111110a1111110a1111110a1111110a1111110a1111110a1111110a111111
--- 112:1111111111111111111111111111111111111111111111111111111100000000
--- 113:111111101111111011111110111111101111b110111111101111111000000000
--- 114:0a1111110a1111110a1111110a1111110a1b11110a1111110a11111100000000
--- 115:fb1ffff1fb1ffff1fb1fff1ffb1ff1fffb1ff1fffb1f1ffffb1f1ffffb11ffff
--- 116:affffa1faffffa1ffafffa1fffaffa1fffaffa1ffffafa1ffffafa1fffffaa1f
--- 117:000000000aaaaaaa0a1111110a1b11110a1111110a11111b0a1111b00a111b00
--- 118:00000000aaaaaaaa1111bbbb11bbb000bb0000aab0000aaa000000aa0000000a
--- 119:00000000aaaaaaaabbbb1111000bbb11aa0000bbaaaa000baaaa0000aaaa0000
--- 120:00000000aaaaaaa0111111101111b11011111110b11111100b11111000b11110
--- 121:fffffffffffffbbbffbbbbbbff1aabbbbb1aabbb011aabbb011aabbb011aabbb
--- 122:ffffffffbbbbbbbbaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1a
--- 123:0a111111bbbbbbbba1a11111a1a11111a1a11111a1a11111a1a11111a1a11111
--- 124:0a11bb001111b0aa011111aa011010aa01101011011010100110101001101010
--- 125:0000000aa0000000aaa00000aaaaa000aaaaaa00aaaaaabb00000bbb00000bbb
--- 126:aaaa0000aaaa0000aaaa0000aaa000000aa0000abb00000abbb00aaabbbaaaaa
--- 127:00bb11100a0b11100a00b110aaa0b110aaa0bb10aaa00b10aaaa0b10aaaa0b10
--- 128:ffffffffbbbbbbbba1a11111a1a11111a1a11111a1a11111a1a11111a1a11111
--- 129:ffffffff111fffff011111ff011010ff01101011011010100110101001101010
--- 130:011aabbb011aabbb011aabbb011aabbb011aabbb011aabbb00000000bbbbbbbb
--- 131:aaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1a00000000bbbbbbbb
--- 132:a1a11111a1a11111a1a11111a1a11111a1a11111a1a1111100000000bbbbbbbb
--- 133:01101010011010100110101001101010011010100110101000000000bbbbbbb0
--- 134:00000bbb000aabbb0aaaaabb0aaaa00aaaaaa000aaaa0000aaaa0000aaaa0000
--- 135:bbbaaaaabbbaaaaabb000000aa000000aaa00000aaaaa000aaaaaaa00aaaaaaa
--- 136:aaa00b1000000b1000000b100000bb100000b1100000b110000b1110a0bb1110
--- 137:1111111100000000011aabbb011aabbb011aabbb011aabbb011aabbb011aabbb
--- 138:1111111100000000aaaaaa1aaaaaaa1aaaa00000aaa0aaaaaaa0aaaaaaa0aaa7
--- 139:1111111100000000a1a11111a1a1111100011111aa0111117a011111aa011111
--- 140:1111111000000000011010100110101001101010011010100110101001101010
--- 141:aaaa00000aaa0000b00a0000bb00000011bbb0001111bbbb1111111100000000
--- 142:0aaaaaaa00aaaaa0000aa00b000000bb000bbb11bbbb11111111111100000000
--- 143:00b111100b111110b1111110111111101111b110111111101111111000000000
--- 144:011aabbb011aabbb011aabbb011aabbb011aabbb011aabbb011aabbb011aabbb
--- 145:aaa0aa7aaaa0a7aaaaa0aaaaaaa00000aaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1a
--- 146:aa011111aa011111aa01111100011111a1a11111a1a11111a1a11111a1a11111
--- 147:0110101001101010011010100110101001101010011010100110101001101010
--- 148:011aabbb011aabbb00000000bbbbbbbb1111111100000000011aabbb011aabbb
--- 149:aaaaaa1aaaaaaa1a00000000bbbbbbbb1111111100000000aaaaaa1aaaaaaa1a
--- 150:a1a11111a1a1111100000000bbbbbbbb1111111100000000a1a11111a1a11111
--- 151:011010100110101000000000bbbbbbb011111110000000000110101001101010
--- 152:aaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1a
--- 153:a1a11111a1a11111a1a11111a1a11111a1a11111a1a11111a1a11111a1a11111
--- 154:eeeeeeeedddddddd0000000000eeee0000dddd0000dddd0000000000bbbbbbbb
--- 155:cb0aaa11cb0aaa11cb0aaaaacb0aaaaacb0caaaacb0a0aaacb0aaaaacb000000
--- 156:baaaaa0abaaaaa0abaaaaa0abaaaaa0abaacaa0abaaa0a0abaaaaa0a0000000a
--- 157:cb0bbbbbcb0aaaaacb0aaaaacb0caaaacb0a0aaacb0aaaaacb0aaa00cb0aaa11
--- 158:bbbbbb0abaaaaa0abaaaaa0abaacaa0abaaa0a0abaaaaa0abaaaaa0abaaaaa0a
--- 159:baaaaa11baaaaa11baaaaaaabaaaaaaaaaaaaaaa00000000bbbbbbbbaaaaaaaa
--- 160:11aaaaa011aaaaa0aaaaaaa0aaaaaaa0aaaaaaaa00000000bbbbbbbbaaaaaaaa
--- 161:11aaaa0a11aaaa0aaaaaaa0aaaaaaa0aaaaaaa0a0000000abbbbbb0aaaaaaa0a
--- 162:cb0aaa11cb0aaa11cb0aaaaacb0aaaaacb0aaaaacb000000cb0bbbbbcb0aaaaa
--- 163:cb0aaaa0cb0aaaa0cb0aaaa0cb0aaaa0cb0aaaaacb000000cb0bbbbbcb0aaaaa
--- 164:0eeeeeee0ddddddd000000000a1955550a1999990a1111110a1111110a111111
--- 165:eeeeeee0ddddddd0000000005555911199999111111111111111111111111111
--- 166:cb0bbbbbcb0aaaaacb0aaaaacb0caaaacb0aaaaacb000000cb0bbbbbcb0aaaaa
--- 167:bbbbbb0abaaaaa0abaaaaa0abaacaa0aaaaaaa0a0000000abbbbbb0aaaaaaa0a
--- 168:0a11bb000a11b0aa0a1b00aa0a1b0aaa0abb0aaa0ab00aaa0ab0aaaa0ab0a000
--- 169:1111111111111bbb11bbbbbb111aabbbbb1aabbb011aabbb011aabbb011aabbb
--- 170:11111110bbbbbbbbaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1a
--- 171:00bb11100a0b1bbb0abbbbbbaa1aabbbbb1aabbb011aabbb011aabbb011aabbb
--- 172:11111111bbbbbbbbaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1a
--- 173:11111111bbbbbbbba1a11111a1a11111a1a11111a1a11111a1a11111a1a11111
--- 174:1111111011111110011111100110101001101011011010100110101001101010
--- 175:0ab000000ab000000ab000000abb00000a1b00000a1b000a0a11b00a0a11bb0a
--- 176:0a111b000a1111b00a11111b0a1111110a1b11110a1111110a11111100000000
--- 177:011111110a1010000a1010000a1001000a1001000a1000100a1000010a10000a
--- 178:11111110000101100001011000100110001001100100011010000110a0000110
--- 179:0a1000010a1000010a1000100a1001000a1001000a1010000a1010000a110000
--- 180:1000011010000110010001100010011000100110000101100001011000001110
--- 181:111111110a100001aaaaaaaa0a1011000a110100011010001a10100011111111
--- 182:1111111110000110aaaaaaaa0010111000110110010101101001011011111111
--- 183:1111111100000000aaaaaaaa0000100000110000010000001000000011111111
--- 184:000000000111111101111111011a1111011111110111111a011111a001111a00
--- 185:00000000111111111111aaaa11aaa000aa000011a00001110000001100000001
--- 186:0000000011111111aaaa1111000aaa11110000aa1111000a1111000011110000
--- 187:0000000011111110111111101111a11011111110a11111100a11111000a11110
--- 188:0111aa000111a011011a0011011a011101aa011101a0011101a0111101a01000
--- 189:0000000110000000111000001111100011111100111111aa00000aaa00000aaa
--- 190:1111000011110000111100001110000001100001aa000001aaa00111aaa11111
--- 191:00aa1110010a11100100a1101110a1101110aa1011100a1011110a1011110a10
--- 192:0000000000000aaa00aaaaaa00111aaaaa111aaa01111aaa01111aaa01111aaa
--- 193:0000000011100000011111000110100001101011011010100110101001101010
--- 194:01a0000001a0000001a0000001aa0000011a0000011a00010111a0010111aa01
--- 195:00000aaa00011aaa011111aa0111100111111000111100001111000011110000
--- 196:aaa11111aaa11111aa0000001100000011100000111110001111111001111111
--- 197:11100a1000000a1000000a100000aa100000a1100000a110000a111010aa1110
--- 198:01111aaa01111aaa01111aaa01111aaa01111aaa01111aaa00000000aaaaaaaa
--- 199:11111111111111111111111111111111111111111111111100000000aaaaaaaa
--- 200:01101010011010100110101001101010011010100110101000000000aaaaaaa0
--- 201:01111a00011111a00111111a01111111011a1111011111110111111100000000
--- 202:1111000001110000a0010000aa00000011aaa0001111aaaa1111111100000000
--- 203:01111111001111100001100a000000aa000aaa11aaaa11111111111100000000
--- 204:00a111100a111110a1111110111111101111a110111111101111111000000000
--- 205:111111110000000001111aaa01111aaa01111aaa01111aaa01111aaa01111aaa
--- 206:1111111100000000111111111111111111100000111011111110111111101117
--- 207:1111111100000000111111111111111100011111110111117101111111011111
--- 208:01111aaa01111aaa01111aaa01111aaa01111aaa01111aaa01111aaa01111aaa
--- 209:1110117111101711111011111110000011111111111111111111111111111111
--- 210:1101111111011111110111110001111111111111111111111111111111111111
--- 211:01111aaa01111aaa00000000aaaaaaaa111111110000000001111aaa01111aaa
--- 212:111111111111111100000000aaaaaaaa11111111000000001111111111111111
--- 213:011010100110101000000000aaaaaaa011111110000000000110101001101010
--- 214:bbbbbbbbbbbbbbbb00000000aaaa0baaaaaa0baaaaaa0baaaaaa0baaaaaa0baa
--- 215:bbbbbbb0bbbbbbb000000000aa0baaa0aa0baaa0aa0baaa0aa0baaa0aa0baaa0
--- 216:aaaa0baaaaaa0baaaaaa0baaaaaa0baaaaaa0baa11111111aaaa0baa00000000
--- 217:aa0baaa0aa0baaa0aa0baaa0aa0baaa0aa0baaa011111111aa0baaa000000000
--- 218:bbbbbbbbbbbbbbbb00000000aaaa0baaaaaaaaaa00000000bbbbbbbbaaaaaaaa
--- 219:bbbbbbb0bbbbbbb000000000aa0baaa0aaaaaaaa00000000bbbbbbbbaaaaaaaa
--- 220:cb0baaa0cb0baaa0cb0baaa0cb0baaa0cb0baaa0cb011111cb0baaa0cb000000
--- 221:cb0bbbb0cb0bbbb0cb000000cb0baaa0cb0baaa0cb0baaa0cb0baaa0cb0baaa0
--- 222:aaaa0b0aaaaa0b0aaaaa0b0aaaaa0b0aaaaa0b0a1111110aaaaa0b0a0000000a
--- 223:bbbbbb0abbbbbb0a0000000aaaaa0b0aaaaa0b0aaaaa0b0aaaaa0b0aaaaa0b0a
--- 224:cb0a0baacb0a0baacb0a0baacb0a0baacb0a0baacb011111cb0a0baacb000000
--- 225:cb0bbbbbcb0bbbbbcb000000cb0a0baacb0a0baacb0a0baacb0a0baacb0a0baa
--- 226:cb0baaa0cb0baaa0cb0baaa0cb0baaa0cb0aaaaacb000000cb0bbbbbcb0aaaaa
--- 227:aaaa0baaaaaa0baaaaaa0baaaaaa0baaaaaaaaaa00000000bbbbbbbbaaaaaaaa
--- 228:aa0baaa0aa0baaa0aa0baaa0aa0baaa0aaaaaaaa00000000bbbbbbbbaaaaaaaa
--- 229:0eeeeeee0ddddddd00000000aaa9555511199999111111110000000000000000
--- 230:eeeeeee0ddddddd00000000055559aaa99999111111111110000000000000000
--- 231:bbbbbb0abbbbbb0a0000000aaa0baa0aaa0baa0aaa0baa0aaa0baa0aaa0baa0a
--- 232:aa0baa0aaa0baa0aaa0baa0aaa0baa0aaa0baa0a1111110aaa0baa0a0000000a
--- 233:0000111100000000001111110000000000001000000010000000100000001000
--- 234:1111111100000000111111110000000000000000000000000000000000000000
--- 235:1111000000000000111111000000000000010000000100000001000000010000
--- 236:0000100000001000000010000000100000001000000010000000100000001000
--- 237:0000aaaa00001111000011110000111100001111000011110000111100001111
--- 238:aaaa000011110000111100001111000011110000111100001111000011110000
--- 239:0001000000010000000100000001000000010000000100000001000000010000
--- 240:0000100000001000000010000000100000000000000000000000000000000000
--- 241:0001000000010000000100000001000000000000000000000000000000000000
+-- 093:0eeeeeee0ddddddd0000000001a9555501a9999901abaaa101abaaa101abaaa1
+-- 094:eeeeeee0ddddddd0000000005555901099999010a1101010a1101010a1101010
+-- 095:cb0bbbbbcb0aaaaacb0aaaaacb0a1aaacb0aaaaacb000000cb0bbbbbcb0aaaaa
+-- 096:bbbbbb0aaaaaaa0aaaaaaa0aaaaaaa0aaaaaaa0a0000000abbbbbb0aaaaaaa0a
+-- 097:eeeeeee0ddddddd00000000055559aa199999aa101abaaa101abaaa101abaaa1
 -- </TILES>
 
 -- <SPRITES>
+-- 000:ffffff00ffff0034fff02334fff02334fff02330fff02307fff02230ffff0223
+-- 001:000fffff45500fff445550ff444440ff000000ff88995f0f000000ff33440fff
+-- 002:fff00022ff034402f0344550f0334430f0233320ff022200fff00002ffff0303
+-- 003:222000ff3333430023444430234434430223330278803003222332004330ffff
+-- 004:ffffffffffffffff00000fff4445500f2222000f3000ffff000fffffffffffff
+-- 005:ffff0303ffff0330fff03330fff03320fff03320fff02222fff02222fff02220
+-- 006:3330ffff3440ffff44320fff34320fff34320fff35550fff33330fff0320ffff
+-- 007:ffffffffffffff00ffff0034fff02334fff02334fff02330fff02307fff02230
+-- 008:ffffffff000fffff45500fff445550ff444440ff000000ff88995f0f000000ff
+-- 009:ffff0223fff00022ff034402f0344550f0334430f0233320ff022200fff00002
+-- 010:33440fff222000ff333343002344443023443443022333027880300322233200
+-- 011:ffffffffffffffffffffffff00000fff4445500f2222000f3000ffff000fffff
+-- 012:fff03302fff03320ff033322ff033220f033220f022220ff022220fff0200fff
+-- 013:334430ff234440ff0234320ff034320ff024320fff035550ff033330fff0220f
+-- 014:ffff0302f000033002233330022332320222222202200000f00ffff0ffffffff
+-- 015:34320fff33430fff24430fff04430fff04320fff35550fff33330fff0330ffff
+-- 016:fff00022ff034402f0344550f0334430f0233320ff022200fff00002fffff004
+-- 017:222000ff3333430023444430234434430223330278803003222332004320ffff
+-- 018:ffffff04ffffff04ffffff04ffffff04fffff024fffff023ffffff03ffffff02
+-- 019:4320ffff4420ffff4320ffff430fffff430fffff5550ffff3330ffff200fffff
+-- 020:fffff044fffff044ffff0444fff04432ff044422ff035550ff033330fff0000f
+-- 021:3220ffff32020fff20320fff20220fff02320fff022220ff022220fff0220fff
+-- 022:fffff004fff00004ff053444ff033443ff033222ff033000fff00f02ffffff02
+-- 023:4320ffff4320ffff430fffff420fffff220fffff0020ffff2220ffff220fffff
+-- 024:fff00022ff034402f0344550f0334430f0233320ff022200fff00002ffff0202
+-- 025:222000ff333343002344443023443443022333027880300322233200334430ff
+-- 026:ffff0230ffff0233fffff033ffff0232ffff0233ffff0223ffff0222fffff022
+-- 027:234440ff0444320f444220ff44220fff5550ffff3330ffff200fffff0fffffff
+-- 028:222000ff3333430023444430234434430223330278803003222332003334440f
+-- 029:fffff030fffff033ffff0333fff03332ff033322ff022220ff022220fff0000f
+-- 030:222443200004420f2004320f2004320f0035550ff033330fff0000ffffffffff
+-- 031:ffffffffffffffffffffffffffffffffffffffffffffffffffffff00ffff0034
+-- 032:ffffffffffffffffffffffffffffffffffffffffffffffff000fffff45500fff
+-- 033:fff02334fff02334fff02330fff02307fff02230ffff0223fff00022ff034402
+-- 034:445550ff444440ff000000ff88995f0f000000ff33440fff222000ff33334300
+-- 035:f0344550f0334430f0233320ff022200ff000002ff022002ff022330ff022223
+-- 036:234444302344344302233302788030032223320022235550000333302204320f
+-- 037:00000fff4445500f2222000f3000ffff000fffffffffffffffffffffffffffff
+-- 038:ffffffffffffff00fffff0eeffff0deeffff0d00ffff0d06ffff0dd0fffff0dd
+-- 039:ffffffff0000ffffe550ffffeee50fff000000ff778880ff000000ff0e0e0fff
+-- 040:fff0000dff067780f0677888f0677780f0667700ff00000dffff0e0dffff00dd
+-- 041:d0000fff0ee0000000ee677800de0000ddd0eeed0dd00dddd0de0000dde00fff
+-- 042:ffffffffffffffff00ffffff0000000f5e5555500ddddd00f0dd0ffff000ffff
+-- 043:ffff0ee0ffff0ed0ffff0eddfff0eed0ff00ed0ff0dddd0ff0dddd0fff0dd0ff
+-- 044:eee0ffffeee0ffff0e5e0fff0d5e0ffff0ee00fff0e5550ff0eeee0ff0ee00ff
+-- 045:ffffff00fffff0eeffff0deeffff0d00ffff0d06ffff0dd0fffff0ddfff0000d
+-- 046:0000ffffe550ffffeee50fff000000ff778880ff000000ff0e0e0fffd0000fff
+-- 047:ff067780f0677888f0677780f0667700ff00000dffff0e0dffff00ddffffff0e
+-- 048:0ee0000000ee677800de0000ddd0eeed0dd00dddd0de0000dde00fffee0fffff
+-- 049:ffffffff00ffffff0000000f5e5555500ddddd00f0dd0ffff000ffffffffffff
+-- 050:fffff0d0fffff0d0fffff0e0fffff0e0fff00eddff0ddddeff0ddddefff00000
+-- 051:ee0fffffe50fffff550fffff5e0fffff5e0fffff5550ffffeee0ffffdd0fffff
+-- 052:ffffff05ffffff05fffff055fffff055ffff055dfff0e555fff0eeeefff0ee00
+-- 053:ed0fffffed0fffffd0ffffffd00fffff0dd0ffffdddd0fffdddd0fff0ed0ffff
+-- 054:ff067780f0677888f0677780f0667700ff00000dffff0e0dffff00ddfffff0e0
+-- 055:0ee0000000ee677800de0000ddd0eeed0dd00dddd0de0000dde00fffeed0ffff
+-- 056:fffff0e0fffff0d0fffff0e0fffff0e5fffff055ffff0e55ffff0eeefffff0dd
+-- 057:eed0ffffe5e0ffff55e0ffff5ed0ffffd00fffff5d0fffffed0fffff00ffffff
+-- 058:ff067780f0677888f0677780f0667700ff00000dffff0e0dffff00ddffff0ee0
+-- 059:0ee0000000ee677800de0000ddd0eeed0dd00dddd0de0000dde00fffeee0ffff
+-- 060:ffff0ee0ffff0ed0ffff0ed0fff0ded0fff0eed0ff0dddd0ff0dddd0fff0dd0f
+-- 061:eee0ffffde50ffff055d0fff0eed0fff0eed0fff0e5550ff0eeee0fff0d00fff
+-- 062:fffffffffffffffffff00000ff0deeeef0de55e0f0d0eee00dd0dee00ddd0de0
+-- 063:ffffffffffffffffffffffff000fffffdee00fffdd5ee0ffdeeeee0fddd00000
+-- 064:0ddd0dd006770770f0000000f0e0ff0d0e0fff0e0e0fff0e0e0ff0e00e0ff0e0
+-- 065:ddd07795677000000000de0f0ff0e0ff0fff050f0fff050ffff050fffff050ff
+-- 066:0ddd0dd006770770f0000000f0e0f0d0f0e0f0e0f0e0ff0eff0e0f0eff0e0ff0
+-- 067:ddd07795677000000000de0ffff0e0fffff050ff0ff050ff0fff050fe0ff050f
+-- 068:fffffffffffffffffffffffffffffffffffff000ffff0deefff0dd0eff0d00dd
+-- 069:ffffffffffffffffffffffffffffffff00ffffffe50fffffeee0ffffd0ee50ff
+-- 070:f0d0f0ddf0e0f00d0e50f0d00e0ff0e00e0f0e0f050f0e0f050f050f00ff00ff
+-- 071:06778870d0000000d0d0f0e00e0ff0e50e0ff0e0f0e0f0e0f050f050f00ff00f
+-- 072:fffffffffffffffffffffffffffff000ffff0deefff0dd0e000d00dd0ed0f0dd
+-- 073:ffffffffffffffffffffffff00ffffffe50fffffeee0000fd0ee50e006778870
+-- 074:0e0f0edd050f0e0d050f0e0f00ff050fffff050fffff00ffffffffffffffffff
+-- 075:000000e00d0d0fe00ee0f0e0f0e0f050f050f00ff050fffff00fffffffffffff
+-- 076:00ff00ff050f050f050f0e0f0e0f0e0f0e0ff0e00e50f0d0f0e0f00df0d0f0dd
+-- 077:f00ff00ff050f050f0e0f0e00e0ff0e00e0ff0e5d0d0f0e0d000000006778870
+-- 078:ff0d00ddfff0dd0effff0deefffff000ffffffffffffffffffffffffffffffff
+-- 079:d0ee50ffeee0ffffe50fffff00ffffffffffffffffffffffffffffffffffffff
+-- 080:ffffffff000000ffe55eee0f000e0000ff0e0555ff0eeeeef0ddd555f0e00000
+-- 081:ffffffffff000000f0ee55ee0000e00055e0e0ffeeeee0ff55eddd0f00000d0f
+-- 082:f0e06779f0d00000ff0dddddfff0ddddffff0e00ffff0e00fffff0f0ffffffff
+-- 083:97660d0f00000d0fddddd0ffdddd0fffd0e0ffffd0e0ffffd00fffff0fffffff
+-- 084:ffffffffff000ffff0ddd0ffff0e0000ff0e0555ff0eeeeef0ddd555f0e00000
+-- 085:fffffffffff000ffff0ddd0f0000e0ff55e0e0ffeeeee0ff55eddd0f00000d0f
+-- 086:f0e06677f0d00000ff0dddddfff0ddddffff0e00ffff0e00fffff0f0ffffffff
+-- 087:99760d0f00000d0fddddd0ffdddd0fffd0e0ffffd0e0ffffd00fffff0fffffff
+-- 088:0ddddddd0e5eeeee0dddddddf000ded5fff0d555fff05555ff0e5555ff0e5500
+-- 089:ddddddd0eeeee5e0ddddddd05ddd000f55ed0fff55ee0fff55edd0ff00edd0ff
+-- 090:ff0eee08ff0ddd00fff0ddddffff0dddfffff00dfffffff0ffffffffffffffff
+-- 091:80ddd0ff00ddd0ffdddd0fffddd0ffffd00fffff0fffffffffffffffffffffff
+-- 092:ffffff05ffffff05fff0ff05ff050055fff05555fff05555ff0e5500000e5506
+-- 093:0fffffff0fffffff00ff0fff550050ff55ed0fff55ee0fff00edd0ff60edd000
+-- 094:eee00006000ddd00fff0ddddfff0ddddff0e00ddfff0ff00fffffff0fffffff0
+-- 095:60000eee00ddd000dddd0fffdddd0fffdd00e0ffe0ff0fffe0ffffffe0ffffff
+-- 096:ffffff05ffffff05fff0ff05ff050055fff05555fff05555ff0e5500000e5509
+-- 097:0fffffff0fffffff00ff0fff550050ff55ed0fff55ee0fff00edd0ff80edd000
+-- 098:eee00008000ddd00fff0ddddfff0ddddff0e00ddfff0ff00fffffff0fffffff0
+-- 099:80000eee00ddd000dddd0fffdddd0fffdd00e0ffe0ff0fffe0ffffffe0ffffff
+-- 100:f00000ff0eeeee0f0ddde50f0dd5e5e00ddde5e00d0009e00d0000e00ddde5e0
+-- 101:0ddde5e00ddde5e00ddde5e0088888e0077777e00ddde5e00ddde5e00ddde5e0
+-- 102:0ddde5e0f00000e00ddde5e00ddde5e00dd5e5e00ddde50f0ddde50ff00000ff
+-- 103:ffffffffffffffffff0ffffff0e00ffff0dee000f05dde55f0d55eddff0dded0
+-- 104:fffffffffff00fffff0ed0fff0ed80ff00ed0fff5550ffffddd0ffff00d00fff
+-- 105:fff00ed0ffff0eddffff0eddfff00ed0ff080ed0fff0ed0fffff00ffffffffff
+-- 106:00dee0ffddddde0fddd55d0f000dd50ffff00d0ffffff0ffffffffffffffffff
+-- 107:ffffffffffffffffffffffffffffffffffffffffffffff99fffff995fffff955
+-- 108:ffffffffffffffffffffffffffffffffffffffff99ffffff599fffff5599ffff
+-- 109:fffff955fffff955fffff999ffffff99ffffffffffffffffffffffffffffffff
+-- 110:5599ffff5599ffff999fffffffffffffffffffffffffffffffffffffffffffff
+-- 111:ffffffffffffffffffffff77fffff788ffff7889fff78899ff788995f7889955
+-- 112:ffffffff7fffffff8777ffff88877fff99887fff999887ff5599887f5599887f
+-- 113:f7889955ff788995fff78999ffff8888ffff7888fffff77fffffffffffffffff
+-- 114:5599887f5999887f9998877f888877ff77ffffffffffffffffffffffffffffff
+-- 115:ffffffffffffffffffff6f6ffff6f868ffff86fffff66fffff668ffff6f8ffff
+-- 116:ffffffffffffffff6fffffff66f6ffff868f6fffff68f6fffff68fffffff66ff
+-- 117:ff66fffffff86fffff6f8ffffff668f8ffff6686fffff6f6ffff6fffffffffff
+-- 118:ffff8f6fffff66fffff68f6fff6866ff86866ffff6f6ffffff6fffffffffffff
+-- 119:fffffffffff00000ff055555f0eeeeeef0edddddf0ed0007f0ed0067f0ed0788
+-- 120:ffffffff00000fff555550ffeeeeee0fdddddd0f7000dd0f7600dd0f8770dd0f
+-- 121:f0ed0777f0ed0777f0ed0067f0ed0007f0edddddf0edddddff000000ffffffff
+-- 122:7770dd0f7770dd0f7600dd0f7000dd0fdddddd0fdddddd0f000000ffffffffff
+-- 123:fffffffffff00000ff055555f0eeeeeef0edddddf0ed0000f0ed0000f0ed0009
+-- 124:ffffffff00000fff555550ffeeeeee0fdddddd0f0900dd0f9000dd0f0000dd0f
+-- 125:f0ed0055f0ed0000f0ed0008f0ed0080f0edddddf0edddddff000000ffffffff
+-- 126:5800dd0f8000dd0f0000dd0f0000dd0fdddddd0fdddddd0f000000ffffffffff
+-- 127:ffffffffff000000f04444440333333303222222032000000320000003200099
+-- 128:ffffffff000000ff4444440f3333333022222220000002200099022099000220
+-- 129:032099550320009903200000032000000322222203222222f0000000ffffffff
+-- 130:5555022099000220009902200000022022222220222222200000000fffffffff
+-- 131:ffffffffff000000f04444440333333303222222032000000320000003207777
+-- 132:ffffffff000000ff4444440f3333333022222220000002200000022077770220
+-- 133:032055550320777703200000032000000322222203222222f0000000ffffffff
+-- 134:5555922077770220000002200000022022222220222222200000000fffffffff
+-- 135:ffffffffff000000f0775556f0775556f077eee6f077ddd6f0770000ff00ffff
+-- 136:ffffffff000fffff55500fff555550ffeeeed80fddd000ff000fffffffffffff
+-- 137:fffffffffffffffffffffffffffffffffffffffffffffffffffff000ffff0555
+-- 138:ffffffffffffffffffff0000fff08888fff08888fff07777000066665555e006
+-- 139:ffffffffffffffff00ffffff8800000088888888788888886777778866666677
+-- 140:ffffffffffffffffffffffff0fffffff8000000f888888808888888777788887
+-- 141:ffffffffffffffffffffffffffffffffffffffffffffffff0fffffff60ffffff
+-- 142:fffffffffffffffffffffffffffffffffffffff0ffffff0effffff05ffffff05
+-- 143:ff005555f0555ee5055eeeee05e500005eee50005e000500e000005050000000
+-- 144:55555e50eee555ee5eee55ee500e5dee50005dde05005dde050500dd000500d5
+-- 145:0000566655550000e5555550e0000000e0997770e0777770e0000000eee55550
+-- 146:6667777606666666d0000660d5555000d5555550d5555555d5500005d55dddd5
+-- 147:60ffffff0e0fffff0ee0ffff55ee0fff55eee0ff0eeeee0f0eeeeed00eeeeed0
+-- 148:fffff0eefffff0edfffff0edfffff0edfffff0edfffff0edfffff0e5fffff0de
+-- 149:e55500000000000000000000005000000500000050000000e000000000050000
+-- 150:0005005e0000005d000005ed0000050d0000500d0000000d0000055500055eee
+-- 151:dedd5550dedd5555deddeee5ddddeeeeddddeeeeddddeeeeddddeeeeddddeeee
+-- 152:d555555e0d50000e0d5dddde0deeeeee0de0000e0deeeeee0deeeeeee0deeeee
+-- 153:0eeeeed00eeeeedd0eeeeedd0eeeeddde0eedddde0eedddde0dddddde0ddddd0
+-- 154:ffffff0effffff0dffffff0dfffffff0ffffffffffffffffffffffffffffffff
+-- 155:d0050000d05e0500dd500e50dd5000500ded00500dddddd5f0dddddeff00dddd
+-- 156:000000dd500000dd05550ddd000e5ddd000dedddddddddddddddddddddddddd0
+-- 157:dddeeeeedddeeeeedddddddddddd5ddddddddddddddddddddddd000000008888
+-- 158:e0deeeede0dee5ddd0ddddddd0ddddddd5ddd00dd00008800888888788888887
+-- 159:d0ddddd0d0ddddd0d0dddd0fdd0dd0ffdd0d0fff0d00ffff0d0fffff60ffffff
+-- 160:ffff0dddfffff000ffffffffffffffffffffffffffffffffffffffffffffffff
+-- 161:ddddd00800008888fff08888fff07777fff06666ffff0000ffffffffffffffff
+-- 162:888888888888887787777766666666666600000000ffffffffffffffffffffff
+-- 163:8887777677766666666666606000000f0fffffffffffffffffffffffffffffff
+-- 164:60ffffff0fffffffffffffffffffffffffffffffffffffffffffffffffffffff
+-- 165:fffffffffffffff0ffffff05fffff055ffff0555fff05555ff055555f0e5055e
+-- 166:fff00fff00055000555555555550555555555555555ee555eeeeeeedeeeeeeee
+-- 167:ffffffff0fffffffe0ffffff5e0fffff5ee0ffff5eee0fff5eeee0ffdee05d0f
+-- 168:f0e555eef0e555eef0e555ee0eeeedee0eeeedddf0eeeeddf0eeeeddf0eeeedd
+-- 169:e000000e007776000777776007777660066666600666666000666600d000000d
+-- 170:ddeeed0fddeeed0fddeeed0fdddeddd0ddddddd0dddddd0fdddddd0fdddddd0f
+-- 171:f0dd05edff0dddeefff0ddddffff0dddfffff0ddffffff0dfffffff0ffffffff
+-- 172:dddddddddddddddddddddddddddddddddddd05dddddddddd000dd000fff00fff
+-- 173:ddd05d0fddddd0ffdddd0fffddd0ffffdd0fffffd0ffffff0fffffffffffffff
+-- 174:fffffff0ffff0005fff05555ff055555f0555555f0555588f05558880ee55888
+-- 175:0fffffff5000ffff555e0fff555ee0ff555eee0f88eeee0f887eee0f877eedd0
+-- 176:0eeee777f0eee676f0eeee66f0dddeddff0dddddfff0ddddffff000dfffffff0
+-- 177:776eddd0666ddd0f66dddd0fdddddd0fddddd0ffdddd0fffd000ffff0fffffff
+-- </SPRITES>
+
+-- <MAP>
+-- 000:102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 001:201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 002:304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040102010201020102010201020102010201020102010201020102010201020102010201020102010201020304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 003:000000506000708070807080708090a00000000000000000000000000050b0c000000000d0c0000000000000000000000000000000000000d0c0708070805060708090a0000000000000000000000000d0c0000000000000506000000000d0c0000000000000000000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020f000000000d0c000000000000000000000d0c0708070807080506070800000d0c000000000000000000000d0c000005060000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 004:010101010101010101010101110101010101010101010101110101010101010101010101010101011101010101010101010101011101010101010101010101010101010101010101010101011101010101010101010101010101010101010101110101010101010101010101212010201020102010201020102010201020102010201020102010201020102010201020102010201031010101010101010101010101010101010101010111010101010101010101010101010101010101011101010101010101010100000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 005:000000415100708070807080708070800000000000000000000000000041510000000000000000000000000000000000000000000000000000007080708041517080708000000000000000000000000000000000000000004151000000000000000000000000000000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000000000000000708070807080415170800000000000000000000000000000000000004151000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 006:000000506000807080708070807080700000000000000000000000000050600000000000000000000000000000000000000000000000000000008070807050608070807000000000000000000000000000000000000000005060000000000000000000000000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102010201031000000000000000000000000000000000000807080708070506080700000000000000000000000000000000000005060000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 007:000000506000708070807061718170800000000000000000000000000050600000000000000000000000000000000000000000000000000000007080708050607080708000000000000000000000000000000000000000005060000000000000000000000000000000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000000000000000708061718180506070800000000000000000000000000000000000005060000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 008:000000506000807091a180b1c1d1807000000000000000000000000000506000000000000000000000000000000000000000000000000000000080708070506091a180700000e1f10212000000000000000000000000000050600000000000000000000000000000000000002120102010201020102010201020102010201020102010201020102010201020102010201020102010310000000000000000000000000000000000008070b1c1d1a1506080700000000000000000000000000000000000005060000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 009:000000506000708022327042526270800000000000000000000000000050600000000000000000000000000000000000000000000000000000007080708050602232708000000000000000000000000000000000000000005060000000000000000000000000000000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000000000000000708042526232506070800000000000000000000000000000000000728292a20000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 010:0000005060008070807080b2c2d28070000000000000000000000000005060000000000000000000e2f2f2f2f20300000000000000000000000080708070506080708070000000000000000000000000000000000000000050600000000000000000000000000000000000002120102010201020102010201020102010201020102010201020102010201020102010201020102010310000000000000000000000000000000000008070b2c2d270506080700000000000000000000000000000000000132333430000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 011:00000050600070807080708070807080000053637300000000000000005060000000000000000000e010201020f0000000000000000000000000708070805060e1f1021200000000000000000000000000000000000000005060000053637300000000000000000000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020f00000000000000000000000000000000000007080708070805060708000000000e1f1830000005363730000000093a3b3c30000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 012:000000415100807080708070807080700000d3e3f300e20300000000004151000000e2f2f2f2f2f210201020103100000000e2f2f2f2f2f2f2f2f2f20370415180708070000000000000000000000000000000000000000041510000d3e3f30000000000000000000000000021201020102010201020102010201020102010201020102010201020102010201020102010201020103100000000000000000000000000000000000080708070807041518070e1f18300000000000000d3e3f30000000093a3b3c30000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 013:00000050600070807080708070807080000004142400e0f000000000005060000000e010201020102010201020f000000000e0102010201020102010318050607080708000000000000000000000000000000000000000005060000004142400000000000000000000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000000000000000708070807080506070800000000000000000000004142400000000933444c30000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 014:f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f21020f2f2f2f2f2f2f2f2f2f2102010201020102010201031000000002120102010201020102010f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f20300000000e2f2f2f2f2f2f2f2f2f2f2030000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102010201031000000000000000000000000e2f2f2f2f2f2f2f2f2f2f2f2f20300000000000000000000e2f2f2f2f2f2f2f2f2f2f2f2f2f200000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 015:201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f000000000e01020102010201020102010201020102010201020102010201020102010201020f000000000e010201020102010201020f00000000000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000e0102010201020102010201020f000000000000000000000e01020102010201020102010201000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 016:102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010310000000021201020102010201020102010201020102010201020102010201020102010201031000000002120102010201020102010310000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102010201031000000000000e1f102f18300212010201020102010201020103100000000000000000000212010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 017:201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f000000000e01020102010201020102010201020102010201020102010201020102010201020f000000000e010201020102010201020f0e1f1830000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000e0102010201020102010201020f000000000000000000000e01020102010201020102010201000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 018:1020102010201020102010201020102010201020102010201020102010201020102010201020102010201020103100000000212010201020102010201020102010201020102010201020102010201020102010310000000021201020102010201020103100000000000000002120102010201020102010201020102010201020102010201020102010201020102010201020102010310000000000000000000000002120102010201020102010201020f2f2f2f2f2f2f2f2f2f2102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 019:201020102010201020102010201020102010201020102010201020102010201020102010201020102010403040540000000064304030403040304030403040304030403040304030403040304030403040304054000000006430403040304030403040540000000000000000643040304030403040304030403040304030403040304030403040304030401020102010201020102054007402f18300000000000000e01020102010201020102010201020102010201020102010201020102010201020102010201000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 020:1020102010201020102010201020102010201020102010201020102010201020102010201020102010310000000000000000000000000000d0c0708070805060708090a0000000000000000000000000d0c0000000000000506000000000d0c000000000000000000000000000000000d0c000000000708070805060708090a0000000000000d0c0506000e01020102010201020f000000000000000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 021:2010201020102010201020102010201020102010201020102010201020102010201020102010201020f0010101010101010101011101010101010101010101010101010101010101010101011101010101010101010101010101010101010101110101010101010101010101010101011101010101010101010101010101010101010101010101010101012120102010201020103101010101010101010101010101e01020102010201020102010201020102010201020102010201020102010201020102010201000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 022:10201020102010201020102010201020102010201020102010201020102010201020102010201020103100000000000000000000000000000000708070804151708070800000000000000000000000000000000000000000415100000000000000000000000000000000000000000000000000000000708070804151708070800000000000000000415100e01020102010201020f000000000000000e1f102120000212010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 023:2010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000000000008070807050608070807000000000000000000000000000000000000000005060000000000000000000000000000000000000000000000000000000008070807050608070807000000000000000005060002120102010201020103100000000000000000000000000e01020102010201020102010201020102010201020102010201020102010201020102010201000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 024:1020102010201020102010201020102010201020102010201020102010201020102010201020102010310000000000000000000000000000000070807080506070807080000000000000000000000000000000000000000050600000000000000000000000000000e1f10212000000000000000000007080708050606171818000000000000000005060006430403040304030405400000000000000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 025:2010201020102010201020102010201020102010201020102010201020102010201020102010201020f00000000000000000000000000000000080708070506091a180700000000000000000000000000000000000000000506000000000000000000000000000000000000000000000000000000000807091a15060b1c1d17000000000000000005060000000000000000000000000007402f18300000000000000e01020102010201020102010201020102010201020102010201020102010201020102010201000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 026:102010201020102010201020102010201020102010201020102010201020102010201020102010201031000000000000000000000000000000007080708050602232708000000000000000000000000000000000000000005060000000000000000000000000000000000000000000000000000000007080223250604252628000000000000000005060000000000000000000000000000000000000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 027:2010201020102010201020102010201020102010201020102010201020102010201020102010201020f000000000000000000000000000000000807080705060807080700000000000000000000000000000000000000000506000000000000000000000000000000000000000000000000000000000807080705060b2c2d27000000000000000005060000000000000000000000000000000000000000000000000e01020102010201020102010201020102010201020102010201020102010201020102010201000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 028:102010201020102010201020102010201020102010201020102010201020102010201020102010201031000000000000000000000000000000007080708050607080e2f2f203000000000000000000000000000000000000506000005363730000000000000000000000000000005363730000000000708070805060708070800000000000000000506000000000000000000000000000000000007402f183000000212010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 029:2010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000e2f2f2038070807041518070e01020f00000000000000000e2f2f20300000000000041510000d3e3f30000000000e2030000000000000000d3e3f300000000008070807041518070807000000000000000004151000000000000000000000000000000000000000000000000e01020102010201020102010201020102010201020102010201020102010201020102010201000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 030:102010201020102010201020102010201020102010201020102010201020102010201020102010201031000000000000000000000000212010317080708050607080212010310000000000000000212010310000000000005060000004142400000000002131000000000000000004142400000000007080708050607080708000000000000000005060000000000000000000000000000000000000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 031:201020102010201020102010201020102010201020102010201020102010201020102010201020102010f2f2f2f2f2f2f2f2f2f2f2f220102010f2f2f2f2f2f2f2f220102010f2f2f2f2f2f2f2f220102010f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f22010f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f20300000000e2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2201020102010201020102010201020102010201020102010201020102010201020102010201000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 032:1020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 033:201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201031000000002120102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 034:102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020
+-- 035:201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010
+-- 036:304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102030403040304030403040304030403040304030403040304030403040304030403040102010201020102030403040304030403040304030403040304030403040102010201020102010201020102010201020102010201020102010201020102010201020102010201020
+-- 037:00000000d0c0506000000000708090a07080708070800000d0c000000000000000005060d0c0000000000000000000000000d0c0000000000000d5e5000000000000000000000000e0102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000000090a07080708070805060d0c0000000000000d0c0e0102010201020f00000d0c0000000005060000000000000000000000000e01020102010201020102010201020102010201020102010201020102010201020102010201020102010
+-- 038:010101010101010101011101010101010101010101010101010101010101110101010101010101010101010101010101110101010101010101010101010101010101010101010101212010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020103101010101010101010101110101010101010101010101010101010101010101010101212010201020103101010101010101010101010101010101010101011101212010201020102010201020102010201020102010201020102010201020102010201020102010201020
+-- 039:000000000000415100000000708070807080708070800000000000000000000000004151000000000000000000000000000000000000000000004151000000000000000000000000e0102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f000000000000000000000000000007080708070807080415100000000000000000000e0102010201020f000000000000000004151000000000000000000000000e01020102010201020102010201020102010201020102010201020102010201020102010201020102010
+-- 040:000000000000506000000000807080708070807080700000000000000000000000005060000000000000000000000000000000000000000000005060000000000000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020103100000000000000000000000000008070807080708070506000000000000000000000212010201020103100000000000000005060000000000000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102010201020
+-- 041:000000000000506000000000708070807080708070800000000000000000000000005060000000000000000000000000000000000000000000005060000000000000000000000000e0102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f000000000000000000000000000007080617181807080506000000000000000000000e0102010201020f000000000000000005060000000000000000000000000e01020102010201020102010201020102010201020102010201020102010201020102010201020102010
+-- 042:0000000000005060000000008070807080708070807091a1000000000000000000005060000000000000000000000000000091a10000000000005060000000000000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020103100000000000000000000000000008070b1c1d17080705060000000000000000091a1f54030403040300600000000000000005060000000000000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102010201020
+-- 043:000000000000506000000000708070807080708070802232000000000000000000005060000000000000000000000000000022320000000000005060000000000000000000000000e0102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f000000000000000000000000000007080425262807080506000000000000000002232000000000000000000000000000000005060000000000000000000000000e01020102010201020102010201020102010201020102010201020102010201020102010201020102010
+-- 044:000000000000506000000000807080708070807080700000000000000000000000005060000000000000000000000000000000000000000000005060000000000000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020103100000000000000000000000000008070b2c2d2708070506000000000000000000000000000000000000000000000000000005060000000000000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102010201020
+-- 045:000000000053637300000000708070807080708070800000000000e2f2f2f20300005060000000000000000000000000000000000000000000005060000000000000000000000000e0102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f000000000000000000000000000007080708070807080536373000000000000000000000000000000000000000000000000005060000000000000000000000000e01020102010201020102010201020102010201020102010201020102010201020102010201020102010
+-- 046:0000000000d3e3f3000000008070807080e2f2f203700000000000e010201031000041e2f203000000000000000000000000000000000000000041510000000000000000000000002120102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201031000000000000000000000000000080708070e2038070d3e3f3000000000000000000000000000000000000000000000000004151000000000000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102010201020
+-- 047:00000000000414240000000070807080702120103180000000000021201020f00000502120f000000000000000000000000000000000000000005060000000000000000000000000e0102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000000070807080e0f07080041424000000000000000000000000000000000000000000000000005060000000000000000000000000e01020102010201020102010201020102010201020102010201020102010201020102010201020102010
+-- 048:f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f220102010f2f2f2f2f2f22010201020f2f2f2201020f2f2f2f2f20300000000e2f2f2f20300000000e2f2f2f203000000000000000000002120102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201031000000000000000000000000e2f2f2f2f2f21020f2f2f2f2f20300000000e2f2f2f2f2f2f2f2f2f2f2f2f20300000000e2f2f2f2f20300000000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102010201020
+-- 049:20102010201020102010201020102010201020102010201020102010201020102010201020102010201020f000000000e0102010310000000021201020f000000000000000000000e0102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000e0102010201020102010201020f000000000e0102010201020102010201020f000000000e010201020f000000000000000000000e01020102010201020102010201020102010201020102010201020102010201020102010201020102010
+-- 050:10201020102010201020102010201020102010201020102010201020102010201020102010201020102010310000000021201020f000000000e010201031000000000000000000002120102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201031000000000000e1f102f1021221201020102010201020102010310000000021201020102010201020102010310000000021201020103100000000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102010201020
+-- 051:20102010201020102010201020102010201020102010201020102010201020102010201020102010201020f000000000e0102010310000000021201020f0e1f10212000000000000e0102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000e0102010201020102010201020f000000000e0102010201020102010201020f000000000e010201020f0e1f10212000000000000e01020102010201020102010201020102010201020102010201020102010201020102010201020102010
+-- 052:1020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f2f2f2f21020102010f2f2f2f220102010310000000000000000000021201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010310000000000000000000000002120102010201020102010201020f2f2f2f21020102010201020102010201020f2f2f2f210201020103100000000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102010201020
+-- 053:20102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000006430403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304054007402f18300000000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020f000000000000000000000643040304030403040304030403040304030403040304030403040304030403040304030403040304030
+-- 054:1020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201031000000000000e1f1021200000000d5e5708070807080708070800000d0c000000000000000005060d0c0000000000000000000000000d0c000000000000000000000d5e500000000000000000000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102010201031000000000000e1f10212000090a070807080506070800000d0c000000000000000000000d0c0000000000000000000d016600000
+-- 055:20102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f0010101010101010101010101110101010101010101010101010101010101110101010101010101010101010101010101010101010101110101010101010101010101010101010101010101010101010101011101e010201020102010201020102010201020102010201020102010201020102010201020102010201020f001010101010101011101010101010101010101010101010101011101010101010101010101010101110101010101010101010101
+-- 056:1020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201031000000000000000000000000000041517080708070807080708000000000000000000000000041510000000000000000000000000000000000000000000000000000415100000000000000000000e1f10212000021201020102010201020102010201020102010201020102010201020102010201020102010201020103100000000000000000000000070807080708041517080000000000000000000000000000000000000000000000000000041510000
+-- 057:20102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000000050608070807080708070807000000000000000000000000050600000000000000000000000000000000000000000000000000000506000000000000000000000000000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020f000000000000000000000000080708070807050608070000000000000000000000000000000000000000000000000000050600000
+-- 058:1020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201031e1f102120000000000000000000050607080617181807080708000000000000000000000000050600000000000000000000000000000000000000000000000000000506000000000000000000000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102010201031e1f10212000000000000000070806171818050607080000000000000000000000000000000000000000000000000000050600000
+-- 059:20102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000000050608070b1c1d1708070807000000000000000000000000050600000000000000000000000000000000000000000000091a10000506000000000007402f18300000000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020f00000000000000000000000008070b1c1d17050608070000000000000000000000000000000000000000000000000000050600000
+-- 060:102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020103100000000000000000000000000005060708042526280708070800000000000000000000000005060000000000000000000000000000000000000000000002232000050600000000000000000000000000000000021201020102010201020102010201020102010201020102010201020102010201020102010201020103100000000000000000000000070804252628050607080000000000000000000000000000000000000000000000000000050600000
+-- 061:20102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000e1f102120000000050608070b2c2d2708070807000000000000000000000000050600000000000e2f2f2f20300000000000000000000000000000000506000000000000000000000000000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000e1f1021200008070b2c2d27050608070000000000000000000000000000000000000000000000000000050600000
+-- 062:1020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201031000000000000000000000000536373607080708070807080708000000000000000000000000050740212000000e0102010310000000000000000000000000000000050600000000000000000007402f18300000021201020102010201020102010201020102010201020102010201020102010201020102010201020103100000000000000000000000070807080708053637380000000000000000000000000000000000000000000000000000050600000
+-- 063:20102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000d3e3f3518070e2f2f203807080700000e1f1830000748300000041510000e2f2f210201020f000000000000000000000000000000000415100000000000000000000000000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000807080708070d3e3f370000000000000000000000000000000000000000000000000000041510000
+-- 064:102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020103100000000000000000000000004142460708021201031708070800000000000000000000000005060000021201020102010310000000000000000000000000000000050600000000000000000000000000000000021201020102010201020102010201020102010201020102010201020102010201020102010201020103100000000000000000000000070807080708004142480000000000000000000000000000000000000000000000000000050600000
+-- 065:2010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f220102010f2f2f20300000000000000000000e2f2f2f2f2f22010201020102010f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2201020102010201020102010201020102010201020102010201020102010201020102010201020102010f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2030000000000e2f2f2f2f2f2030000000000e2f2f2f2f2f2
+-- 066:102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010310000000000000000000021201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f00000000000212010201020f00000000000212010201020
+-- 067:201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f000000000000000000000e0102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010310000000000e01020102010310000000000e01020102010
+-- 102:8484848494a484848484848484848484848484848484848494a494a4848484848484848484848484848484848494a484848484848484848484848484000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 103:8484848494a484848484848484848484848484848484848494a494a4848484848484848484848484848484848494a484848484848484848484848484000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 104:8484848494a484848484848484848484848484848484848494a494a4848484848484848484848484848484848494a484848484848484848484848484000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 105:b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 106:c4c4c4c494a4c4c4c4c4c4c4c4c4d4e4c4c4c4c4c4c4c4c494a494a4c4c4c4c4c4c4d4e4c4c4c4c4c4c4c4c4d494a4c4c4c4c4c4c4c4d4e4c4c4c4c4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 107:c4c4f40594a41525c4c4c4c4f40535451525c4c4c4c4f40594a494a4c4c4c4c4f40535451525c4c4c4c4f4053594a425c4c4c4c4f40535451525c4c4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 108:c4c4558494a48465c4c4c4c4558484848465c4c4c4c4558494a494a4c4c4c4c4558484848465c4c4c4c455848494a465c4c4c4c4558484848465c4c4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 109:c475848494a4848485c4c47584848484848485c4c475848494a494a485c4c47584848484848485c4c47584848494a48485c4c47584848484848485c4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 110:c4958484a5b58484c5c4c495848484848484c5c4c495848494a494a4c5c4c495848484848484c5c4c49584848494a484c5c4c495848484848484c5c4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 111:c495848494a48484c5c4c495848484848484c5c4c495848494a494a4c5c4c495848484848484c5c4c49584848494a484c5c4c495848484848484c5c4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 112:c495848494a48484c5c4c495848484848484c5c4c495848494a494a4c5c4c495848484848484c5c4c49584848494a484c5c4c495848484848484c5c4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 113:c495848494a48484c5c4c495848484848484c5c4c4958484a5b5a5b5c5c4c495848484848484c5c4c49584848494a484c5c4c495848484848484c5c4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 114:c495848494a48484c5c4c495848484848484c5c4c495848494a494a4c5c4c495848484848484c5c4c49584848494a484c5c4c495848484848484c5c4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 115:b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 116:c495848494a48484c5c4c495848484848484c5c4c495848494a494a4c5c4c495848484848484c5c4c49584848494a484c5c4c495848484848484c5c4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 117:c495848494a48484c5c4c495848484848484c5c4c495848494a494a4c5c4c495848484848484c5c4c49584848494a484c5c4c495848484848484c5c4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 118:c495848494a48484c5c4c495848484848484c5c4c495848494a494a4c5c4c495848484848484c5c4c49584848494a484c5c4c495848484848484c5c4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- </MAP>
+
+-- <FLAGS>
+-- 000:00101010100000000000000000001010000010100000000000000000000020202020000000000000000000000000101010000000000000002000000000000000000000000010102000000000000000000000000000000000000000000000001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- </FLAGS>
+
+-- <TILES1>
+-- 000:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+-- 001:bbbbbbbbbaaaaaaabaaaaaaabaacaaaabaaa0aaabaaaaaaabaaaaa00baaaaa11
+-- 002:bbbbbbb0aaaaaaa0aaaaaaa0aaaacaa0aaaaa0a0aaaaaaa000aaaaa011aaaaa0
+-- 003:baaaaa11baaaaa11baaaaaaabaaaaaaabaacaaaabaaa0aaabaaaaaaa00000000
+-- 004:11aaaaa011aaaaa0aaaaaaa0aaaaaaa0aaaacaa0aaaaa0a0aaaaaaa000000000
+-- 005:bbbbbbbbbaaaaaaabaaaaaaabaacaaaaaaaaaaaa00000000bbbbbbbbaaaaaaaa
+-- 006:bbbbbbb0aaaaaaa0aaaaaaa0aaaacaa0aaaaaaaa00000000bbbbbbbbaaaaaaaa
+-- 007:11aaaa0a11aaaa0aaaaaaa0aaaaaaa0aaaaaca0aaaaaa00aaaaaaa0a0000000a
+-- 008:00000000aaaaaaaa111111111111111111111111111111111111111111111111
+-- 009:00000000aaaaaaa0111111101111b11011111110111111101111111011111110
+-- 010:000000000aaaaaaa0a1111110a1b11110a1111110a1111110a1111110a111111
+-- 011:faaaaaaafb1faffffb1faffffb1ffafffb1ffafffb1fffaffb1ffffafb1ffffb
+-- 012:aaaaaaaffff1fa1ffff1fa1fff1ffa1fff1ffa1ff1fffa1f1ffffa1fbffffa1f
+-- 013:0eeeeeee0ddddddd00000000fff95555fff99999ffffffffffffffffffffffff
+-- 014:eeeeeee0ddddddd00000000055559fff99999fffffffffffffffffffffffffff
+-- 015:01abaaa101abaaa101abaaa101abaaa101abaaa101abaaa101abaaa101abaaa1
+-- 016:a1101010a1101010a1101010a1101010a1101010a1101010a1101010a1101010
+-- 017:0eeeeeee0ddddddd000000001119555511199999111111111111111111111111
+-- 018:eeeeeee0ddddddd0000000005555911099999110111111101111111011111110
+-- 019:cb0aaaa0cb0aaaa0cb0aaaa0cb0aaaa0cb0acaa0cb0aa0a0cb0aaaa0cb000000
+-- 020:bbbbbb0aaaaaaa0aaaaaaa0aaaaaca0aaaaaa00aaaaaaa0a00aaaa0a11aaaa0a
+-- 021:00000000aaaaaaaabbbbbbbbaaaaaaaa11111111111111110000000000000000
+-- 022:0abaaa100bbbbb100abaaa100abaaa100abaaa100abaaa100abaaa1001111110
+-- 023:cb0bbbb0cb0aaaa0cb0aaaa0cb0acaa0cb0aa0a0cb0aaaa0cb0aaaa0cb0aaaa0
+-- 024:1111111111111111111111111111111111111111111111111111111111111111
+-- 025:1111111011111110111111101111111011111110111111101111111011111110
+-- 026:0a1111110a1111110a1111110a1111110a1111110a1111110a1111110a111111
+-- 027:1111111111111111111111111111111111111111111111111111111100000000
+-- 028:111111101111111011111110111111101111b110111111101111111000000000
+-- 029:0a1111110a1111110a1111110a1111110a1b11110a1111110a11111100000000
+-- 030:fb1ffff1fb1ffff1fb1fff1ffb1ff1fffb1ff1fffb1f1ffffb1f1ffffb11ffff
+-- 031:affffa1faffffa1ffafffa1fffaffa1fffaffa1ffffafa1ffffafa1fffffaa1f
+-- 032:00000000bbbbbbbb1abbbaaa1abbbaaa1ab0baaa1abbbaaa1111111100000000
+-- 033:00000000bbbbb111aa111010aa111010aa101010aa1110101111111100000000
+-- 034:000000000aaaaaaa0a1111110a1b11110a1111110a11111b0a1111b00a111b00
+-- 035:00000000aaaaaaaa1111bbbb11bbb000bb0000aab0000aaa000000aa0000000a
+-- 036:00000000aaaaaaaabbbb1111000bbb11aa0000bbaaaa000baaaa0000aaaa0000
+-- 037:00000000aaaaaaa0111111101111b11011111110b11111100b11111000b11110
+-- 038:fffffffffffffbbbffbbbbbbff1aabbbbb1aabbb011aabbb011aabbb011aabbb
+-- 039:ffffffffbbbbbbbbaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1a
+-- 040:0a111111bbbbbbbba1a11111a1a11111a1a11111a1a11111a1a11111a1a11111
+-- 041:0a11bb001111b0aa011111aa011010aa01101011011010100110101001101010
+-- 042:0000000aa0000000aaa00000aaaaa000aaaaaa00aaaaaabb00000bbb00000bbb
+-- 043:aaaa0000aaaa0000aaaa0000aaa000000aa0000abb00000abbb00aaabbbaaaaa
+-- 044:00bb11100a0b11100a00b110aaa0b110aaa0bb10aaa00b10aaaa0b10aaaa0b10
+-- 045:ffffffffbbbbbbbba1a11111a1a11111a1a11111a1a11111a1a11111a1a11111
+-- 046:ffffffff111fffff011111ff011010ff01101011011010100110101001101010
+-- 047:011aabbb011aabbb011aabbb011aabbb011aabbb011aabbb00000000bbbbbbbb
+-- 048:aaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1a00000000bbbbbbbb
+-- 049:a1a11111a1a11111a1a11111a1a11111a1a11111a1a1111100000000bbbbbbbb
+-- 050:01101010011010100110101001101010011010100110101000000000bbbbbbb0
+-- 051:00000bbb000aabbb0aaaaabb0aaaa00aaaaaa000aaaa0000aaaa0000aaaa0000
+-- 052:bbbaaaaabbbaaaaabb000000aa000000aaa00000aaaaa000aaaaaaa00aaaaaaa
+-- 053:aaa00b1000000b1000000b100000bb100000b1100000b110000b1110a0bb1110
+-- 054:1111111100000000011aabbb011aabbb011aabbb011aabbb011aabbb011aabbb
+-- 055:1111111100000000aaaaaa1aaaaaaa1aaaa00000aaa0aaaaaaa0aaaaaaa0aaa7
+-- 056:1111111100000000a1a11111a1a1111100011111aa0111117a011111aa011111
+-- 057:1111111000000000011010100110101001101010011010100110101001101010
+-- 058:aaaa00000aaa0000b00a0000bb00000011bbb0001111bbbb1111111100000000
+-- 059:0aaaaaaa00aaaaa0000aa00b000000bb000bbb11bbbb11111111111100000000
+-- 060:00b111100b111110b1111110111111101111b110111111101111111000000000
+-- 061:000000000abbbbbb0a1111110a1111110a1100000a1104440a1103330a110000
+-- 062:00000000bbbbbbbb111111111111111100000011000000113330001100000011
+-- 063:00000000bbbbbbb0111111101111111017191110111111101111111013171110
+-- 064:011aabbb011aabbb011aabbb011aabbb011aabbb011aabbb011aabbb011aabbb
+-- 065:aaa0aa7aaaa0a7aaaaa0aaaaaaa00000aaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1a
+-- 066:aa011111aa011111aa01111100011111a1a11111a1a11111a1a11111a1a11111
+-- 067:0110101001101010011010100110101001101010011010100110101001101010
+-- 068:0a1102220a1100000a1100000a1111110a1111110a111111000000000aaaaaaa
+-- 069:22222011000000110000001111111111111111111111111100000000aaaaaaaa
+-- 070:1111111011111110aaaaa11011111110111111101111111000000000aaaaaaa0
+-- 071:011aabbb011aabbb00000000bbbbbbbb1111111100000000011aabbb011aabbb
+-- 072:aaaaaa1aaaaaaa1a00000000bbbbbbbb1111111100000000aaaaaa1aaaaaaa1a
+-- 073:a1a11111a1a1111100000000bbbbbbbb1111111100000000a1a11111a1a11111
+-- 074:011010100110101000000000bbbbbbb011111110000000000110101001101010
+-- 075:ccccccccc0bbbbbbc0000000c0bbbbbbc0aa0000c0aaaaaac0000000ffffffff
+-- 076:ccccccccbbbbbbbb00000000bbbbbbbb0000aaaaaaaaaaaa00000000ffffffff
+-- 077:ccccccccbbbbbbbb00000000bbbbbbbbaaaa0000aaaaaaaa00000000ffffffff
+-- 078:cccccccabbbbbb0a0000000abbbbbb0aaaaa000aaaaaaa0a0000000affffffff
+-- 079:0111111101111111011111110111111101111111011111110111111101111111
+-- 080:1110a1111110a1111110a1111110a1111110a1111110a1111110a1111110a111
+-- 081:aaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1a
+-- 082:a1a11111a1a11111a1a11111a1a11111a1a11111a1a11111a1a11111a1a11111
+-- 083:cccccccccccccccccbbbbbbbc0000000c0a0b0a0c0a0b0a0c0000000aaaaaaaa
+-- 084:ccccccccccccccccbbbbbbbb00000000b0a0b0a0b0a0b0a000000000aaaaaaaa
+-- 085:eeeeeeeedddddddd0000000000eeee0000dddd0000dddd0000000000bbbbbbbb
+-- 086:cccccccacccccccabbbbbbba0000000ab0a0b0aab0a0b0aa0000000aaaaaaaaa
+-- 087:ccccccccc0bbbbbbc0000000c0bbbbbbc000aaaac0aaaaaac0000000ffffffff
+-- 088:cccccccabbbbbb0a0000000abbbbbb0a0000aa0aaaaaaa0a0000000affffffff
+-- 089:cb0aaa11cb0aaa11cb0aaaaacb0aaaaacb0caaaacb0a0aaacb0aaaaacb000000
+-- 090:baaaaa0abaaaaa0abaaaaa0abaaaaa0abaacaa0abaaa0a0abaaaaa0a0000000a
+-- 091:cb0bbbbbcb0aaaaacb0aaaaacb0caaaacb0a0aaacb0aaaaacb0aaa00cb0aaa11
+-- 092:bbbbbb0abaaaaa0abaaaaa0abaacaa0abaaa0a0abaaaaa0abaaaaa0abaaaaa0a
+-- 093:baaaaa11baaaaa11baaaaaaabaaaaaaaaaaaaaaa00000000bbbbbbbbaaaaaaaa
+-- 094:11aaaaa011aaaaa0aaaaaaa0aaaaaaa0aaaaaaaa00000000bbbbbbbbaaaaaaaa
+-- 095:11aaaa0a11aaaa0aaaaaaa0aaaaaaa0aaaaaaa0a0000000abbbbbb0aaaaaaa0a
+-- 096:cb0aaa11cb0aaa11cb0aaaaacb0aaaaacb0aaaaacb000000cb0bbbbbcb0aaaaa
+-- 097:cb0aaaa0cb0aaaa0cb0aaaa0cb0aaaa0cb0aaaaacb000000cb0bbbbbcb0aaaaa
+-- 098:0eeeeeee0ddddddd000000000a1955550a1999990a1111110a1111110a111111
+-- 099:eeeeeee0ddddddd0000000005555911199999111111111111111111111111111
+-- 100:cb0bbbbbcb0aaaaacb0aaaaacb0caaaacb0aaaaacb000000cb0bbbbbcb0aaaaa
+-- 101:bbbbbb0abaaaaa0abaaaaa0abaacaa0aaaaaaa0a0000000abbbbbb0aaaaaaa0a
+-- 102:0a11bb000a11b0aa0a1b00aa0a1b0aaa0abb0aaa0ab00aaa0ab0aaaa0ab0a000
+-- 103:1111111111111bbb11bbbbbb111aabbbbb1aabbb011aabbb011aabbb011aabbb
+-- 104:11111110bbbbbbbbaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1a
+-- 105:00bb11100a0b1bbb0abbbbbbaa1aabbbbb1aabbb011aabbb011aabbb011aabbb
+-- 106:11111111bbbbbbbbaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1aaaaaaa1a
+-- 107:11111111bbbbbbbba1a11111a1a11111a1a11111a1a11111a1a11111a1a11111
+-- 108:1111111011111110011111100110101001101011011010100110101001101010
+-- 109:0ab000000ab000000ab000000abb00000a1b00000a1b000a0a11b00a0a11bb0a
+-- 110:000000000e5555550edddddd0edddddd0edddddd0edddddd0edddddd0edddddd
+-- 111:0000000055555555dddddddddddd0000dddd0999dddd0000dddddddddddddddd
+-- 112:0000000055555555dddddddd0000dddd9990dddd0000dddddddddddddddddddd
+-- 113:0000000055555550ddddddd0ddddddd0ddddddd0ddddddd0ddddddd0ddddddd0
+-- 114:0a111b000a1111b00a11111b0a1111110a1b11110a1111110a11111100000000
+-- 115:0eddd0000eddd0440eddd0320eddd0320eddd0320eddd0320eddd0320eddd032
+-- 116:0000000044444440222222202222222022222220222222202222222000000020
+-- 117:0000000004444444032222220322222203222222032222220322222203000000
+-- 118:000dddd0440dddd0220dddd0220dddd0220dddd0220dddd0220dddd0220dddd0
+-- 119:0eddd0320eddd0320eddd0320eddd0320eddd0320eddd0320eddd0320eddd032
+-- 120:3333332022222220222222202222222022222220222222202222222000000020
+-- 121:0333333303222222032222220322222203222222032222220322222203000000
+-- 122:220dddd0220dddd0220dddd0220dddd0220dddd0220dddd0220dddd0220dddd0
+-- 123:3333332022222220222222202222222022222220222222202222222022222220
+-- 124:0333333303222222032222220322222203222222032222220322222203222222
+-- 126:011a1111011a1111011a1111011a1111011a1111011a1111011a1111011a1111
+-- 127:1110101011101010111010101110101011101010111010101110101011101010
+-- 128:011111110a1010000a1010000a1001000a1001000a1000100a1000010a10000a
+-- 129:11111110000101100001011000100110001001100100011010000110a0000110
+-- 130:0a1000010a1000010a1000100a1001000a1001000a1010000a1010000a110000
+-- 131:1000011010000110010001100010011000100110000101100001011000001110
+-- 132:0000000011111111aaaaaaaa1111111111111111111111110000000000000000
+-- 133:111111110a100001aaaaaaaa0a1011000a110100011010001a10100011111111
+-- 134:1111111110000110aaaaaaaa0010111000110110010101101001011011111111
+-- 135:1111111100000000aaaaaaaa0000100000110000010000001000000011111111
+-- 136:000000000111111101111111011a1111011111110111111a011111a001111a00
+-- 137:00000000111111111111aaaa11aaa000aa000011a00001110000001100000001
+-- 138:0000000011111111aaaa1111000aaa11110000aa1111000a1111000011110000
+-- 139:0000000011111110111111101111a11011111110a11111100a11111000a11110
+-- 140:00000000aaaaaaaa11aaa11111aaa11111a0a11111aaa1111111111100000000
+-- 141:00000000aaaaa111111110101111101011101010111110101111111100000000
+-- 142:0111aa000111a011011a0011011a011101aa011101a0011101a0111101a01000
+-- 143:0000000110000000111000001111100011111100111111aa00000aaa00000aaa
+-- 144:1111000011110000111100001110000001100001aa000001aaa00111aaa11111
+-- 145:00aa1110010a11100100a1101110a1101110aa1011100a1011110a1011110a10
+-- 146:0000000000000aaa00aaaaaa00111aaaaa111aaa01111aaa01111aaa01111aaa
+-- 147:0000000011100000011111000110100001101011011010100110101001101010
+-- 148:01a0000001a0000001a0000001aa0000011a0000011a00010111a0010111aa01
+-- 149:00000aaa00011aaa011111aa0111100111111000111100001111000011110000
+-- 150:aaa11111aaa11111aa0000001100000011100000111110001111111001111111
+-- 151:11100a1000000a1000000a100000aa100000a1100000a110000a111010aa1110
+-- 152:01111aaa01111aaa01111aaa01111aaa01111aaa01111aaa00000000aaaaaaaa
+-- 153:11111111111111111111111111111111111111111111111100000000aaaaaaaa
+-- 154:01101010011010100110101001101010011010100110101000000000aaaaaaa0
+-- 155:01111a00011111a00111111a01111111011a1111011111110111111100000000
+-- 156:1111000001110000a0010000aa00000011aaa0001111aaaa1111111100000000
+-- 157:01111111001111100001100a000000aa000aaa11aaaa11111111111100000000
+-- 158:00a111100a111110a1111110111111101111a110111111101111111000000000
+-- 159:111111110000000001111aaa01111aaa01111aaa01111aaa01111aaa01111aaa
+-- 160:1111111100000000111111111111111111100000111011111110111111101117
+-- 161:1111111100000000111111111111111100011111110111117101111111011111
+-- 162:01111aaa01111aaa01111aaa01111aaa01111aaa01111aaa01111aaa01111aaa
+-- 163:1110117111101711111011111110000011111111111111111111111111111111
+-- 164:1101111111011111110111110001111111111111111111111111111111111111
+-- 165:01111aaa01111aaa00000000aaaaaaaa111111110000000001111aaa01111aaa
+-- 166:111111111111111100000000aaaaaaaa11111111000000001111111111111111
+-- 167:011010100110101000000000aaaaaaa011111110000000000110101001101010
+-- </TILES1>
+
+-- <SPRITES1>
+-- 000:ffffff00ffff0034fff02334fff02334fff02330fff02307fff02230ffff0223
+-- 001:000fffff45500fff445550ff444440ff000000ff88995f0f000000ff33440fff
+-- 002:fff00022ff034402f0344550f0334430f0233320ff022200fff00002ffff0303
+-- 003:222000ff3333430023444430234434430223330278803003222332004330ffff
+-- 004:ffffffffffffffff00000fff4445500f2222000f3000ffff000fffffffffffff
+-- 005:ffff0303ffff0330fff03330fff03320fff03320fff02222fff02222fff02220
+-- 006:3330ffff3440ffff44320fff34320fff34320fff35550fff33330fff0320ffff
+-- 007:ffffffffffffff00ffff0034fff02334fff02334fff02330fff02307fff02230
+-- 008:ffffffff000fffff45500fff445550ff444440ff000000ff88995f0f000000ff
+-- 009:ffff0223fff00022ff034402f0344550f0334430f0233320ff022200fff00002
+-- 010:33440fff222000ff333343002344443023443443022333027880300322233200
+-- 011:ffffffffffffffffffffffff00000fff4445500f2222000f3000ffff000fffff
+-- 012:fff03302fff03320ff033322ff033220f033220f022220ff022220fff0200fff
+-- 013:334430ff234440ff0234320ff034320ff024320fff035550ff033330fff0220f
+-- 014:ffff0302f000033002233330022332320222222202200000f00ffff0ffffffff
+-- 015:34320fff33430fff24430fff04430fff04320fff35550fff33330fff0330ffff
+-- 016:fff00022ff034402f0344550f0334430f0233320ff022200fff00002fffff004
+-- 017:222000ff3333430023444430234434430223330278803003222332004320ffff
+-- 018:ffffff04ffffff04ffffff04ffffff04fffff024fffff023ffffff03ffffff02
+-- 019:4320ffff4420ffff4320ffff430fffff430fffff5550ffff3330ffff200fffff
+-- 020:fffff044fffff044ffff0444fff04432ff044422ff035550ff033330fff0000f
+-- 021:3220ffff32020fff20320fff20220fff02320fff022220ff022220fff0220fff
+-- 022:fffff004fff00004ff053444ff033443ff033222ff033000fff00f02ffffff02
+-- 023:4320ffff4320ffff430fffff420fffff220fffff0020ffff2220ffff220fffff
+-- 024:fff00022ff034402f0344550f0334430f0233320ff022200fff00002ffff0202
+-- 025:222000ff333343002344443023443443022333027880300322233200334430ff
+-- 026:ffff0230ffff0233fffff033ffff0232ffff0233ffff0223ffff0222fffff022
+-- 027:234440ff0444320f444220ff44220fff5550ffff3330ffff200fffff0fffffff
+-- 028:222000ff3333430023444430234434430223330278803003222332003334440f
+-- 029:fffff030fffff033ffff0333fff03332ff033322ff022220ff022220fff0000f
+-- 030:222443200004420f2004320f2004320f0035550ff033330fff0000ffffffffff
+-- 031:ffffffffffffffffffffffffffffffffffffffffffffffffffffff00ffff0034
+-- 032:ffffffffffffffffffffffffffffffffffffffffffffffff000fffff45500fff
+-- 033:fff02334fff02334fff02330fff02307fff02230ffff0223fff00022ff034402
+-- 034:445550ff444440ff000000ff88995f0f000000ff33440fff222000ff33334300
+-- 035:f0344550f0334430f0233320ff022200ff000002ff022002ff022330ff022223
+-- 036:234444302344344302233302788030032223320022235550000333302204320f
+-- 037:00000fff4445500f2222000f3000ffff000fffffffffffffffffffffffffffff
+-- 038:ffffffffffffff00fffff0eeffff0deeffff0d00ffff0d06ffff0dd0fffff0dd
+-- 039:ffffffff0000ffffe550ffffeee50fff000000ff778880ff000000ff0e0e0fff
+-- 040:fff0000dff067780f0677888f0677780f0667700ff00000dffff0e0dffff00dd
+-- 041:d0000fff0ee0000000ee677800de0000ddd0eeed0dd00dddd0de0000dde00fff
+-- 042:ffffffffffffffff00ffffff0000000f5e5555500ddddd00f0dd0ffff000ffff
+-- 043:ffff0ee0ffff0ed0ffff0eddfff0eed0ff00ed0ff0dddd0ff0dddd0fff0dd0ff
+-- 044:eee0ffffeee0ffff0e5e0fff0d5e0ffff0ee00fff0e5550ff0eeee0ff0ee00ff
+-- 045:ffffff00fffff0eeffff0deeffff0d00ffff0d06ffff0dd0fffff0ddfff0000d
+-- 046:0000ffffe550ffffeee50fff000000ff778880ff000000ff0e0e0fffd0000fff
+-- 047:ff067780f0677888f0677780f0667700ff00000dffff0e0dffff00ddffffff0e
+-- 048:0ee0000000ee677800de0000ddd0eeed0dd00dddd0de0000dde00fffee0fffff
+-- 049:ffffffff00ffffff0000000f5e5555500ddddd00f0dd0ffff000ffffffffffff
+-- 050:fffff0d0fffff0d0fffff0e0fffff0e0fff00eddff0ddddeff0ddddefff00000
+-- 051:ee0fffffe50fffff550fffff5e0fffff5e0fffff5550ffffeee0ffffdd0fffff
+-- 052:ffffff05ffffff05fffff055fffff055ffff055dfff0e555fff0eeeefff0ee00
+-- 053:ed0fffffed0fffffd0ffffffd00fffff0dd0ffffdddd0fffdddd0fff0ed0ffff
+-- 054:ff067780f0677888f0677780f0667700ff00000dffff0e0dffff00ddfffff0e0
+-- 055:0ee0000000ee677800de0000ddd0eeed0dd00dddd0de0000dde00fffeed0ffff
+-- 056:fffff0e0fffff0d0fffff0e0fffff0e5fffff055ffff0e55ffff0eeefffff0dd
+-- 057:eed0ffffe5e0ffff55e0ffff5ed0ffffd00fffff5d0fffffed0fffff00ffffff
+-- 058:ff067780f0677888f0677780f0667700ff00000dffff0e0dffff00ddffff0ee0
+-- 059:0ee0000000ee677800de0000ddd0eeed0dd00dddd0de0000dde00fffeee0ffff
+-- 060:ffff0ee0ffff0ed0ffff0ed0fff0ded0fff0eed0ff0dddd0ff0dddd0fff0dd0f
+-- 061:eee0ffffde50ffff055d0fff0eed0fff0eed0fff0e5550ff0eeee0fff0d00fff
+-- 062:fffffffffffffffffff00000ff0deeeef0de55e0f0d0eee00dd0dee00ddd0de0
+-- 063:ffffffffffffffffffffffff000fffffdee00fffdd5ee0ffdeeeee0fddd00000
+-- 064:0ddd0dd006770770f0000000f0e0ff0d0e0fff0e0e0fff0e0e0ff0e00e0ff0e0
+-- 065:ddd07795677000000000de0f0ff0e0ff0fff050f0fff050ffff050fffff050ff
+-- 066:0ddd0dd006770770f0000000f0e0f0d0f0e0f0e0f0e0ff0eff0e0f0eff0e0ff0
+-- 067:ddd07795677000000000de0ffff0e0fffff050ff0ff050ff0fff050fe0ff050f
+-- 068:fffffffffffffffffffffffffffffffffffff000ffff0deefff0dd0eff0d00dd
+-- 069:ffffffffffffffffffffffffffffffff00ffffffe50fffffeee0ffffd0ee50ff
+-- 070:f0d0f0ddf0e0f00d0e50f0d00e0ff0e00e0f0e0f050f0e0f050f050f00ff00ff
+-- 071:06778870d0000000d0d0f0e00e0ff0e50e0ff0e0f0e0f0e0f050f050f00ff00f
+-- 072:fffffffffffffffffffffffffffff000ffff0deefff0dd0e000d00dd0ed0f0dd
+-- 073:ffffffffffffffffffffffff00ffffffe50fffffeee0000fd0ee50e006778870
+-- 074:0e0f0edd050f0e0d050f0e0f00ff050fffff050fffff00ffffffffffffffffff
+-- 075:000000e00d0d0fe00ee0f0e0f0e0f050f050f00ff050fffff00fffffffffffff
+-- 076:00ff00ff050f050f050f0e0f0e0f0e0f0e0ff0e00e50f0d0f0e0f00df0d0f0dd
+-- 077:f00ff00ff050f050f0e0f0e00e0ff0e00e0ff0e5d0d0f0e0d000000006778870
+-- 078:ff0d00ddfff0dd0effff0deefffff000ffffffffffffffffffffffffffffffff
+-- 079:d0ee50ffeee0ffffe50fffff00ffffffffffffffffffffffffffffffffffffff
+-- 080:ffffffff000000ffe55eee0f000e0000ff0e0555ff0eeeeef0ddd555f0e00000
+-- 081:ffffffffff000000f0ee55ee0000e00055e0e0ffeeeee0ff55eddd0f00000d0f
+-- 082:f0e06779f0d00000ff0dddddfff0ddddffff0e00ffff0e00fffff0f0ffffffff
+-- 083:97660d0f00000d0fddddd0ffdddd0fffd0e0ffffd0e0ffffd00fffff0fffffff
+-- 084:ffffffffff000ffff0ddd0ffff0e0000ff0e0555ff0eeeeef0ddd555f0e00000
+-- 085:fffffffffff000ffff0ddd0f0000e0ff55e0e0ffeeeee0ff55eddd0f00000d0f
+-- 086:f0e06677f0d00000ff0dddddfff0ddddffff0e00ffff0e00fffff0f0ffffffff
+-- 087:99760d0f00000d0fddddd0ffdddd0fffd0e0ffffd0e0ffffd00fffff0fffffff
+-- 088:0ddddddd0e5eeeee0dddddddf000ded5fff0d555fff05555ff0e5555ff0e5500
+-- 089:ddddddd0eeeee5e0ddddddd05ddd000f55ed0fff55ee0fff55edd0ff00edd0ff
+-- 090:ff0eee08ff0ddd00fff0ddddffff0dddfffff00dfffffff0ffffffffffffffff
+-- 091:80ddd0ff00ddd0ffdddd0fffddd0ffffd00fffff0fffffffffffffffffffffff
+-- 092:ffffff05ffffff05fff0ff05ff050055fff05555fff05555ff0e5500000e5506
+-- 093:0fffffff0fffffff00ff0fff550050ff55ed0fff55ee0fff00edd0ff60edd000
+-- 094:eee00006000ddd00fff0ddddfff0ddddff0e00ddfff0ff00fffffff0fffffff0
+-- 095:60000eee00ddd000dddd0fffdddd0fffdd00e0ffe0ff0fffe0ffffffe0ffffff
+-- 096:ffffff05ffffff05fff0ff05ff050055fff05555fff05555ff0e5500000e5509
+-- 097:0fffffff0fffffff00ff0fff550050ff55ed0fff55ee0fff00edd0ff80edd000
+-- 098:eee00008000ddd00fff0ddddfff0ddddff0e00ddfff0ff00fffffff0fffffff0
+-- 099:80000eee00ddd000dddd0fffdddd0fffdd00e0ffe0ff0fffe0ffffffe0ffffff
+-- 100:f00000ff0eeeee0f0ddde50f0dd5e5e00ddde5e00d0009e00d0000e00ddde5e0
+-- 101:0ddde5e00ddde5e00ddde5e0088888e0077777e00ddde5e00ddde5e00ddde5e0
+-- 102:0ddde5e0f00000e00ddde5e00ddde5e00dd5e5e00ddde50f0ddde50ff00000ff
+-- 103:ffffffffffffffffff0ffffff0e00ffff0dee000f05dde55f0d55eddff0dded0
+-- 104:fffffffffff00fffff0ed0fff0ed80ff00ed0fff5550ffffddd0ffff00d00fff
+-- 105:fff00ed0ffff0eddffff0eddfff00ed0ff080ed0fff0ed0fffff00ffffffffff
+-- 106:00dee0ffddddde0fddd55d0f000dd50ffff00d0ffffff0ffffffffffffffffff
+-- 107:ffffffffffffffffffffffffffffffffffffffffffffff99fffff995fffff955
+-- 108:ffffffffffffffffffffffffffffffffffffffff99ffffff599fffff5599ffff
+-- 109:fffff955fffff955fffff999ffffff99ffffffffffffffffffffffffffffffff
+-- 110:5599ffff5599ffff999fffffffffffffffffffffffffffffffffffffffffffff
+-- 111:ffffffffffffffffffffff77fffff788ffff7889fff78899ff788995f7889955
+-- 112:ffffffff7fffffff8777ffff88877fff99887fff999887ff5599887f5599887f
+-- 113:f7889955ff788995fff78999ffff8888ffff7888fffff77fffffffffffffffff
+-- 114:5599887f5999887f9998877f888877ff77ffffffffffffffffffffffffffffff
+-- 115:ffffffffffffffffffff6f6ffff6f868ffff86fffff66fffff668ffff6f8ffff
+-- 116:ffffffffffffffff6fffffff66f6ffff868f6fffff68f6fffff68fffffff66ff
+-- 117:ff66fffffff86fffff6f8ffffff668f8ffff6686fffff6f6ffff6fffffffffff
+-- 118:ffff8f6fffff66fffff68f6fff6866ff86866ffff6f6ffffff6fffffffffffff
+-- 119:fffffffffff00000ff055555f0eeeeeef0edddddf0ed0007f0ed0067f0ed0788
+-- 120:ffffffff00000fff555550ffeeeeee0fdddddd0f7000dd0f7600dd0f8770dd0f
+-- 121:f0ed0777f0ed0777f0ed0067f0ed0007f0edddddf0edddddff000000ffffffff
+-- 122:7770dd0f7770dd0f7600dd0f7000dd0fdddddd0fdddddd0f000000ffffffffff
+-- 123:fffffffffff00000ff055555f0eeeeeef0edddddf0ed0000f0ed0000f0ed0009
+-- 124:ffffffff00000fff555550ffeeeeee0fdddddd0f0900dd0f9000dd0f0000dd0f
+-- 125:f0ed0055f0ed0000f0ed0008f0ed0080f0edddddf0edddddff000000ffffffff
+-- 126:5800dd0f8000dd0f0000dd0f0000dd0fdddddd0fdddddd0f000000ffffffffff
+-- 127:ffffffffff000000f04444440333333303222222032000000320000003200099
+-- 128:ffffffff000000ff4444440f3333333022222220000002200099022099000220
+-- 129:032099550320009903200000032000000322222203222222f0000000ffffffff
+-- 130:5555022099000220009902200000022022222220222222200000000fffffffff
+-- 131:ffffffffff000000f04444440333333303222222032000000320000003207777
+-- 132:ffffffff000000ff4444440f3333333022222220000002200000022077770220
+-- 133:032055550320777703200000032000000322222203222222f0000000ffffffff
+-- 134:5555922077770220000002200000022022222220222222200000000fffffffff
+-- 135:ffffffffff000000f0775556f0775556f077eee6f077ddd6f0770000ff00ffff
+-- 136:ffffffff000fffff55500fff555550ffeeeed80fddd000ff000fffffffffffff
+-- 137:fffffffffffffffffffffffffffffffffffffffffffffff0fffffff0fff00000
+-- 138:ffffffffffffffffff000000f055555505eeee55e5eeeeeee5eeeeee05eeeedd
+-- 139:fffffffffff000000005555555555555555555eeeeeeeeeeeeddddddddddddd0
+-- 140:fff00000000555555555555555555555eeeeeeeeeeeeeddddddddddd00000000
+-- 141:000055885555588855555888eeeee777eeeee666dddddd66ddd00000000fffff
+-- 142:870000ff886555008765555576655555666eeee566deeeee0dddddeef000dddd
+-- 143:ffffffff00ffffff550000ff5555550055555555ee555555eeeeee55deeeeeee
+-- 144:ffffffffffffffffffffffff00ffffff550000ff555555005555555eee5555ee
+-- 145:ffffffffffffffffffffffffffffffffffffffffffffffff0fffffff0fffffff
+-- 146:ff0e5555ff0e5555ff0eeeeeff0eeeeeff0eeeeeff0eddddff0eddddff0edddd
+-- 147:55eeee5555555555eeeeeeeeeeeeeeeeeeeeeeeedddddddddddddddddddddddd
+-- 148:5500000f550fffffee0fffffee0fffffee0fff00dd000099dd055555dd0eeeee
+-- 149:ffffffffffffffffff00000000555555999999999999998855555555eee89eee
+-- 150:ffffffffffffffff0000000055555555999999998888888855555555eeeeeeee
+-- 151:ffff000dfffffff0000000ff55555500999999998888888855555555eeeeeeee
+-- 152:dddddeee000dddddfff000dd0000ff0099990f088888808855550888ee870888
+-- 153:eeeeeeeeeeeeeeeddddeeedd0ddddddd8000dd00888800668887776688877666
+-- 154:d0ffffffd0ffffff0fffffff0fffffff60ffffff60ffffff0fffffff0fffffff
+-- 155:ff0eddddff0eddddff0eddddff0eddddff0eddddff088800ff088000ff080008
+-- 156:dddddddddddddddddddddddddddddddddddddddd088800088880008888000888
+-- 157:dd0ddddddd0dddd5dd0ddddddd000000dd0ff0ee880ff0ee800fff0e000fff0e
+-- 158:ddd89dddddd89d5dddd89ddd0008900055589555e5585555ee585555eee8e555
+-- 159:ddddddddddddd5dddddddddd0000000050000000507999775066666650000000
+-- 160:dddddddddddd5ddddddddddd000000000000eeee7770eeee6660eeee0000eeee
+-- 161:dd808888dd808888dd08888800088888e0888888e0788888e0777877e0777777
+-- 162:88777666887776608777666087776660877766607776660f7776660f7766660f
+-- 163:0fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+-- 164:fff00088ffffff00ffffffffffffffffffffffffffffffffffffffffffffffff
+-- 165:800088800fff000fffffffffffffffffffffffffffffffffffffffffffffffff
+-- 166:0080ff0eff0ff0e0ffffff00fffffff0fffffff0ffffffffffffffffffffffff
+-- 167:eeeeeeeeeeeee000eeeee060eeeee060eeeee0600eeee06000eee06000eee060
+-- 168:eeeeeeee00000000666066607770777077707770788088807890999078808880
+-- 169:eeeeeeee00000000666066607770776077707760888077609980776088807760
+-- 170:ee067777ee066666ee806666eedd0066eedddd00edddd00feddd00ffdddd00ff
+-- 171:666660ff666660ff66660fff6600ffff00ffffffffffffffffffffffffffffff
+-- 172:00eee06000eee060f0dee060f00de060f00dd060f050d00005500ddd05550ddd
+-- 173:788088807880888077707770777077706660666000000000dddddddddddddddd
+-- 174:888077608880776077707760777077606660666000000000dddddddddddddddd
+-- 175:dddd00ffdddd00ffdddd0fffddd00fffddd00fffdd0d0fffd00dd0ffd0ddd0ff
+-- 176:fffffff0fffffff0ffffff0effffff05ffffff05fffff055fffff055ffff0558
+-- 177:5555500d5555ee005555eedd555eeddd555eeddd555edddd555edddd887eddd0
+-- 178:dddddddddddddddd00dddddddd000000d0ffffff0fffffff0fffffffffffffff
+-- 179:ddddddd0dddddd00dddd00dd0000ddddffff0dddffff0dddfffff0ddffffff0d
+-- 180:0dddd0ffeddddd0fdedddd0fdedddd0fddedddd0ddeeeed0deeeeed0ee8887dd
+-- 181:ffffffffffffffffffffffffffffffffffffffffffffffffffffffff0fffffff
+-- 182:ffff0e58ffff0ee7ffff0dd6fffff0defffff0deffffff0dffffff0dfffffff0
+-- 183:887edd0f776ed0ff666edd0feeeeed0feeeeed0feeeeed0feeeeedd0deeeeed0
+-- 184:ffffff0dfffffff0ffffff0dffffff0effffff0effffff0efffff0eefffff0ee
+-- 185:ee8887ddee7776ddee6666ddeeedddd0eeedddd0eedddd0feedddd0feeddd0ff
+-- 186:0fffffff0fffffff0fffffffffffffffffffffffffffffffffffffffffffffff
+-- 187:fffff000ffff0555ffff0eeeffff0dddffff0dd0ffff0dd0fffff00fffffffff
+-- 188:deeeeed055555555eeeeeeeedddddddd000ddd00000ddd00fff000ffffffffff
+-- 189:000000ff5555550feeeeee0fdddddd0f00dddd0f00dddd0fff0000ffffffffff
+-- 190:ff0000eef0555555f0eeeeeef0ddddddf0dd0000f0dd0000ff00ffffffffffff
+-- 191:edddd00055555555eeeeeeeeddddddddddd0000dddd0000d000ffff0ffffffff
+-- 192:000fffff5550ffffeee0ffffddd0ffffddd0ffffddd0ffff000fffffffffffff
+-- </SPRITES1>
+
+-- <MAP1>
+-- 000:102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010200000000000000000000000000000000000000000
+-- 001:304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030400000000000000000000000000000000000000000
+-- 002:102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060502010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010200000000000000000000000000000000000000000
+-- 003:3040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030708090a0808090000000000000b0c000000000000000000000d0e0000000000000000000000000b0c0d0e0f0010000000000000000a0801121a0808090a080809000000000b0c00000d0e00000000000000000d0e0b0c00000a0808090a0808090a03130403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030400000000000000000000000000000000000000000
+-- 004:102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201041515151516151515151515151515151515151515151515151515151515151515151515151515151515151515151516151515151515151515151515151515151515151515151515151515151515151515161515151515151515151515151515151517110201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010200000000000000000000000000000000000000000
+-- 005:3040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030708191a1818191000000000000b0c0000000000000000000000000000000000000000000000000b0c00000f0010000000000000000a1818191a1818191a181819100000000b0c00000000000000000000000000000b0c00000a1818191a1818191a13130403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030400000000000000000000000000000000000000000
+-- 006:102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201041b1c1d1b1b1c1000000000000e1f1000000000000000000000000000000000000000000000000e1f10000f0010000000000000000d1b1b1c1d1b1b1c1d1b1b1c100000000e1f10000000000000000000000000000e1f10000d1b1b1c1d1b1b1c1d17110201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010200000000000000000000000000000000000000000
+-- 007:3040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030708090a0808090000000000000b0c0000000000000000000000000000000000000000000000000b0c0000002120000000000000000a022324252808090a080809000000000b0c00000000000000000000000000000b0c00000a0808090a0808090a03130403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030400000000000000000000000000000000000000000
+-- 008:1020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010418191a1818191000000000000e1f1000000000000000000000000000000000000000000000000e1f10000f00100000000000062728292a2b2c2818191a181819100000000e1f16272d2e200000000000000000000e1f10000a1818191a1818191a17110201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010200000000000000000000000000000000000000000
+-- 009:3040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030708191a1818191000000000000b0c0000000000000000000000000000000000000000000000000b0c00000f001000000000000f2031323334353818191a181819100000000b0c0f203132300000000000000000000b0c00000a1818191a1818191a13130403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030400000000000000000000000000000000000000000
+-- 010:102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201041b1c1d1b1b1c1000000000000e1f1000000000000000000000000000000000000000000000000e1f10000f00100000000000063738393a3b3c3b1b1c1d1b1b1c100000000e1f16373839300000000000000000000e1f10000d1b1b1c1d1b1b1c1d17110201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010200000000000000000000000000000000000000000
+-- 011:3040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030708090a0808090000000000000b0c00000000000000000d3e3f300000000000000000000000000b0c00000f001000000000000041424348090a0808090a080809000000000b0c00414243400000000000000000000b0c00000a0808090a0808090a03130403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030400000000000000000000000000000000000000000
+-- 012:1020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010418191a1818191000000000000e1f1000000000000000044546400000000000000000000000000e1f10000f001000000000000748494a48191a1818191a181819100000000e1f1748494a400000000000000000000e1f10000a1818191a1818191a17110201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010200000000000000000000000000000000000000000
+-- 013:3040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030708191a181819100000000b4c4d4c4e400000000000000f4059100000000000000000000000000b0c00000f001000000000000041525348191a1818191a181819100000000b0c00415253400000000000000000000b0c00000a1818191a1818191a13130403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030400000000000000000000000000000000000000000
+-- 014:102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201041b1c1d1b1b1c1000000000000e1f10000000000354545454545455555555555555555555555454545454545454565000000003545454545454565b1c1d175d485003545454545454545454545454545454545454565f10000d1b1b1c1d1b1b1c1d17110201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010200000000000000000000000000000000000000000
+-- 015:304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403070000000000000000000000000b0c000000000003130403040304030403040304030403040304030403040304030700000000095403040304030700000000000000031304030403040304030403040304030403040a5c000000000000000000000003130403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030400000000000000000000000000000000000000000
+-- 016:1020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010410000b4c4d4c4e40000000000e1f1000000000071102010201020102010201020102010201020102010201020104100000000b520102010201041b4c4e40000000071102010201020102010201020102010201020c5f100000000000000000000007110201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010200000000000000000000000000000000000000000
+-- 017:304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403070000000000000000000000000000000000000003130403040304030403040304030403040304030403040304030700000000095403040304030700000000000000031304030403040304030403040304030403040a500b4c4d485000000000000003130403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030400000000000000000000000000000000000000000
+-- 018:1020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010410000000000000000000000000000000000000071102010201020102010201020102010201020102010201020104100000000b5201020102010410000000000000071102010201020102010201020102010201020c50000000000000000000000007110201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010200000000000000000000000000000000000000000
+-- 019:d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5f500000000000000000075d4c4d4850000000000313040304030403040304030403040d5e5d5e5d5e5d5e5d5e5d5f50000000006e5d5e5d5e5d5f500000000b4c4e416304030403040304030403040304030403040a500000000000000000000000016d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e530403040304030403040304030e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e50000000000000000000000000000000000000000
+-- 020:0000a0808090a080809026368090000000000000b0c00000f001000000000000d0e00000b0c0000000000000000000d0e000000000000000b0c00000a0801121a0808090a0808090000000000000b0c0000000000071102010201020102010201020104100000000b0c0d0e0f0010000000000000000a0801121a0808090a08080900000b52010201020102010201020102010201020c5c00000a0808090b4c4d485a0808090d0e000000000f0010000d0e0000000000000b0c0d0e00000b52010201020102010201020c500a0801121a0808090a0808090d0e000000000000000000000000000000000000000000000
+-- 021:515151515151515151515151515151515151515151515151515151515151615151515151515151515151515151515151615151515151515151515151515151515151515151516151515151515151515151515151513130403040304030403040304030705151515151515151515151516151515151515151515151515151515151515151954030403040304030403040304030403040a5515151515151515151515151515151515151515151515151515151515151515151515151515151954030403040304030403040a551515161515151515151515151515151510000000000000000000000000000000000000000
+-- 022:0000a1818191a1818191a1818191000000000000b0c00000f00100000000000000000000b0c0000000000000000000000000000000000000b0c00000a1818191a1818191b4c4d4c4e40000000000b0c0000000000071102010201020102010201020104100000000b0c00000f0010000000000000000a1818191a181b4c4e48181910000b52010201020102010201020102010201020c5c00000a1818191a1818191a1818191000000000000f00100000000000000000000b0c000000000b52010201020102010201020c500a1818191a1818191a1818191000000000000000000000000000000000000000000000000
+-- 023:0000d1b1b1c1d1b1b1c1d1b1b1c1000000000000e1f10000f00100000000000000000000e1f1000000000000000000000000000000000000e1f10000d1b1b1c1d1b1b1c1d1b1b1c1000000000000e1f1000000000031304030403040304030403040307000000000e1f10000f0010000000000000000d1b1b1c1d1b1b1c1d1b1b1c10000954030403040304030403040304030403040a5f10000d1b1b1c1d1b1b1c1d1b1b1c1000000000000f00100000000000000000000e1f100000000954030403040304030403040a500d1b1b1c1d1b1b1c1d1b1b1c1000000000000000000000000000000000000000000000000
+-- 024:0000a022324252808090a0808090000000000000b0c00000021200000000000000000000b0c0000000000000000000000000000000000000b0c00000a0808090a0808090a0808090000000000000b0c0000000000071102010201020102010201020104100000000b0c0000002120000000000000000a022324252808090a08080900000b52010201020102010201020102010201020c5c0b4c4d4858090a0808090a0808090000000000000021200000000000000000000b0c0000000004660506050605060506050605600a022324252808090a0808090000000000000000000000000000000000000000000000000
+-- 025:0000a166a2b2c2818191a1817686d2e200000000e1f10000f00100000000000000000000e1f1000000000000000000000000000000000000e1f10000a1818191a1818191a181819100000075d4c4d485000000000031304030403040304030403040307000000000e1f10000f00100000000000062728292a2b2c2818191a181b4c4e400954030403040304030403040304030403040a5f10000a1818191a1818191a1818191000000000000f00100000000000000000000e1f10000000000000000000000000000f0010000a166a2b296a6b6c6a1818191000000000000000000000000000000000000000000000000
+-- 026:0000a1d6334353818191a181f203132300000000b0c00000f00100000000000000000000b0c0000000000000000000000000000000000000b0c00000a1818191a1818191a1818191000000000000b0c0000000000071102010201020102010201020104100000000b0c00000f001000000000000f2031323334353818191a18181910000b52010201020102010201020102010201020c5c00000a1818191a1818191a1818191000000000000f00100000000000000000000b0c00000000000000000000000000000f0010000a1d63343f2031323a1e6f607170000000000000000000000000000000000000000000000
+-- 027:0000d127a3b3c3b1b1c1d1b16373839300000000e1f10000f00100000000000000000000e1f1000000000000000000000000000000000000e1f10000d1b1b1c1d1b1b1c1d1b1b1c1000000000000e1f1000000000031304030403040304030403040307000000000e1f10000f00100000000000063738393a3b3c3b1b1c1d1b1b1c10000954030403040304030403040304030403040a5f10000d1b1b1c1b4c4d485d1b1b1c1000000000000f0010000b4c4d48500000000e1f10000000000000000000000000000f0010000d127a3b363738393d1374757670000000000000000000000000000000000000000000000
+-- 028:0000a0808090a080d3e3f3800414243400000000b0c00000f00100000000000000000000b0c0000000000000000000000000000000000000b0c00000d3e3f390a0808090b4c4d4c4e40000000000b0c0000000000071102010201020102010201020104100000000b0c00000f001000000000000041424348090a080b4c4e48080900000b52010201020102010201020102010201020c5c00000a0808090a0808090a080d3e3f30000000000f00100000000000000000000b0c00000000000000000000000000000f0010000a080809004142434a0778797a70000000000000000000000000000000000000000000000
+-- 029:0000a1818191a18144546481748494a400000000e1f10000f00100000000000000000000e1f1000000000000000000000000000000000000e1f1000044546491a1818191a1818191000000000000e1f1000000000031304030403040304030403040307000000000e1f10000f001000000000000748494a48191a1818191a18181910000954030403040304030403040304030403040a5f10000a1818191a1818191a181445464000000b4c4d4850000000000000000b4c4e4f10000000000000000000000000000f0010000a1818191748494a4a1778797a70000000000000000000000000000000000000000000000
+-- 030:0000a1818191a181f40591810415253400000000b0c00000f00100000000000000000000b0c0000000000000000000000000000000000000b0c00000f4059191a1818191a1818191000000000000b0c0000000000071102010201020102010201020104100000000b0c00000f001000000000000041525348191a1818191a18181910000b52010201020102010201020102010201020c5c00000a1818191a1818191a181f405910000000000f00100000000000000000000b0c00000000000000000000000000000f0010000a181819104152534a177b7c7a70000000000000000000000000000000000000000000000
+-- 031:4545454545454545454545454545454545454545555555555555555555555545454545454545454545454545454545454545454545650000e1f1354545454545454545454545454545454545454545454545454545403040304030403040304030403040454545454545454545454545454545454545454545454545454545454545454530403040304030403040304030403040304030454545454545454545454545454545456500000000f00100000000000000000000e1f1354545454545555555555555555545454545454545454545454545454545454545450000000000000000000000000000000000000000
+-- 032:1020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010410000b0c0b52010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020104100000000f00100000000000000000000b0c0b52010201020102010201020102010201020102010201020102010201020102010200000000000000000000000000000000000000000
+-- 033:3040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030700000e1f1954030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040307000000000f00100000000000000000000e1f1954030403040304030403040304030403040304030403040304030403040304030400000000000000000000000000000000000000000
+-- 102:d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7e7f7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7e7f7d7d7d7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 103:0818d7d7d7d7d7d7d7d7d7d70818d7d7d7d7d7d7d7d7d7d70818d7d7d7d7d7d7e7f7d7d70818d7d7d7d7d7d7d7d7d7d70818d7d7d7d7d7e7f7d7d7d7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 104:2838d7d7d7d7d7d7d7d7d7d72838d7d7d7d7d7d7d7d7d7d72838d7d7d7d7d7d7e7f7d7d72838d7d7d7d7d7d7d7d7d7d72838d7d7d7d7d7e7f7d7d7d7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 105:484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 106:2838d7d7d7d7d7d7d7d7d7d72838d7d7d7d7d7d7d7d7d7d72838d7d7d7d7d7d7e7f7d7d72838d7d7d7d7d7d7d7d7d7d72838d7d7d7d7d7e7f7d7d7d7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 107:0818d7d7d7d7d7d7d7d7d7d70818d7d7d7d7d7d7d7d7d7d70818d7d7d7d7d7d7e7f7d7d70818d7d7d7d7d7d7d7d7d7d70818d7d7d7d7d7e7f7d7d7d7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 108:5868787878787878787878785868787878787878787878785868787878787878e7f7787858687878787878787878787858687878787878e7f7787878000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 109:0818d7d7d7d7d7d7d7d7d7d70818d7d7d7d7d7d7d7d7d7d70818d7d7d7d7d7d7e7f7d7d70818d7d7d7d7d7d7d7d7d7d70818d7d7d7d7d7e7f7d7d7d7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 110:2838d7d7d7d7d7d7d7d7d7d72838d7d7d7d7d7d7d7d7d7d72838d7d7d7d7d7d7e7f7d7d72838d7d7d7d7d7d7d7d7d7d72838d7d7d7d7d7e7f7d7d7d7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 111:0818d7d7d7d7d7d7d7d7d7d70818d7d78898a8b8d7d7d7d70818d7d7d7d7d7d7e7f7d7d708188898a8b8d7d7d7d7d7d70818d7d7d7d7d7c8d8d7d7d7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 112:2838d7d7d7d7d7d7d7d7d7d72838d7d7e8f80919d7d7d7d72838d7d7d7d7d7d7e7f7d7d72838e8f80919d7d7d7d7d7d72838d7d7d7d7d7e7f7d7d7d7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 113:0818d72980803929808039d70818d7d749596979d7d7d7d70818d729808039d7e7f7d7d7081849596979d7d7d7d7d7d70818d7d7d7d7d7e7f7d7d7d7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 114:2838d7899999a9899999a9d72838d7d7b9c9d9e9d7d7d7d72838d7899999a9d7e7f7d7d72838b9c9d9e9d7d7d7d7d7d72838d7d7d7d7d7e7f7d7d7d7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 115:0818d7f90a1a93f90a1a93d70818d7d7d7d7d7d7d7d7d7d70818d7f90a1a93d7e7f7d7d70818d7d7d7d7d7d7d7d7d7d70818d7d7d7d7d7e7f7d7d7d7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 116:2838d72a3a4a342a3a4a34d72838d7d7d7d7d7d7d7d7d7d72838d72a3a4a34d7e7f7d7d72838d7d7d7d7d7d7d7d7d7d72838d7d7d7d7d7e7f7d7d7d7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 117:0818d75a6a6a7a5a6a6a7ad70818d7d7d7d7d7d7d7d7d7d70818d75a6a6a7ad7e7f7d7d70818d7d7d7d7d7d7d7d7d7d70818d7d7d7d7d7e7f7d7d7d7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 118:2838d72a8181342a818134d72838d7d7d7d7d7d7d7d7d7d72838d72a818134d7e7f7d7d72838d7d7d7d7d7d7d7d7d7d72838d7d7d7d7d7e7f7d7d7d7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- </MAP1>
+
+-- <FLAGS1>
+-- 000:00101010101010100000000000000000000000101000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020202020000000001010501020201010101010101010100000101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- </FLAGS1>
+
+-- <TILES2>
+-- 000:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+-- 001:bbbbbbbbbaaaaaaabacabbaabaaaaabbbaaaaaaabaaaaaaabaaaaaaabaaaaaaa
+-- 002:bbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaabbaaaaaaaabbaaaaaaaabbaaaaaaaabb
+-- 003:bbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa11aaaa11aaaa11aaaa11aaaaaa
+-- 004:bbbbbbb0aaaaaaa0aa11caa011aaaaa0aaaaaaa0aaaaaaa0aaaaaaa0aaaaaaa0
+-- 005:baaaaaaabaaaaaaabaaaaaaabaaaaaaabacaaa11baaa11aabaaaaaaa00000000
+-- 006:aaaaaa11aaaa11aaaa11aaaa11aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa00000000
+-- 007:bbaaaaaaaabbaaaaaaaabbaaaaaaaabbaaaaaaaaaaaaaaaaaaaaaaaa00000000
+-- 008:aaaaaaa0aaaaaaa0aaaaaaa0aaaaaaa0bbaacaa0aabbaaa0aaaaaaa000000000
+-- 009:bbbbbbbbbaaaaaaabacabbaabaaaaabbaaaaaaaa00000000bbbbbbbbaaaaaaaa
+-- 010:bbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa00000000bbbbbbbbaaaaaaaa
+-- 011:bbbbbbb0aaaaaaa0aa11caa011aaaaa0aaaaaaaa00000000bbbbbbbbaaaaaaaa
+-- 012:01abaaa101abaaa101abaaa101abaaa101abaaa101abaaa101abaaa101abaaa1
+-- 013:a1101010a1101010a1101010a1101010a1101010a1101010a1101010a1101010
+-- 014:0eeeeeee0ddddddd00000000fff95555fff99999ffffffffffffffffffffffff
+-- 015:eeeeeee0ddddddd00000000055559fff99999fffffffffffffffffffffffffff
+-- 016:cb0aaaaacb0baaaacb0abbaacb0aaabbcb0aaaaacb0aaaaacb0aaaaacb000000
+-- 017:aaaaaa0aaaaaaa0aaaaaaa0aaaaaaa0abbaaca0aaabbaa0aaaaaaa0a0000000a
+-- 018:baaaaa0abaaaaa0abaaaaa0abaaaaa0abacaaa0abaaa110abaaaaa0a0000000a
+-- 019:00000000bbbbbbbb1abbbaaa1abbbaaa1ab0baaa1abbbaaa1111111100000000
+-- 020:00000000bbbbb111aa111010aa111010aa101010aa1110101111111100000000
+-- 021:cb0bbbbbcb0aaaaacb0aaaaacb0aaaaacb0aaa11cb0a11aacb01aaaacb0aaaaa
+-- 022:bbbbbb0aaaaaaa0aaa11ca0a11aaaa0aaaaaaa0aaaaaaa0aaaaaaa0aaaaaaa0a
+-- 023:bbbbbb0abaaaaa0abacabb0abaaaaa0abaaaaa0abaaaaa0abaaaaa0abaaaaa0a
+-- 024:0b0000000ba011110ba0aaaa0ba0bbbb0ba0bbbb0ba0aaaa0ba0aaaa0ba0aaaa
+-- 025:0000000011111111aaaaaaaabbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaa
+-- 026:cb0aaaaacb0baaaacb0abbaacb0aaabbcb0aaaaacb000000cb0bbbbbcb0aaaaa
+-- 027:aaaaaaa0aaaaaaa0aaaaaaa0aaaaaaa0aaaaaaaa00000000bbbbbbbbaaaaaaaa
+-- 028:baaaaa0abaaaaa0abaaaaa0abaaaaa0aaaaaaa0a0000000abbbbbb0aaaaaaa0a
+-- 029:0ba0aaaa0ba011110ba011110ba0aaaa0ba011110ba011110ba011110ba01111
+-- 030:aaaaaaaa1111111111111111aaaaaaaa11111111111111111111111111111111
+-- 031:0ba000000ba011110ba011110ba000000ba011110ba000000ba0111100000000
+-- 032:0000000011111111111111110000000011111111000000001111111100000000
+-- 033:cccccccccccccccccbbbbbbbc0000000c0a0b0a0c0a0b0a0c0000000aaaaaaaa
+-- 034:ccccccccccccccccbbbbbbbb00000000b0a0b0a0b0a0b0a000000000aaaaaaaa
+-- 035:cccccccacccccccabbbbbbba0000000ab0a0b0aab0a0b0aa0000000aaaaaaaaa
+-- 036:ccccccccc0bbbbbbc0000000c0bbbbbbc000aaaac0aaaaaac0000000ffffffff
+-- 037:ccccccccbbbbbbbb00000000bbbbbbbbaaaa0000aaaaaaaa00000000ffffffff
+-- 038:ccccccccbbbbbbbb00000000bbbbbbbb0000aaaaaaaaaaaa00000000ffffffff
+-- 039:cccccccabbbbbb0a0000000abbbbbb0aaaaa000aaaaaaa0a0000000affffffff
+-- 040:000000000aaaaaaa0a1111110a1b11110a11bbbb0a11aaaa0a1100000a110000
+-- 041:00000000aaaaaaaa1111111111111111bbbbbbbbaaaaaaaa0000000000000000
+-- 042:00000000aaaaaaa0111111101111b110bbbb1110aaaa11100000111000001110
+-- 043:cb0aaaaacb0aaaaacb0aaaaacb0aaaaacb0aaa11cb0a11aacb0aaaaacb000000
+-- 044:bbaaaa0aaabbaa0aaaaabb0aaaaaaa0aaaaaaa0aaaaaaa0aaaaaaa0a0000000a
+-- 045:000000000e5555550edddddd0edddddd0edddddd0edddddd0edddddd0edddddd
+-- 046:0000000055555555dddddddddddd0000dddd0999dddd0000dddddddddddddddd
+-- 047:0000000055555555dddddddd0000dddd9990dddd0000dddddddddddddddddddd
+-- 048:0000000055555550ddddddd0ddddddd0ddddddd0ddddddd0ddddddd0ddddddd0
+-- 049:0a11bbbb0a11aaaa0a1100000a1100000a11bbbb0a11aaaa0a1100000a110000
+-- 050:bbbbbbbbaaaaaaaa0000000000000000bbbbbbbbaaaaaaaa0000000000000000
+-- 051:bbbb1110aaaa11100000111000001110bbbb1110aaaa11100000111000001110
+-- 052:cb0bbbbbcb0aaaaacb0abbaacb0aaabbcb0aaaaacb0aaaaacb0aaaaacb0aaaaa
+-- 053:bbbbbb0aaaaaaa0aaaaaaa0aaaaaaa0aaaaaaa0aaaaa110aaa11aa0a11aaaa0a
+-- 054:0eddd0000eddd0440eddd0320eddd0320eddd0320eddd0320eddd0320eddd032
+-- 055:0000000044444440222222202222222022222220222222202222222000000020
+-- 056:0000000004444444032222220322222203222222032222220322222203000000
+-- 057:000dddd0440dddd0220dddd0220dddd0220dddd0220dddd0220dddd0220dddd0
+-- 058:000000000abbbbbb0a1111110a1111110a1100000a1104440a1103330a110000
+-- 059:00000000bbbbbbbb111111111111111100000011000000113330001100000011
+-- 060:00000000bbbbbbb0111111101111111017191110111111101111111013171110
+-- 061:cccccccabbbbbb0a0000000abbbbbb0a0000aa0aaaaaaa0a0000000affffffff
+-- 062:0eddd0320eddd0320eddd0320eddd0320eddd0320eddd0320eddd0320eddd032
+-- 063:3333332022222220222222202222222022222220222222202222222000000020
+-- 064:0333333303222222032222220322222203222222032222220322222203000000
+-- 065:220dddd0220dddd0220dddd0220dddd0220dddd0220dddd0220dddd0220dddd0
+-- 066:0a1102220a1100000a1100000a1111110a1111110a111111000000000aaaaaaa
+-- 067:22222011000000110000001111111111111111111111111100000000aaaaaaaa
+-- 068:1111111011111110aaaaa11011111110111111101111111000000000aaaaaaa0
+-- 069:bbbbbbbbaaaaaaaa000000000000000011111111111111111111111100000000
+-- 070:bbbb1110aaaa111000001110000011101111b110111111101111111000000000
+-- 071:0a11bbbb0a11aaaa0a1100000a1100000a1b11110a1111110a11111100000000
+-- 072:0111111101111111011111110111111101111111011111110111111101111111
+-- 073:1110a1111110a1111110a1111110a1111110a1111110a1111110a1111110a111
+-- 074:1111111011111110111111101111111011111110111111101111111011111110
+-- 075:3333332022222220222222202222222022222220222222202222222022222220
+-- 076:0333333303222222032222220322222203222222032222220322222203222222
+-- 077:ccccccccc0bbbbbbc0000000c0bbbbbbc0aa0000c0aaaaaac0000000ffffffff
+-- 078:baaaaaaabaaaaaaabaaaaaaabaaaaaaaaaaaaaaa00000000bbbbbbbbaaaaaaaa
+-- 079:aaaaaa11aaaa11aaaa11aaaa11aaaaaaaaaaaaaa00000000bbbbbbbbaaaaaaaa
+-- 080:bbaaaaaaaabbaaaaaaaabbaaaaaaaabbaaaaaaaa00000000bbbbbbbbaaaaaaaa
+-- 081:aaaaaa0aaaaaaa0aaaaaaa0aaaaaaa0aaaaaaa0a0000000abbbbbb0aaaaaaa0a
+-- 082:bbbbbb0aaaaaaa0aaaaaaa0aaaaaaa0abbaaaa0aaabbaa0aaaaabb0aaaaaaa0a
+-- 083:cb0bbbbbcb0aaaaacb0aaaaacb0aaaaacb0aaaaacb0baaaacb0abbaacb0aaabb
+-- 084:aaaaaa0aaaaa110aaa11aa0a11aaaa0aaaaaaa0aaaaaaa0aaaaaaa0a0000000a
+-- 085:cb0aaa11cb0a11aacb01aaaacb0aaaaacb0aaaaacb0aaaaacb0aaaaacb000000
+-- 086:0000000000000000111111110000000000000000000000001111111100000000
+-- 088:011a1111011a1111011a1111011a1111011a1111011a1111011a1111011a1111
+-- 089:1110101011101010111010101110101011101010111010101110101011101010
+-- 090:0000000011111111aaaaaaaa1111111111111111111111110000000000000000
+-- 091:000000000000000000000000000000000000000a00000aaa000aaa0000aaa000
+-- 092:00000000000000000000aaaa0aaaaa00aaa00000000000000000011100111111
+-- 093:00000000aaaaaaaaaa0000000000000000000000111111111000000011000000
+-- 094:a0000000aaaaaaaa0000000a0000000010000000011111110000000000000000
+-- 095:00000000a0000000aaaaa111000aaaaa000000aa100000000111000000011110
+-- 096:00000000000000001111111100000000aa0000000aaa0000000aaa110000aaa0
+-- 097:000000000000000a000000aa00000aa00000aa00000aa00000aa00000aa00001
+-- 098:aaa00000aa000011000001110001111100111111011111111111111100011111
+-- 099:1111111111111111111111111111111111111111111111111111111111111111
+-- 100:1110000011110000111100001111100011111100111111101111111011111111
+-- 101:0001111100011111000011110000111100001111000011110000111100001111
+-- 102:100000aa1110000a111100001111110011111110111111111111111111111111
+-- 103:a0000000aa0000000aa1111100aa0000000aa0000000aa0010000aa1110000aa
+-- 104:00000000000000000000000a000000aa000000aa00000aa000000a000000aa00
+-- 105:aa000010aa000100a00010000001000000010000001000000100000001000000
+-- 106:0000001100000000000000000000000000000000000000000000000000000000
+-- 107:1111111111111111001111110000111100000111000000010000000000000000
+-- 108:1111111111111111111111111111111111111111111111111111111101111111
+-- 109:0000000010000000100000001100000011000000110000001100000011100000
+-- 110:0000111100001111000011110000111100001111000011110000111100001111
+-- 111:1110000a1101000a110010001000010010000100100000100000000100000001
+-- 112:a0000000a0000000aa0000000aa000000aa0000000aa0000000a0000000aa000
+-- 113:0000a000000aa000000aa001000a000100aa000100aa001000a0001100a00011
+-- 114:1000000010000000000000000000000000000000001111111111111111111111
+-- 115:0000000000000000000000000000000000000000111111111111111111111111
+-- 116:0000000000000000000000000000000000000000100000001111000011111100
+-- 117:0011111100011111000111110000111100000111000001110000001100000011
+-- 118:1110000011100000111000001110000011100000111000001110000011100000
+-- 119:0000111100011111000111110001111100111111001111110111111101111111
+-- 120:1111111011111110111111001111110011111000111100001111000011100000
+-- 121:1000a0001000aa000100aa0001000a0001000aa000100aa0001000a0001000a0
+-- 122:0aa001110aa001110a0001110a0001110a0001110a0001110a0001110a000111
+-- 123:1111111111111111111111111111111111111111111111111111111011100000
+-- 124:1111111111111111111111111111111111111111111111110000000000000000
+-- 125:00000001110000011110000111110aaa1111aaaa111aaaaa000aaaaa000aaaaa
+-- 126:111000001110000011100001aaaa0011aaaaa111aaaaaa11aaaaaa11aaaaaa00
+-- 127:1111111111111111111111111111110011111000111000001000000000000000
+-- 128:1100000010000000000000000000000000000000000000000000000000000000
+-- 129:0000000000000000000000000000000000000011000001110000111100111111
+-- 130:000100aa001100aa0111000a1111000a1111000a1111000a1111000a1111000a
+-- 131:aa0011110a0001110a0001110a0001110a0001110a0001110a0001110aa00110
+-- 132:1111111111111110111110001111000011100000100000000000000000000000
+-- 133:1000000000000000000000000000000000000000000000000000000000000000
+-- 134:0000000000000000000000000000001100001111000111110111111111111111
+-- 135:000aaaaa000aaaaa111aaaaa111aaaaa1111aaaa11100aaa1100001110000011
+-- 136:aaaaaa00aaaaaa00aaaaaa00aaaaaa11aaaaa111aaaa01111100001111000001
+-- 137:0000000000000000000000001111111111111111111111111111111111111111
+-- 138:0000000000000011001111111111111111111111111111111111111111111111
+-- 139:1111100a1111000a1111000a1111000a1111000a1111000a1111000a111100aa
+-- 140:a000000000000000000000000000000000000000000000000000000000000000
+-- 141:0aa0010000a0001000a0001000aa001000aa0001000a0001000aa001000aa000
+-- 142:0000000000000000000000000000000000000000000000000000000010000000
+-- 143:0000000100000011000001110000011100001111000111110001111100111111
+-- 144:1111111111111111111111111111111011111110111111001111110011111100
+-- 145:1000001100000011000000110000001100000011000000110000001100000011
+-- 146:1100000011100000111000001111000011110000111110001111110011111100
+-- 147:0111111100011111000001110000000000000000000000000000000000000000
+-- 148:1111111111111111111111111111111100000000000000000000000000000000
+-- 149:1111111111111111111111111111111000000000000000000000000000000000
+-- 150:111100aa111000a0111000a000100aa001000aa001000a000100aa001000aa00
+-- 151:0000a0000000aa0000000a0000000aa0000000aa000000aa0000000a00000000
+-- 152:100000000100000001000000001000000001000000010000a0001001aa000101
+-- 153:0011111101111111011111111111111111111111111111111111111111111111
+-- 154:1111100011111000111110001111100011111000111110001111100011111000
+-- 155:0000001100000011000000010000000100000001000000010000000000000000
+-- 156:1111111011111111111111111111111111111111111111111111111111111111
+-- 157:0000000000000000100000001100000011110000111110001111111011111111
+-- 158:000000000000000100000001000000100000010000000100000010000001000a
+-- 159:1000a000000aa000000a000000aa00000aa000000aa00000aa000000a0000000
+-- 160:aa0000110aa0000100aa0000000aa0000000aa0000000aa0000000aa0000000a
+-- 161:11111111111111111111111101111111001111110001111100000111aa000011
+-- 162:1111100011111000111110001111100011111000111110001111100011111100
+-- 163:0111111101111111001111110011111100011111000011110000011100000111
+-- 164:111000001111110011111111111111111111111011111100111100001110000a
+-- 165:0010000a010000aa10000aa10000aa00000aa00000aa00000aa11111aa000000
+-- 166:aaa0000000aaa000000aaa0000000aaa0000000a000000000000000000000000
+-- 167:11111100001111000000011100000000aaa000000aaaaa000000aaaa00000000
+-- 168:000000000000000000000000111111110000000000000000aa000000aaaaaaaa
+-- 169:0000001100000001000000000111111110000000000000000000000aaaaaaaaa
+-- 170:11111111111111101111000010000000000000aa000aaaaaaaaaa111a0000000
+-- 171:100000aa0000aaa0000aaa110aaa0000aa000000000000001111111100000000
+-- 172:a000000000000000111111110000000000000000000000001111111100000000
+-- </TILES2>
+
+-- <SPRITES2>
+-- 000:ffffff00ffff0034fff02334fff02334fff02330fff02307fff02230ffff0223
+-- 001:000fffff45500fff445550ff444440ff000000ff88995f0f000000ff33440fff
+-- 002:fff00022ff034402f0344550f0334430f0233320ff022200fff00002ffff0303
+-- 003:222000ff3333430023444430234434430223330278803003222332004330ffff
+-- 004:ffffffffffffffff00000fff4445500f2222000f3000ffff000fffffffffffff
+-- 005:ffff0303ffff0330fff03330fff03320fff03320fff02222fff02222fff02220
+-- 006:3330ffff3440ffff44320fff34320fff34320fff35550fff33330fff0320ffff
+-- 007:ffffffffffffff00ffff0034fff02334fff02334fff02330fff02307fff02230
+-- 008:ffffffff000fffff45500fff445550ff444440ff000000ff88995f0f000000ff
+-- 009:ffff0223fff00022ff034402f0344550f0334430f0233320ff022200fff00002
+-- 010:33440fff222000ff333343002344443023443443022333027880300322233200
+-- 011:ffffffffffffffffffffffff00000fff4445500f2222000f3000ffff000fffff
+-- 012:fff03302fff03320ff033322ff033220f033220f022220ff022220fff0200fff
+-- 013:334430ff234440ff0234320ff034320ff024320fff035550ff033330fff0220f
+-- 014:ffff0302f000033002233330022332320222222202200000f00ffff0ffffffff
+-- 015:34320fff33430fff24430fff04430fff04320fff35550fff33330fff0330ffff
+-- 016:fff00022ff034402f0344550f0334430f0233320ff022200fff00002fffff004
+-- 017:222000ff3333430023444430234434430223330278803003222332004320ffff
+-- 018:ffffff04ffffff04ffffff04ffffff04fffff024fffff023ffffff03ffffff02
+-- 019:4320ffff4420ffff4320ffff430fffff430fffff5550ffff3330ffff200fffff
+-- 020:fffff044fffff044ffff0444fff04432ff044422ff035550ff033330fff0000f
+-- 021:3220ffff32020fff20320fff20220fff02320fff022220ff022220fff0220fff
+-- 022:fffff004fff00004ff053444ff033443ff033222ff033000fff00f02ffffff02
+-- 023:4320ffff4320ffff430fffff420fffff220fffff0020ffff2220ffff220fffff
+-- 024:fff00022ff034402f0344550f0334430f0233320ff022200fff00002ffff0202
+-- 025:222000ff333343002344443023443443022333027880300322233200334430ff
+-- 026:ffff0230ffff0233fffff033ffff0232ffff0233ffff0223ffff0222fffff022
+-- 027:234440ff0444320f444220ff44220fff5550ffff3330ffff200fffff0fffffff
+-- 028:222000ff3333430023444430234434430223330278803003222332003334440f
+-- 029:fffff030fffff033ffff0333fff03332ff033322ff022220ff022220fff0000f
+-- 030:222443200004420f2004320f2004320f0035550ff033330fff0000ffffffffff
+-- 031:ffffffffffffffffffffffffffffffffffffffffffffffffffffff00ffff0034
+-- 032:ffffffffffffffffffffffffffffffffffffffffffffffff000fffff45500fff
+-- 033:fff02334fff02334fff02330fff02307fff02230ffff0223fff00022ff034402
+-- 034:445550ff444440ff000000ff88995f0f000000ff33440fff222000ff33334300
+-- 035:f0344550f0334430f0233320ff022200ff000002ff022002ff022330ff022223
+-- 036:234444302344344302233302788030032223320022235550000333302204320f
+-- 037:00000fff4445500f2222000f3000ffff000fffffffffffffffffffffffffffff
+-- 038:ffffffffffffff00fffff0eeffff0deeffff0d00ffff0d06ffff0dd0fffff0dd
+-- 039:ffffffff0000ffffe550ffffeee50fff000000ff778880ff000000ff0e0e0fff
+-- 040:fff0000dff067780f0677888f0677780f0667700ff00000dffff0e0dffff00dd
+-- 041:d0000fff0ee0000000ee677800de0000ddd0eeed0dd00dddd0de0000dde00fff
+-- 042:ffffffffffffffff00ffffff0000000f5e5555500ddddd00f0dd0ffff000ffff
+-- 043:ffff0ee0ffff0ed0ffff0eddfff0eed0ff00ed0ff0dddd0ff0dddd0fff0dd0ff
+-- 044:eee0ffffeee0ffff0e5e0fff0d5e0ffff0ee00fff0e5550ff0eeee0ff0ee00ff
+-- 045:ffffff00fffff0eeffff0deeffff0d00ffff0d06ffff0dd0fffff0ddfff0000d
+-- 046:0000ffffe550ffffeee50fff000000ff778880ff000000ff0e0e0fffd0000fff
+-- 047:ff067780f0677888f0677780f0667700ff00000dffff0e0dffff00ddffffff0e
+-- 048:0ee0000000ee677800de0000ddd0eeed0dd00dddd0de0000dde00fffee0fffff
+-- 049:ffffffff00ffffff0000000f5e5555500ddddd00f0dd0ffff000ffffffffffff
+-- 050:fffff0d0fffff0d0fffff0e0fffff0e0fff00eddff0ddddeff0ddddefff00000
+-- 051:ee0fffffe50fffff550fffff5e0fffff5e0fffff5550ffffeee0ffffdd0fffff
+-- 052:ffffff05ffffff05fffff055fffff055ffff055dfff0e555fff0eeeefff0ee00
+-- 053:ed0fffffed0fffffd0ffffffd00fffff0dd0ffffdddd0fffdddd0fff0ed0ffff
+-- 054:ff067780f0677888f0677780f0667700ff00000dffff0e0dffff00ddfffff0e0
+-- 055:0ee0000000ee677800de0000ddd0eeed0dd00dddd0de0000dde00fffeed0ffff
+-- 056:fffff0e0fffff0d0fffff0e0fffff0e5fffff055ffff0e55ffff0eeefffff0dd
+-- 057:eed0ffffe5e0ffff55e0ffff5ed0ffffd00fffff5d0fffffed0fffff00ffffff
+-- 058:ff067780f0677888f0677780f0667700ff00000dffff0e0dffff00ddffff0ee0
+-- 059:0ee0000000ee677800de0000ddd0eeed0dd00dddd0de0000dde00fffeee0ffff
+-- 060:ffff0ee0ffff0ed0ffff0ed0fff0ded0fff0eed0ff0dddd0ff0dddd0fff0dd0f
+-- 061:eee0ffffde50ffff055d0fff0eed0fff0eed0fff0e5550ff0eeee0fff0d00fff
+-- 062:fffffffffffffffffff00000ff0deeeef0de55e0f0d0eee00dd0dee00ddd0de0
+-- 063:ffffffffffffffffffffffff000fffffdee00fffdd5ee0ffdeeeee0fddd00000
+-- 064:0ddd0dd006770770f0000000f0e0ff0d0e0fff0e0e0fff0e0e0ff0e00e0ff0e0
+-- 065:ddd07795677000000000de0f0ff0e0ff0fff050f0fff050ffff050fffff050ff
+-- 066:0ddd0dd006770770f0000000f0e0f0d0f0e0f0e0f0e0ff0eff0e0f0eff0e0ff0
+-- 067:ddd07795677000000000de0ffff0e0fffff050ff0ff050ff0fff050fe0ff050f
+-- 068:fffffffffffffffffffffffffffffffffffff000ffff0deefff0dd0eff0d00dd
+-- 069:ffffffffffffffffffffffffffffffff00ffffffe50fffffeee0ffffd0ee50ff
+-- 070:f0d0f0ddf0e0f00d0e50f0d00e0ff0e00e0f0e0f050f0e0f050f050f00ff00ff
+-- 071:06778870d0000000d0d0f0e00e0ff0e50e0ff0e0f0e0f0e0f050f050f00ff00f
+-- 072:fffffffffffffffffffffffffffff000ffff0deefff0dd0e000d00dd0ed0f0dd
+-- 073:ffffffffffffffffffffffff00ffffffe50fffffeee0000fd0ee50e006778870
+-- 074:0e0f0edd050f0e0d050f0e0f00ff050fffff050fffff00ffffffffffffffffff
+-- 075:000000e00d0d0fe00ee0f0e0f0e0f050f050f00ff050fffff00fffffffffffff
+-- 076:00ff00ff050f050f050f0e0f0e0f0e0f0e0ff0e00e50f0d0f0e0f00df0d0f0dd
+-- 077:f00ff00ff050f050f0e0f0e00e0ff0e00e0ff0e5d0d0f0e0d000000006778870
+-- 078:ff0d00ddfff0dd0effff0deefffff000ffffffffffffffffffffffffffffffff
+-- 079:d0ee50ffeee0ffffe50fffff00ffffffffffffffffffffffffffffffffffffff
+-- 080:ffffffff000000ffe55eee0f000e0000ff0e0555ff0eeeeef0ddd555f0e00000
+-- 081:ffffffffff000000f0ee55ee0000e00055e0e0ffeeeee0ff55eddd0f00000d0f
+-- 082:f0e06779f0d00000ff0dddddfff0ddddffff0e00ffff0e00fffff0f0ffffffff
+-- 083:97660d0f00000d0fddddd0ffdddd0fffd0e0ffffd0e0ffffd00fffff0fffffff
+-- 084:ffffffffff000ffff0ddd0ffff0e0000ff0e0555ff0eeeeef0ddd555f0e00000
+-- 085:fffffffffff000ffff0ddd0f0000e0ff55e0e0ffeeeee0ff55eddd0f00000d0f
+-- 086:f0e06677f0d00000ff0dddddfff0ddddffff0e00ffff0e00fffff0f0ffffffff
+-- 087:99760d0f00000d0fddddd0ffdddd0fffd0e0ffffd0e0ffffd00fffff0fffffff
+-- 088:0ddddddd0e5eeeee0dddddddf000ded5fff0d555fff05555ff0e5555ff0e5500
+-- 089:ddddddd0eeeee5e0ddddddd05ddd000f55ed0fff55ee0fff55edd0ff00edd0ff
+-- 090:ff0eee08ff0ddd00fff0ddddffff0dddfffff00dfffffff0ffffffffffffffff
+-- 091:80ddd0ff00ddd0ffdddd0fffddd0ffffd00fffff0fffffffffffffffffffffff
+-- 092:ffffff05ffffff05fff0ff05ff050055fff05555fff05555ff0e5500000e5506
+-- 093:0fffffff0fffffff00ff0fff550050ff55ed0fff55ee0fff00edd0ff60edd000
+-- 094:eee00006000ddd00fff0ddddfff0ddddff0e00ddfff0ff00fffffff0fffffff0
+-- 095:60000eee00ddd000dddd0fffdddd0fffdd00e0ffe0ff0fffe0ffffffe0ffffff
+-- 096:ffffff05ffffff05fff0ff05ff050055fff05555fff05555ff0e5500000e5509
+-- 097:0fffffff0fffffff00ff0fff550050ff55ed0fff55ee0fff00edd0ff80edd000
+-- 098:eee00008000ddd00fff0ddddfff0ddddff0e00ddfff0ff00fffffff0fffffff0
+-- 099:80000eee00ddd000dddd0fffdddd0fffdd00e0ffe0ff0fffe0ffffffe0ffffff
+-- 100:f00000ff0eeeee0f0ddde50f0dd5e5e00ddde5e00d0009e00d0000e00ddde5e0
+-- 101:0ddde5e00ddde5e00ddde5e0088888e0077777e00ddde5e00ddde5e00ddde5e0
+-- 102:0ddde5e0f00000e00ddde5e00ddde5e00dd5e5e00ddde50f0ddde50ff00000ff
+-- 103:ffffffffffffffffff0ffffff0e00ffff0dee000f05dde55f0d55eddff0dded0
+-- 104:fffffffffff00fffff0ed0fff0ed80ff00ed0fff5550ffffddd0ffff00d00fff
+-- 105:fff00ed0ffff0eddffff0eddfff00ed0ff080ed0fff0ed0fffff00ffffffffff
+-- 106:00dee0ffddddde0fddd55d0f000dd50ffff00d0ffffff0ffffffffffffffffff
+-- 107:ffffffffffffffffffffffffffffffffffffffffffffff99fffff995fffff955
+-- 108:ffffffffffffffffffffffffffffffffffffffff99ffffff599fffff5599ffff
+-- 109:fffff955fffff955fffff999ffffff99ffffffffffffffffffffffffffffffff
+-- 110:5599ffff5599ffff999fffffffffffffffffffffffffffffffffffffffffffff
+-- 111:ffffffffffffffffffffff77fffff788ffff7889fff78899ff788995f7889955
+-- 112:ffffffff7fffffff8777ffff88877fff99887fff999887ff5599887f5599887f
+-- 113:f7889955ff788995fff78999ffff8888ffff7888fffff77fffffffffffffffff
+-- 114:5599887f5999887f9998877f888877ff77ffffffffffffffffffffffffffffff
+-- 115:ffffffffffffffffffff6f6ffff6f868ffff86fffff66fffff668ffff6f8ffff
+-- 116:ffffffffffffffff6fffffff66f6ffff868f6fffff68f6fffff68fffffff66ff
+-- 117:ff66fffffff86fffff6f8ffffff668f8ffff6686fffff6f6ffff6fffffffffff
+-- 118:ffff8f6fffff66fffff68f6fff6866ff86866ffff6f6ffffff6fffffffffffff
+-- 119:fffffffffff00000ff055555f0eeeeeef0edddddf0ed0007f0ed0067f0ed0788
+-- 120:ffffffff00000fff555550ffeeeeee0fdddddd0f7000dd0f7600dd0f8770dd0f
+-- 121:f0ed0777f0ed0777f0ed0067f0ed0007f0edddddf0edddddff000000ffffffff
+-- 122:7770dd0f7770dd0f7600dd0f7000dd0fdddddd0fdddddd0f000000ffffffffff
+-- 123:fffffffffff00000ff055555f0eeeeeef0edddddf0ed0000f0ed0000f0ed0009
+-- 124:ffffffff00000fff555550ffeeeeee0fdddddd0f0900dd0f9000dd0f0000dd0f
+-- 125:f0ed0055f0ed0000f0ed0008f0ed0080f0edddddf0edddddff000000ffffffff
+-- 126:5800dd0f8000dd0f0000dd0f0000dd0fdddddd0fdddddd0f000000ffffffffff
+-- 127:ffffffffff000000f04444440333333303222222032000000320000003200099
+-- 128:ffffffff000000ff4444440f3333333022222220000002200099022099000220
+-- 129:032099550320009903200000032000000322222203222222f0000000ffffffff
+-- 130:5555022099000220009902200000022022222220222222200000000fffffffff
+-- 131:ffffffffff000000f04444440333333303222222032000000320000003207777
+-- 132:ffffffff000000ff4444440f3333333022222220000002200000022077770220
+-- 133:032055550320777703200000032000000322222203222222f0000000ffffffff
+-- 134:5555922077770220000002200000022022222220222222200000000fffffffff
+-- 135:ffffffffff000000f0775556f0775556f077eee6f077ddd6f0770000ff00ffff
+-- 136:ffffffff000fffff55500fff555550ffeeeed80fddd000ff000fffffffffffff
+-- 137:fffffffffffffffffffffffffffffffffffffffffffffffffffffff0ffffff05
+-- 138:fff00000f005555505ee555500ee555500eeeeee00eedddd05eedddd55500000
+-- 139:00000000555555555555555555555555eeeeeeeeddddeeeedddddddd00000000
+-- 140:00ffffff550fffff5ee0ffffeee00fffeed05000ddd0555edd00505500050055
+-- 141:ffffffffffffffffffffffffffffffffffffffff000fffffeee00ff05eeee008
+-- 142:fffffffffffffffffffffffffffffff0ffff0008ff0088880088888888888888
+-- 143:fffffffffffffffff0000fff088870ff8888860f8888760f8877660f8776660f
+-- 144:ffffffffffffffffffffffffffffffffffffffffffffff00ffffff07ffffff07
+-- 145:fffff055fff00555ff055555f05555550555555e000005ee88880eee66660ee0
+-- 146:5555555e5555eeee55eeeee05eeee000eee00111e00111110011111111111111
+-- 147:eeeeeeeeeeeeeeee000000001111111111111111111111111111111111111111
+-- 148:eeeee555eeeeeeed00000eee1111000e11111110111111111111111111111111
+-- 149:55eeee88555eeee8ed5eeeeeeedeeeee0eeddeee100ddde01100ddd011110dd0
+-- 150:8888888788888777e8887766ee777666eee76666000000607888800f766660ff
+-- 151:766660ff66600fff660fffff60ffffff0fffffffffffffffffffffffffffffff
+-- 152:fffff007ffff0e07ffff0507fff0e500fff0e555fff0e555ff0ee55dff0ee55e
+-- 153:66660e01666600116666011100000111eee01111ee011111ee011111e0111111
+-- 154:1111111111111111111111111111111111111111111111111111111111111111
+-- 155:111110d011111100111111101111111011111111111111111111111111111111
+-- 156:7666600f766660d0766660e0000000ed0dddeeed10ddeeed10dddeed110ddeed
+-- 157:ffffffffffffffffffffffff0fffffff0fffffff0fffffffd0ffffffd0f000ff
+-- 158:ff0ee55ef0ee50def0ee00def0eeeedef0eeeeddf0eeeeddf0eeeeddf0eeeedd
+-- 159:e011111100111111011111110111111101111111011111110111111101111111
+-- 160:110ddeed1100ddd51110ddd01110dddd1110dddd1110dddd1110dddd1110dddd
+-- 161:dd0ddd0f0d05550f0d05780fdd05780fdd0e780fdd0e780fdd0e780fdd0e780f
+-- 162:f0eeeeddf0eeeeddf0eeeeddf0eeeeddf0eeeeddf0eeeeddf0ee50ddff0e00ed
+-- 163:01111111011111110111111101111111011111110111111100111111d0111111
+-- 164:1110dddd1110dddd1110dddd1110dddd1110dddd1110dddd1100ddd5110dddd0
+-- 165:dd0d780fdd0d780fdd0d780fdd0d780fdd0d780fdd0d780f0d0ddd0f0d0ddd0f
+-- 166:ff0deeedff0deeedfff0deeefff0ddeefff0dd00ffff0d07ffff0d07fffff007
+-- 167:d0111111dd011111dd011111ddd0111100000111888801116666001166660d01
+-- 168:11111111111111111111111111111111111111101111111011111100111110d0
+-- 169:110ddddd10dddddd10dddddd0ddddddd000000dd788880d0766660d07666600f
+-- 170:d0f000ffd0ffffff0fffffff0fffffff0fffffffffffffffffffffffffffffff
+-- 171:ffffff07ffffff07ffffff00ffffffffffffffffffffffffffffffffffffffff
+-- 172:66660dd066660ddd00000ddd0dd00dddf0ddddddff0dddddfff00dddfffff0dd
+-- 173:1111111100111111d0011111ddd00111ddddd000ddddddd0ddd00000d0055555
+-- 174:1111111111111111111111111111111111111111000000000000000055555555
+-- 175:111111111111111111111111111111101111000d00000ddd000ddddd5500dddd
+-- 176:11110dd01100ddd0100dddd00dddddddddddddddddddddddddddddd6dddddd66
+-- 177:766660ff7666600f0000008000d88888dd888888d77888887777788866777778
+-- 178:ffffffffffffffffffffffff0fffffff80ffffff880fffff88800fff888870ff
+-- 179:ffffff0dfffffff0ffffffffffffffffffffffffffffffffffffffffffffffff
+-- 180:d5ee555500ee555500eeeeee00eedddd05eeddddf0000000ffffffffffffffff
+-- 181:5555555555555555eeeeeeeeddddeeeedddddddd00000000ffffffffffffffff
+-- 182:5ee0ddddeee050ddeed000ddddd0d000dd0f0fff00ffffffffffffffffffffff
+-- 183:ddddd006ddd00ff0000fffffffffffffffffffffffffffffffffffffffffffff
+-- 184:6666777700666677ff006666ffff0006fffffff0ffffffffffffffffffffffff
+-- 185:8888860f7788760f7777660f6666660f066660fff0000fffffffffffffffffff
+-- 186:ffffffffffffffffffffff00fffff055ffff0555fff05555ff055550ff055500
+-- 187:ffffffff000000005555555e55555555555555550000000000eeee00eeeeeeee
+-- 188:ffffffffffffffff00ffffffee0fffff5ee0ffff5eee0fff0eeee0ff00eee0ff
+-- 189:f0e55000f0e5500ef0ee5000f0eee0eef0eee000f0eee0eef0eee000f0dee00d
+-- 190:00000000eeeeeeee00000000eeeeeeee00000000eeeeeedd00000000dddddddd
+-- 191:000eed0fe00eed0f000eed0fdd0edd0f000ddd0fdd0ddd0f000ddd0fd00ddd0f
+-- 192:ff0dee00ff0dddd0fff0ddddffff0dddfffff0ddffffff00ffffffffffffffff
+-- 193:dddddddd00dddd0000000000dddddddddddddddddddddddd00000000ffffffff
+-- 194:00ddd0ff0dddd0ffdddd0fffddd0ffffdd0fffff00ffffffffffffffffffffff
+-- </SPRITES2>
+
+-- <MAP2>
+-- 000:102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 001:506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 002:90a0a0b090a0a0b090a0a0b090a0a0b090a0a0b090a0a0b090a0a0b090a0a0b090a0a0b090a0a0b090a0a0b090a0a0b090a0a0b090a0a0b090a0a0b090a0a0b090a0a0b090a0a0b090a0a0b090a0a0b090a0a0b090a0a0b090a0a0b090a03040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304090a0a0b090a0a0b090a0a0b090a0a0b090a0a0b090a0a0b090a0304010a0a0b090a0a0b090a0a0b090a0a0b090a0a0b000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 003:0000c0d000000000e0f0000000000000000000000000000000000000e0f0c0d00000000000000000e0f000000000000000000000e0f000000000000000000000000000000000c0d0e0f0000000000000e0f0000000000000000000000000018050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070110000000000000000000000000000e0f0c0d00000000000000000018021000000000000000000e0f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 004:000031410000000000000000000000000000000000000000000000000000314100000000000000000000000000000000000000000000000000000000000000000000000000003141000000000000000000000000000000000000000000005140102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020306100000000000000000000000000000000314100000000000000005140710000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 005:8191c0d09191819191919191819191919191819191919191819191919191c0d09191919181919191919181919191919181919191919181919191919181919191919181919191c0d0819191919191819191919191819191919191819191910180506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060701191919191819191919191819191919191c0d09191919181919191a1b1c19191919191819191919191819191919191819100000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 006:d1e1c0d0e1e1d1e1e1e1e1e1d1e1e1e1e1e1d1e1e1e1e1e1d1e1e1e1e1e1c0d0e1e1e1e1d1e1e1e1e1e1d1e1e1e1e1e1d1e1e1e1e1e1d1e1e1e1e1e1d1e1e1e1e1e1d1e1e1e1c0d0d1e1e1e1e1e1d1e1e1e1e1e1d1e1e1e1e1e1d1e1e1e151401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203061e1e1e1e1d1e1e1e1e1e1d1e1e1e1e1e1c0d0e1e1e1e1d1e1e1e1e1e1d1e1e1e1e1e1d1e1e1e1e1e1d1e1e1e1e1e1d1e100000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 007:f102c0d00202f10202020202f10202020202f10202020202f10202020202c0d002020202f10202020202f10202020202f10202020202f10202020202f10202020202f1020202c0d0f10202020202f10202020202f10202020202f10202020180506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060701102020202f10202020202f10202020202c0d002020202f10202020202f10202020202f10202020202f10202020202f10200000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 008:000031410000000000000000000000000000000000000000000000000000314100000000122222222222222222223200000000000000000000000000000000000000000000003141000000425262720000000000000000000000000000005140102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020306100000000000000000000000000000000314100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 009:0000c0d000008292929292a28292929292a2000000000000000000000000c0d000000000b2607080506070805060c2008292929292a28292929292a200000000000000000000c0d00000000000000000000000000000000000000000000001805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607011929292a2000000000000000000000000c0d0000000000000000000000000000000008292929292a2829292d2e2f2030000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 010:0000c0d00000132323232333132323232333000000000000000000000000c0d00000000043203040102030401020530013232323233313232323233300000000000000000000c0d0000000000000000000000000000000000000000000005140102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020306123232333000000000000000000000000c0d000000000000000000000000000000000132323232333132323637383930000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 011:0000c0d000a3b3c323232333132323232333000000000000000000000000c0d000000000b2607080506070805060c2001323232323331323232323330000000000000000a3b3c34252d300000000000000000000000000000000000000000180506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060701123232333000000000000000000000000c0d0000000000000000000000000000000001323a3b3c333132323e3f304140000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 012:0000c0d00024344454545464745454545464000000000000000000000000c0d0000000004320304010203040102053007454545454647454545454640000000000000000243444d0000000000000000000000000000000000000000000005140102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020306154545464000000000000000000000000c0d000000000000000000000000000000000745424344464745454e3f304140000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 013:0000c0d0008494a400000000000000000000000000000000000000000000c0d000000000b2607080506070805060c20000000000000000000000000000000000000000008494a4d0000000000000000000000000000000000000000000000180506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060701100000000000000000000000000000000c0d00000000000000000000000000000000000008494a400000000e3b4c4140000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 014:222222222222222222222222222222222222222222222222222222222222222222222222102030401020304010203022222222222222223200000000000000000000000012222222222222222222222222222232000000000000000000005140102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020306100000000000000000000000012222222222222320000000000000000000000000000122222222222222222222222222200000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 015:5060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607011000000000000000000000000b26070805060708050607080506070110000000000000000000001805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607011000000000000000000000000b2607080506070110000000000000000000000000000018050607080506070805060708000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 016:102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020306100000000000000000000000043203040102030401020304010203061000000000000000000005140102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020306100000000000000000000000043203040102030610000000000000000000000000000514010203040102030401020304000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 017:5060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607011000000000000000000000000b2607080506070805060708050607011d46252d300000000000001805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607011000000000000000000000000b2607080506070110000000000000000000000000000018050607080506070805060708000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 018:102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304022222222222222222222222210203040102030401020304010203061000000000000000000005140102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020306100000000000000000000000043203040102030402222222222222222222222222222304010203040102030401020304000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 019:506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080e4f405b1e4f405b1e4f4051500000000000000000000a1b1e4f405b1e4f405b1e4f405b1e4f405b1e4f405b1e4f405b1e4f405b1e4f405b1e4f405b1e4f405b1e4f405b1e4f405b1e4f405b1e4f40515000000000000000000000000b2607080506070805060708050607080506070805060708050607080506070805060708000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 020:102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203061e0f0000000000000e0f0000000000000000000000000c0d00000e0f0000000000000000000000000000000000000e0f0c0d0e0f0000000000000000000000000000000000000c0d00000e0f00000000000000000d46252d30000000043203040102030401020304010203040102030401020304010203040102030401020304000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 021:506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607011000000000000000000000000000000000000d46252d331410000000000000000000000000000000000000000000000003141000000000000000000000000000000000000000031410000000000000000000000000000000000000000b2607080506070805060708050607080506070805060708050607080506070805060708000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 022:10203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020306181919191919181919191919181919191919181919191c0d0819191919191819191919191819191919191819191919191c0d09191919181919191919181919191919181919191c0d0819191919191819191919191819191911222222210203040102030401020304010203040102030401020304010203040102030401020304000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 023:506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607011d1e1e1e1e1e1d1e1e1e1e1e1d1e1e1e1e1e1d1e1e1e1c0d0d1e1e1e1e1e1d1e1e1e1e1e1d1e1e1e1e1e1d1e1e1e1e1e1c0d0e1e1e1e1d1e1e1e1e1e1d1e1e1e1e1e1d1e1e1e1c0d0d1e1e1e1e1e1d1e1e1e1e1e1d1e1e1e1b260708050607080506070805060708050607080506070805060708050607080506070805060708000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 024:102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203061f10202020202f10202020202f10202020202f1020202c0d0f10202020202f10202020202f10202020202f10202020202c0d002020202f10202020202f10202020202f1020202c0d0f10202020202f10202020202f10202024320304010203040102030401020304010203040102030401020304010203040102030401020304000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 025:50607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060701100000000000000000000000000000000000000000000314100000000000000000000000000000000000000000000000031410000000000000000000000000000000000000000314100000000000000000000000000000000b260708050607080506070805060708050607080506070805060708050607080506070805060708000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 026:102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040222222222222222222222232d46252d3000000000000c0d08292929292a28292929292a2000000000000000000000000c0d00000000000000000000000000000000000000000c0d08292929292a28292929292a2000000004320304010203040102030401020304010203040102030401020304010203040102030401020304000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 027:50607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060701100000000000000000000c0d0132323232333132323232333000000000000000000000000c0d00000000000000000000000000000000000000000c0d013232323233313232323233300000000b260708050607080506070805060708050607080506070805060708050607080506070805060708000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 028:10203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020306100000000000000000000c0d01323a3b3c333132323232333000000000000000000000000c0d00000000000000000000000000000000000000000c0d0132323232333132323232333000000004320304010203040102030401020304010203040102030401020304010203040102030401020304000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 029:50607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060701100000000000000000000c0d0745424344464745454545464000000000000000000000000c0d00000000000000000000000000000000000000000c0d074545454546474545454546400000000b260708050607080506070805060708050607080506070805060708050607080506070805060708000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 030:10203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020306100000000000000000000c0d000008494a400000000000000000000000000000000000000c0d00000000000000000000000000000000000000000c0d0000000000000000000000000000000004320304010203040102030401020304010203040102030401020304010203040102030401020304000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 031:506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080222222222222222222222222222222222222222222320000000000000000122222222222222222222222222222320000001222222222222222222222222222222222222222222222222222225060708050607080506070805060708050607080506070805060708050607080506070805060708000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 032:102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010250000000000000000514010203040102030401020304010250000003530401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304010203040102030401020304000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 033:506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050450000000000000000018050607080506070805060708050450000005570805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708050607080506070805060708000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 102:656565657575757575756565656575757585957565656565757575757575656565657575758595756565656575757575757565656565757575859575000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 103:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a58595a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a58595a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a58595a5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 104:656565657575757575756565656575757585957565656565757575757575656565657575758595756565656575757575757565656565757575859575000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 105:656565657575757575756565656575757585957565656565757575757575656565657575758595756565656575757575757565656565757575859575000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 106:65656565757575b5c5d5e5f5066575757585957565656565757575b5c5d5e5f5066575757585957565656565757575b5c5d5e5f50665757575859575000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 107:656565657575162636467556667675757585957565656565757516263646755666767575758595756565656575751626364675566676757575859575000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 108:65656565758696a6b6c6d6e636f607757585957565656565758696a6b6c6d6e636f607757585957565656565758696a6b6c6d6e636f6077575859575000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 109:656565657517273747576777877597757585957565656565751727374757677787759775758595756565656575172737475767778775977575859575000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 110:6565656575a736b7c7d7e7f708182875758595756565656575a736b7c7d7e7f708182875758595756565656575a736b7c7d7e7f70818287575859575000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 111:656565657538485868788898a836b8c875859575656565657538485868788898a836b8c875859575656565657538485868788898a836b8c875859575000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 112:6565656575d8e8f80919293949596975758595756565656575d8e8f80919293949596975758595756565656575d8e8f8091929394959697575859575000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 113:6565656575798999a9b9c9d9e8e9f975758595756565656575798999a9b9c9d9e8e9f975758595756565656575798999a9b9c9d9e8e9f97575859575000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 114:6565656575750a1a2a753a364a5ac875758595756565656575750a1a2a753a364a5ac875758595756565656575750a1a2a753a364a5ac87575859575000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 115:656565657575756a7a8a9aaabaca757575859575656565657575756a7a8a9aaabaca757575859575656565657575756a7a8a9aaabaca757575859575000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 116:65656565757575757575ca65656575757585957565656565757575757575ca65656575757585957565656565757575757575ca656565757575859575000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 117:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a58595a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a58595a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a58595a5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 118:656565657575757575756565656575757585957565656565757575757575656565657575758595756565656575757575757565656565757575859575000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- </MAP2>
+
+-- <FLAGS2>
+-- 000:00101010101010101010101000000000101010000010101000001010100000000010101020202020000000101000000000000000101000000000000000200000000000000000000000000000002010101010101010100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- </FLAGS2>
+
+-- <TILES3>
+-- 000:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+-- 001:bbbbbbbbbaaaaaaabacaaaaabaaaaaaabaa00000baa11111baabbbbbbaaaaaaa
+-- 002:bbbbbbb0aaaaaaa0aaaaaaa0aaaaaaa000000aa011111aa0bbbbbaa0aaaaaaa0
+-- 003:bbbbbb0aaaaaaa0aaaaaaa0aaaaaaa0a00000a0a11111a0abbbbba0aaaaaaa0a
+-- 004:cb0bbbbbcb0aaaaacb0aaaaacb0aaaaacb000000cb011111cb0bbbbbcb0aaaaa
+-- 005:baaaaaaabaa00000baa11111baabbbbbbaaaaaaabaaaaaaabaaaaaaa00000000
+-- 006:aaaaaaa000000aa011111aa0bbbbbaa0aaaaaaa0aaaaaca0aaaaaaa000000000
+-- 007:aaaaaa0a00000a0a11111a0abbbbba0aaaaaaa0aaaaaac0aaaaaaa0a0000000a
+-- 008:cb0aaaaacb000000cb011111cb0bbbbbcb0aaaaacb0aaaaacb0aaaaacb000000
+-- 009:bbbbbbbbbaaaaaaabacaaaaabaaaaaaaaaaaaaaa00000000bbbbbbbbaaaaaaaa
+-- 010:bbbbbbb0aaaaaaa0aaaaaaa0aaaaaaa0aaaaaaaa00000000bbbbbbbbaaaaaaaa
+-- 011:bbbbbb0aaaaaaa0aaaaaaa0aaaaaaa0aaaaaaa0a0000000abbbbbb0aaaaaaa0a
+-- 012:cb0bbbbbcb0aaaaacb0aaaaacb0aaaaacb0aaaaacb000000cb0bbbbbcb0aaaaa
+-- 013:00000000bbbbbbbbaaaaaaaa0000000100000001000000a100000a010000a001
+-- 014:00000000bbbbbbbbaaaaaaaa00000000a00000000a00000000a00000000a0000
+-- 015:0eeeeeee0ddddddd0000000000095555a00999990a00000000a00000000a0000
+-- 016:eeeeeee0ddddddd0000000005555900199999001000000a100000a010000a001
+-- 017:0eeeeeee0ddddddd000000000009555500099999000000a100000a010000a001
+-- 018:eeeeeee0ddddddd00000000055559000999990000a00000000a00000000a0000
+-- 019:0000a001000a000100a000010a000001a0000001aaaaaaaa1111111100000000
+-- 020:0000a0000000a00000000a00000000a00000000aaaaaaaaa1111111100000000
+-- 021:00000000aaaaaaaabbbbbbbbaaaaaaaa11111111111111110000000000000000
+-- 022:01abaaa101abaaa101abaaa101abaaa101abaaa101abaaa101abaaa101abaaa1
+-- 023:a1101010a1101010a1101010a1101010a1101010a1101010a1101010a1101010
+-- 024:000000000aaaaaaa0a1111110a1b11110a1111110a1111110a1111110a111111
+-- 025:00000000aaaaaaaa111111111111111111111111111111111111111111111111
+-- 026:00000000aaaaaaa0111111101111b11011111110111111101111111011111110
+-- 027:0a1111110a1111110a1111110a1111110a1111110a1111110a1111110a111111
+-- 028:1111111111111111111111111111111111111111111111111111111111111111
+-- 029:1111111011111110111111101111111011111110111111101111111011111110
+-- 030:0a1111110a1111110a1111110a1111110a1b11110a1111110a11111100000000
+-- 031:1111111111111111111111111111111111111111111111111111111100000000
+-- 032:111111101111111011111110111111101111b110111111101111111000000000
+-- 033:00000000bbbbbbbb1abbbaaa1abbbaaa1ab0baaa1abbbaaa1111111100000000
+-- 034:00000000bbbbb111aa111010aa111010aa101010aa1110101111111100000000
+-- 035:000000000e5555550edddddd0edddddd0edddddd0edddddd0edddddd0edddddd
+-- 036:0000000055555555dddddddddddd0000dddd0999dddd0000dddddddddddddddd
+-- 037:0000000055555555dddddddd0000dddd9990dddd0000dddddddddddddddddddd
+-- 038:0000000055555550ddddddd0ddddddd0ddddddd0ddddddd0ddddddd0ddddddd0
+-- 039:cccccccc0bbbbbbb0bcaaaaa0ba000000ba0aaaa0ba0aaaa0ba0aaaa0ba0aaaa
+-- 040:ccccccccbbbbbbb0aaaaaca00000baa0aaab0aa0aab00aa0ab0a0aa0b0aa0aa0
+-- 041:0eddd0000eddd0440eddd0320eddd0320eddd0320eddd0320eddd0320eddd032
+-- 042:0000000044444440222222202222222022222220222222202222222000000020
+-- 043:0000000004444444032222220322222203222222032222220322222203000000
+-- 044:000dddd0440dddd0220dddd0220dddd0220dddd0220dddd0220dddd0220dddd0
+-- 045:000000000abbbbbb0a1111110a1111110a1100000a1104440a1103330a110000
+-- 046:00000000bbbbbbbb111111111111111100000011000000113330001100000011
+-- 047:00000000bbbbbbb0111111101111111017191110111111101111111013171110
+-- 048:0ba0aaab0ba0aab00ba0ab0a0ba0b0aa0bab00000bc0aaaa0baaaaaa00000000
+-- 049:0aaa0aa0aaaa0aa0aaaa0aa0aaaa0aa000000aa0aaaaaca0aaaaaaa000000000
+-- 050:0eddd0320eddd0320eddd0320eddd0320eddd0320eddd0320eddd0320eddd032
+-- 051:3333332022222220222222202222222022222220222222202222222000000020
+-- 052:0333333303222222032222220322222203222222032222220322222203000000
+-- 053:220dddd0220dddd0220dddd0220dddd0220dddd0220dddd0220dddd0220dddd0
+-- 054:0a1102220a1100000a1100000a1111110a1111110a111111000000000aaaaaaa
+-- 055:22222011000000110000001111111111111111111111111100000000aaaaaaaa
+-- 056:1111111011111110aaaaa11011111110111111101111111000000000aaaaaaa0
+-- 057:0111111101111111011111110111111101111111011111110111111101111111
+-- 058:1110a1111110a1111110a1111110a1111110a1111110a1111110a1111110a111
+-- 059:3333332022222220222222202222222022222220222222202222222022222220
+-- 060:0333333303222222032222220322222203222222032222220322222203222222
+-- 061:ccccccccccccccccbbbbbbbb00000000b0a0b0a0b0a0b0a000000000aaaaaaaa
+-- 062:e5555555eeeeeeeeeddddddde0000000e8880000e8800008e8000088e0000888
+-- 063:55555555eeeeeeeedddddddd0000000088880000888000088800008880000888
+-- 064:5555555deeeeeeeddddddddd0000000d8888000d8880000d8800008d8000088d
+-- 065:cccccccacccccccabbbbbbba0000000ab0a0b0aab0a0b0aa0000000aaaaaaaaa
+-- 066:cccccccccccccccccbbbbbbbc0000000c0a0b0a0c0a0b0a0c0000000aaaaaaaa
+-- 067:e0000000eeeeeeeeeddddddde0000000eddfffffeffddfffeffffddfeeeeeeee
+-- 068:00000000eeeeeeeedddddddd0000000dfffffddffffddffffddfffffeeeeeeee
+-- 069:00000000eeeeeeeeddddddddd0000000fddffffffffddffffffffddfeeeeeeee
+-- 070:0000000deeeeeeeddddddddd0000000dfffffdddfffddffdfddffffdeeeeeeed
+-- 071:baaaaa0abaa0000abaa1110abaabbb0abaaaaa0abaaaaa0abaaaaa0a0000000a
+-- 072:cb0aaaa0cb000aa0cb011aa0cb0bbaa0cb0aaaa0cb0aaca0cb0aaaa0cb000000
+-- 073:bbbbbb0abaaaaa0abacaaa0abaaaaa0abaa0000abaa1110abaabbb0abaaaaa0a
+-- 074:cb0bbbb0cb0aaaa0cb0aaaa0cb0aaaa0cb000aa0cb011aa0cb0bbaa0cb0aaaa0
+-- 075:0baaaaaa0ba000000bafffff0bafffff0bafffff0bafffff0bafffff0bafffff
+-- 076:aaaaaa1000000a10fffffa10fffffa10fffffa10fffffa10fffffa10fffffa10
+-- 077:baaaaaaabaa00000baa11111baabbbbbaaaaaaaa00000000bbbbbbbbaaaaaaaa
+-- 078:aaaaaa0a00000a0a11111a0abbbbba0aaaaaaa0a0000000abbbbbb0aaaaaaa0a
+-- 079:cb0aaaaacb000000cb011111cb0bbbbbcb0aaaaacb000000cb0bbbbbcb0aaaaa
+-- 080:aaaaaaa000000aa011111aa0bbbbbaa0aaaaaaaa00000000bbbbbbbbaaaaaaaa
+-- 081:0eeeeeee0ddddddd00000000fff95555fff99999ffffffffffffffffffffffff
+-- 082:eeeeeee0ddddddd00000000055559fff99999fffffffffffffffffffffffffff
+-- 083:ffffffffffffffffffffffffffffffff00000000888000088800008880000888
+-- 084:00008888000888800088880000000000ffffffffffffffffffffffffffffffff
+-- 085:ffffffffffffffffffffffffffffffff00000000bbbbbbbbaaaaaaaa00000001
+-- 086:ffffffffffffffffffffffffffffffff00000000bbbbbbbbaaaaaaaa00000000
+-- 087:0baaaaaa0ba000000bafffff0bafffff00000000bbbbbbbbaaaaaaaa00000000
+-- 088:aaaaaa1000000a10fffffa10fffffa1000000000bbbbbbbbaaaaaaaa00000001
+-- 089:00000001000000a100000a010000a0010000a001000a000100a000010a000001
+-- 090:a00000000a00000000a00000000a00000000a0000000a00000000a00000000a0
+-- 091:a0000001aaaaaaaa1111111100000000ffffffffffffffffffffffffffffffff
+-- 092:0000000aaaaaaaaa1111111100000000ffffffffffffffffffffffffffffffff
+-- 093:0000000aaaaaaaaa11111111000000000bafffff0bafffff0bafffff0bafffff
+-- 094:a0000001aaaaaaaa1111111100000000fffffa10fffffa10fffffa10fffffa10
+-- 095:0000000aaaaaaaaa1111111100000000000000000aaaaaaa0a1111110a1b1111
+-- 096:a0000001aaaaaaaa111111110000000000000000aaaaaaaa1111111111111111
+-- 097:0000000aaaaaaaaa111111110000000000000000aaaaaaaa1111111111111111
+-- 098:a0000001aaaaaaaa111111110000000000000000aaaaaaa0111111101111b110
+-- 099:a0000001aaaaaaaa11111111000000000eeeeeee0ddddddd00000000fff95555
+-- 100:0000000aaaaaaaaa1111111100000000eeeeeee0ddddddd00000000055559fff
+-- 101:fff99999ffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+-- 102:99999fffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+-- 103:000000000aaaaaaa0a1111110a1b11110a1111110a1aaaaa0a1000000a1aaaaa
+-- 104:00000000aaaaaaa0111111101111b11011111110aaaaa11000000110aaaaa110
+-- 105:0a1b11110a1111110a11111100000000ffffffffffffffffffffffffffffffff
+-- 106:11111111111111111111111100000000ffffffffffffffffffffffffffffffff
+-- 107:1111b110111111101111111000000000ffffffffffffffffffffffffffffffff
+-- 108:0a1000000a1aaaaa0a1000000a1000000a1b11110a1111110a11111100000000
+-- 109:00000110aaaaa11000000110000001101111b110111111101111111000000000
+-- 110:a1111111a1000000a1000000a1000000a1000000a1000000a1000000a1000000
+-- 111:1000000010000000100000001000000010000000100000001000000010000000
+-- 113:a1111111a1000000aaaaaaaaa1001000a1110000a10000001100000011111111
+-- 114:1000000010000000aaaaaaaa1000100010110000110000001000000011111111
+-- 115:0000000000000000aaaaaaaa0000100000110000010000001000000011111111
+-- 116:1aaaaaaa10000000100000001000000010000000100000001000111110001111
+-- 117:aaaaaaa100000001000000010000000100000001000000011111000111110001
+-- 118:1000111110000000100000001000000010000000100000001000111110001111
+-- 119:1111000100000001000000010000000100000001000000011111000111110001
+-- 120:1000111110000000100000001000000010000000100000001000000010000000
+-- 121:1111000100000001000000010000000100000001000000010000000100000001
+-- 122:1000000010000000100000001000000010000000100000001000000011111111
+-- 123:0000000100000001000000010000000100000001000000010000000111111111
+-- 124:a1111111a1000000a1000000a1000000a1000000a1000000aaaaaaaaa1001000
+-- 125:100000001000000010000000100000001000000010000000aaaaaaaa10001000
+-- 126:000000000000000000000000000000000000000000000000aaaaaaaa00001000
+-- 127:a1111111a10000001100000011111111a1000000a1000000a1000000a1000000
+-- 128:1011000011000000100000001111111110000000100000001000000010000000
+-- 129:0011000001000000100000001111111100000000000000000000000000000000
+-- 130:000000000000000000000000000000001aaaaaaa100000001000000010000000
+-- 131:00000000000000000000000000000000aaaaaaa1000000010000000100000001
+-- 132:1000000010000000100011111000111110001111100000001000000010000000
+-- 133:0000000100000001111100011111000111110001000000010000000100000001
+-- 134:0000000100000001000000010000000100000001000000010000000100000001
+-- 135:1000000010000000100000001111111100000000000000000000000000000000
+-- 136:0000000100000001000000011111111100000000000000000000000000000000
+-- </TILES3>
+
+-- <SPRITES3>
+-- 000:ffffff00ffff0034fff02334fff02334fff02330fff02307fff02230ffff0223
+-- 001:000fffff45500fff445550ff444440ff000000ff88995f0f000000ff33440fff
+-- 002:fff00022ff034402f0344550f0334430f0233320ff022200fff00002ffff0303
+-- 003:222000ff3333430023444430234434430223330278803003222332004330ffff
+-- 004:ffffffffffffffff00000fff4445500f2222000f3000ffff000fffffffffffff
+-- 005:ffff0303ffff0330fff03330fff03320fff03320fff02222fff02222fff02220
+-- 006:3330ffff3440ffff44320fff34320fff34320fff35550fff33330fff0320ffff
+-- 007:ffffffffffffff00ffff0034fff02334fff02334fff02330fff02307fff02230
+-- 008:ffffffff000fffff45500fff445550ff444440ff000000ff88995f0f000000ff
+-- 009:ffff0223fff00022ff034402f0344550f0334430f0233320ff022200fff00002
+-- 010:33440fff222000ff333343002344443023443443022333027880300322233200
+-- 011:ffffffffffffffffffffffff00000fff4445500f2222000f3000ffff000fffff
+-- 012:fff03302fff03320ff033322ff033220f033220f022220ff022220fff0200fff
+-- 013:334430ff234440ff0234320ff034320ff024320fff035550ff033330fff0220f
+-- 014:ffff0302f000033002233330022332320222222202200000f00ffff0ffffffff
+-- 015:34320fff33430fff24430fff04430fff04320fff35550fff33330fff0330ffff
+-- 016:fff00022ff034402f0344550f0334430f0233320ff022200fff00002fffff004
+-- 017:222000ff3333430023444430234434430223330278803003222332004320ffff
+-- 018:ffffff04ffffff04ffffff04ffffff04fffff024fffff023ffffff03ffffff02
+-- 019:4320ffff4420ffff4320ffff430fffff430fffff5550ffff3330ffff200fffff
+-- 020:fffff044fffff044ffff0444fff04432ff044422ff035550ff033330fff0000f
+-- 021:3220ffff32020fff20320fff20220fff02320fff022220ff022220fff0220fff
+-- 022:fffff004fff00004ff053444ff033443ff033222ff033000fff00f02ffffff02
+-- 023:4320ffff4320ffff430fffff420fffff220fffff0020ffff2220ffff220fffff
+-- 024:fff00022ff034402f0344550f0334430f0233320ff022200fff00002ffff0202
+-- 025:222000ff333343002344443023443443022333027880300322233200334430ff
+-- 026:ffff0230ffff0233fffff033ffff0232ffff0233ffff0223ffff0222fffff022
+-- 027:234440ff0444320f444220ff44220fff5550ffff3330ffff200fffff0fffffff
+-- 028:222000ff3333430023444430234434430223330278803003222332003334440f
+-- 029:fffff030fffff033ffff0333fff03332ff033322ff022220ff022220fff0000f
+-- 030:222443200004420f2004320f2004320f0035550ff033330fff0000ffffffffff
+-- 031:ffffffffffffffffffffffffffffffffffffffffffffffffffffff00ffff0034
+-- 032:ffffffffffffffffffffffffffffffffffffffffffffffff000fffff45500fff
+-- 033:fff02334fff02334fff02330fff02307fff02230ffff0223fff00022ff034402
+-- 034:445550ff444440ff000000ff88995f0f000000ff33440fff222000ff33334300
+-- 035:f0344550f0334430f0233320ff022200ff000002ff022002ff022330ff022223
+-- 036:234444302344344302233302788030032223320022235550000333302204320f
+-- 037:00000fff4445500f2222000f3000ffff000fffffffffffffffffffffffffffff
+-- 038:ffffffffffffff00fffff0eeffff0deeffff0d00ffff0d06ffff0dd0fffff0dd
+-- 039:ffffffff0000ffffe550ffffeee50fff000000ff778880ff000000ff0e0e0fff
+-- 040:fff0000dff067780f0677888f0677780f0667700ff00000dffff0e0dffff00dd
+-- 041:d0000fff0ee0000000ee677800de0000ddd0eeed0dd00dddd0de0000dde00fff
+-- 042:ffffffffffffffff00ffffff0000000f5e5555500ddddd00f0dd0ffff000ffff
+-- 043:ffff0ee0ffff0ed0ffff0eddfff0eed0ff00ed0ff0dddd0ff0dddd0fff0dd0ff
+-- 044:eee0ffffeee0ffff0e5e0fff0d5e0ffff0ee00fff0e5550ff0eeee0ff0ee00ff
+-- 045:ffffff00fffff0eeffff0deeffff0d00ffff0d06ffff0dd0fffff0ddfff0000d
+-- 046:0000ffffe550ffffeee50fff000000ff778880ff000000ff0e0e0fffd0000fff
+-- 047:ff067780f0677888f0677780f0667700ff00000dffff0e0dffff00ddffffff0e
+-- 048:0ee0000000ee677800de0000ddd0eeed0dd00dddd0de0000dde00fffee0fffff
+-- 049:ffffffff00ffffff0000000f5e5555500ddddd00f0dd0ffff000ffffffffffff
+-- 050:fffff0d0fffff0d0fffff0e0fffff0e0fff00eddff0ddddeff0ddddefff00000
+-- 051:ee0fffffe50fffff550fffff5e0fffff5e0fffff5550ffffeee0ffffdd0fffff
+-- 052:ffffff05ffffff05fffff055fffff055ffff055dfff0e555fff0eeeefff0ee00
+-- 053:ed0fffffed0fffffd0ffffffd00fffff0dd0ffffdddd0fffdddd0fff0ed0ffff
+-- 054:ff067780f0677888f0677780f0667700ff00000dffff0e0dffff00ddfffff0e0
+-- 055:0ee0000000ee677800de0000ddd0eeed0dd00dddd0de0000dde00fffeed0ffff
+-- 056:fffff0e0fffff0d0fffff0e0fffff0e5fffff055ffff0e55ffff0eeefffff0dd
+-- 057:eed0ffffe5e0ffff55e0ffff5ed0ffffd00fffff5d0fffffed0fffff00ffffff
+-- 058:ff067780f0677888f0677780f0667700ff00000dffff0e0dffff00ddffff0ee0
+-- 059:0ee0000000ee677800de0000ddd0eeed0dd00dddd0de0000dde00fffeee0ffff
+-- 060:ffff0ee0ffff0ed0ffff0ed0fff0ded0fff0eed0ff0dddd0ff0dddd0fff0dd0f
+-- 061:eee0ffffde50ffff055d0fff0eed0fff0eed0fff0e5550ff0eeee0fff0d00fff
+-- 062:fffffffffffffffffff00000ff0deeeef0de55e0f0d0eee00dd0dee00ddd0de0
+-- 063:ffffffffffffffffffffffff000fffffdee00fffdd5ee0ffdeeeee0fddd00000
+-- 064:0ddd0dd006770770f0000000f0e0ff0d0e0fff0e0e0fff0e0e0ff0e00e0ff0e0
+-- 065:ddd07795677000000000de0f0ff0e0ff0fff050f0fff050ffff050fffff050ff
+-- 066:0ddd0dd006770770f0000000f0e0f0d0f0e0f0e0f0e0ff0eff0e0f0eff0e0ff0
+-- 067:ddd07795677000000000de0ffff0e0fffff050ff0ff050ff0fff050fe0ff050f
+-- 068:fffffffffffffffffffffffffffffffffffff000ffff0deefff0dd0eff0d00dd
+-- 069:ffffffffffffffffffffffffffffffff00ffffffe50fffffeee0ffffd0ee50ff
+-- 070:f0d0f0ddf0e0f00d0e50f0d00e0ff0e00e0f0e0f050f0e0f050f050f00ff00ff
+-- 071:06778870d0000000d0d0f0e00e0ff0e50e0ff0e0f0e0f0e0f050f050f00ff00f
+-- 072:fffffffffffffffffffffffffffff000ffff0deefff0dd0e000d00dd0ed0f0dd
+-- 073:ffffffffffffffffffffffff00ffffffe50fffffeee0000fd0ee50e006778870
+-- 074:0e0f0edd050f0e0d050f0e0f00ff050fffff050fffff00ffffffffffffffffff
+-- 075:000000e00d0d0fe00ee0f0e0f0e0f050f050f00ff050fffff00fffffffffffff
+-- 076:00ff00ff050f050f050f0e0f0e0f0e0f0e0ff0e00e50f0d0f0e0f00df0d0f0dd
+-- 077:f00ff00ff050f050f0e0f0e00e0ff0e00e0ff0e5d0d0f0e0d000000006778870
+-- 078:ff0d00ddfff0dd0effff0deefffff000ffffffffffffffffffffffffffffffff
+-- 079:d0ee50ffeee0ffffe50fffff00ffffffffffffffffffffffffffffffffffffff
+-- 080:ffffffff000000ffe55eee0f000e0000ff0e0555ff0eeeeef0ddd555f0e00000
+-- 081:ffffffffff000000f0ee55ee0000e00055e0e0ffeeeee0ff55eddd0f00000d0f
+-- 082:f0e06779f0d00000ff0dddddfff0ddddffff0e00ffff0e00fffff0f0ffffffff
+-- 083:97660d0f00000d0fddddd0ffdddd0fffd0e0ffffd0e0ffffd00fffff0fffffff
+-- 084:ffffffffff000ffff0ddd0ffff0e0000ff0e0555ff0eeeeef0ddd555f0e00000
+-- 085:fffffffffff000ffff0ddd0f0000e0ff55e0e0ffeeeee0ff55eddd0f00000d0f
+-- 086:f0e06677f0d00000ff0dddddfff0ddddffff0e00ffff0e00fffff0f0ffffffff
+-- 087:99760d0f00000d0fddddd0ffdddd0fffd0e0ffffd0e0ffffd00fffff0fffffff
+-- 088:0ddddddd0e5eeeee0dddddddf000ded5fff0d555fff05555ff0e5555ff0e5500
+-- 089:ddddddd0eeeee5e0ddddddd05ddd000f55ed0fff55ee0fff55edd0ff00edd0ff
+-- 090:ff0eee08ff0ddd00fff0ddddffff0dddfffff00dfffffff0ffffffffffffffff
+-- 091:80ddd0ff00ddd0ffdddd0fffddd0ffffd00fffff0fffffffffffffffffffffff
+-- 092:ffffff05ffffff05fff0ff05ff050055fff05555fff05555ff0e5500000e5506
+-- 093:0fffffff0fffffff00ff0fff550050ff55ed0fff55ee0fff00edd0ff60edd000
+-- 094:eee00006000ddd00fff0ddddfff0ddddff0e00ddfff0ff00fffffff0fffffff0
+-- 095:60000eee00ddd000dddd0fffdddd0fffdd00e0ffe0ff0fffe0ffffffe0ffffff
+-- 096:ffffff05ffffff05fff0ff05ff050055fff05555fff05555ff0e5500000e5509
+-- 097:0fffffff0fffffff00ff0fff550050ff55ed0fff55ee0fff00edd0ff80edd000
+-- 098:eee00008000ddd00fff0ddddfff0ddddff0e00ddfff0ff00fffffff0fffffff0
+-- 099:80000eee00ddd000dddd0fffdddd0fffdd00e0ffe0ff0fffe0ffffffe0ffffff
+-- 100:f00000ff0eeeee0f0ddde50f0dd5e5e00ddde5e00d0009e00d0000e00ddde5e0
+-- 101:0ddde5e00ddde5e00ddde5e0088888e0077777e00ddde5e00ddde5e00ddde5e0
+-- 102:0ddde5e0f00000e00ddde5e00ddde5e00dd5e5e00ddde50f0ddde50ff00000ff
+-- 103:ffffffffffffffffff0ffffff0e00ffff0dee000f05dde55f0d55eddff0dded0
+-- 104:fffffffffff00fffff0ed0fff0ed80ff00ed0fff5550ffffddd0ffff00d00fff
+-- 105:fff00ed0ffff0eddffff0eddfff00ed0ff080ed0fff0ed0fffff00ffffffffff
+-- 106:00dee0ffddddde0fddd55d0f000dd50ffff00d0ffffff0ffffffffffffffffff
+-- 107:ffffffffffffffffffffffffffffffffffffffffffffff99fffff995fffff955
+-- 108:ffffffffffffffffffffffffffffffffffffffff99ffffff599fffff5599ffff
+-- 109:fffff955fffff955fffff999ffffff99ffffffffffffffffffffffffffffffff
+-- 110:5599ffff5599ffff999fffffffffffffffffffffffffffffffffffffffffffff
+-- 111:ffffffffffffffffffffff77fffff788ffff7889fff78899ff788995f7889955
+-- 112:ffffffff7fffffff8777ffff88877fff99887fff999887ff5599887f5599887f
+-- 113:f7889955ff788995fff78999ffff8888ffff7888fffff77fffffffffffffffff
+-- 114:5599887f5999887f9998877f888877ff77ffffffffffffffffffffffffffffff
+-- 115:ffffffffffffffffffff6f6ffff6f868ffff86fffff66fffff668ffff6f8ffff
+-- 116:ffffffffffffffff6fffffff66f6ffff868f6fffff68f6fffff68fffffff66ff
+-- 117:ff66fffffff86fffff6f8ffffff668f8ffff6686fffff6f6ffff6fffffffffff
+-- 118:ffff8f6fffff66fffff68f6fff6866ff86866ffff6f6ffffff6fffffffffffff
+-- 119:fffffffffff00000ff055555f0eeeeeef0edddddf0ed0007f0ed0067f0ed0788
+-- 120:ffffffff00000fff555550ffeeeeee0fdddddd0f7000dd0f7600dd0f8770dd0f
+-- 121:f0ed0777f0ed0777f0ed0067f0ed0007f0edddddf0edddddff000000ffffffff
+-- 122:7770dd0f7770dd0f7600dd0f7000dd0fdddddd0fdddddd0f000000ffffffffff
+-- 123:fffffffffff00000ff055555f0eeeeeef0edddddf0ed0000f0ed0000f0ed0009
+-- 124:ffffffff00000fff555550ffeeeeee0fdddddd0f0900dd0f9000dd0f0000dd0f
+-- 125:f0ed0055f0ed0000f0ed0008f0ed0080f0edddddf0edddddff000000ffffffff
+-- 126:5800dd0f8000dd0f0000dd0f0000dd0fdddddd0fdddddd0f000000ffffffffff
+-- 127:ffffffffff000000f04444440333333303222222032000000320000003200099
+-- 128:ffffffff000000ff4444440f3333333022222220000002200099022099000220
+-- 129:032099550320009903200000032000000322222203222222f0000000ffffffff
+-- 130:5555022099000220009902200000022022222220222222200000000fffffffff
+-- 131:ffffffffff000000f04444440333333303222222032000000320000003207777
+-- 132:ffffffff000000ff4444440f3333333022222220000002200000022077770220
+-- 133:032055550320777703200000032000000322222203222222f0000000ffffffff
+-- 134:5555922077770220000002200000022022222220222222200000000fffffffff
+-- 135:ffffffffff000000f0775556f0775556f077eee6f077ddd6f0770000ff00ffff
+-- 136:ffffffff000fffff55500fff555550ffeeeed80fddd000ff000fffffffffffff
+-- 137:ffffffffffffffffffffffffffffffffffffffffffffff00fffff055ffff0555
+-- 138:ff0ee0fff0eeed0ff0eedd0ff0eedd0ff000000f055555505555555555555555
+-- 139:ffffffffffffffffffffffffffffffffffffffff00ffffffee0fffff5ee0ffff
+-- 140:fffffffffffffffffffffffffffffffffffffffffffffffffffffff0fffffff0
+-- 141:fff05555ff000055f08887050888886008888760088876608887766088877605
+-- 142:555555555555555555555555555555555555555e555555ee5555eeee55eeeeee
+-- 143:5eee0fff5e0000ff5088870f08888860088887700777777006778776e0778776
+-- 144:ffffffffffffffffffffffffffffffffffffffffffffffff0fffffff0fffffff
+-- 145:fffffff0fffffff0ffffff08ffffff08ffffff08ffffff07ffffff06fffffff0
+-- 146:8887660e887760ee887660de887600de876600de7760e0de6660ee5500000005
+-- 147:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee5555555555555555
+-- 148:e0677877ee077877ee077777eee07787eed07787edd007775e0d066650000000
+-- 149:0fffffff0fffffff60ffffff70ffffff70ffffff60ffffff60ffffff0fffffff
+-- 150:ffffffffffffffffffff0000fff0555eff05555eff0e55eeff0eee0dff0ddddd
+-- 151:f0509705055077050000000e9705eeeed70eee00d00e0000dee00000dee00000
+-- 152:5555555555eeee55eeeeeeee0000000000000000000000000000000000000000
+-- 153:50970e0f50770ee0e0000000eedde09700ddd0750000d00e00000dde00000ddd
+-- 154:ffffffffffffffff0000ffff555e0fff555ed0ff55eed0ffee0dd0ffddddd0ff
+-- 155:fff0ddddffff00eefffff0eefffff0deffffff0dfffffff0ffffffffffffffff
+-- 156:ede00000edd00000edd00000edd00000dedd0000dd0055000d0555e0f0e55ee0
+-- 157:00000000000000000000000000000000000000000000000000000000dddddddd
+-- 158:00000ddd00000ddd00000ddd00000ddd0000dddd005500dd0555e0d0055eed0f
+-- 159:dddd0fffdd00ffffdd0fffffdd0fffffd0ffffff0fffffffffffffffffffffff
+-- 160:f0eeeeeeff0eeeeefff0eeeeffff0eeefffff0eeffffff0efffffff0ffffffff
+-- 161:0dddddd00dddddd000000000e0ffff05e0ffff0550ffff0e80fffff00fffffff
+-- 162:55eedd0f55eed0ff5eed0fff5ed0ffffed0fffff50ffffff80ffffff0fffffff
+-- </SPRITES3>
+
+-- <MAP3>
+-- 000:102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010300000000000000000000000000000000000000000000000000000402010201020102010201020102010201020102010201020102010201020102010201020102010201020103000000000000000000000000000000000000000000000000000004020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 001:506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050700000000000000000000000000000000000000000000000000000806050605060506050605060506050605060506050605060506050605060506050605060506050605060507000000000000000000000000000000000000000000000000000008060506050605060506050605060506050605060506050605060506000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 002:90a090a090a090a090a090a090a090a090a090a090a090a090a090a090a090a090a090a090a090a090a090a090a090a090a090b00000000000000000000000000000000000000000000000000000c0a090a090a090a090a090a090a090a090a090a090a090a090a090a090a090a090a090a090a090a090a090b00000000000000000000000000000000000000000000000000000c0a090a090a090a090a090a090a090a090a090a090a090a090a090a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 003:d0e0d0e0d0e0d0e0d0f001e0d0e0d0e0d0e0d0e01121d0e0d0e0d0e0d0e0d0e01121d0e0d0e0d0e0d0e01121d0e0d0e0d0e0000000000000000000000000000000000000000000000000000000000000d0e0d0e01121d0e0d0e0d0e0d0e0d0e0d0e01121d0e0d0e0d0e0d0e0d0e0d0e01121d0e0d0e0d0e0000000000000000000000000000000000000000000000000000000000000d0e0d0e01121d0e0d0e0d0e0d0e0d0e0d0e01121d0e0d0e0d0e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 004:314131413141314131413141314131413141314131413141314131413141314131413141314131413141314131413141314100000000000000000000000000000000000000000000000000000000000031413141314131413141314131413141314131413141314131413141314131413141314131413141000000000000000000000000000000000000000000000000000000000000314131413141314131413141314131413141314131413141314100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 005:515151515151515151515151617151515151515151515151515151516171515151515151515151515151515161715151515100000000000000000000000000000000000000000000000000000000000051515151515151515151515151516171515151515151515151515151515151515151515161715151000000000000000000000000000000000000000000000000000000000000515151515151515151515151617151515151515151515151515100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 006:0000819191a1819191a10000617100000000819191a1819191a10000617100000000819191a1819191a1000061710000000000000000000000000000000000000000000000000000000000000000000000000000819191a1819191a1000061710000819191a1819191a100000000819191a181916171000000000000000000000000000000000000000000000000000000000000000000000000819191a1819191a161710000819191a1819191a1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 007:0000b1c1c1d1b1c1c1d10000617100000000b1c1c1d1b1c1c1d10000617100000000b1c1c1d1b1c1c1d1000061710000000000000000000000000000000000000000000000000000000000000000000000000000b1c1c1d1b1c1c1d1000061710000b1c1c1d1b1c1c1d100000000b1c1c1d1b1c16171000000000000000000000000000000000000000000000000000000000000000000000000b1c1c1d1b1c1c1d161710000b1c1c1d1b1c1c1d1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 008:0000b1c1c1d1b1c1c1d10000617100000000b1c1c1d1b1c1c1d10000617100000000b1c1c1d1b1c1c1d1000061710000000000000000000000000000000000000000000000000000000000000000000000000000b1c1c1d1b1c1c1d1000061710000b1c1c1d1b1c1c1d100000000b1c1c1d1b1c16171000000000000000000000000000000000000000000000000000000000000000000000000b1c1c1d1b1c1c1d161710000b1c1c1d1b1c1c1d1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 009:0000e1f1f102e1f1f1020000122200000000e1f1f102e1f1f1020000122200000000e1f1f102e1f1f102000012220000000000000000000000000000000000000000000000000000000000000000000000000000e1f1f102e1f1f102000012220000e1f1f102e1f1f10200000000e1f1f102e1f11222000000000000000000000000000000000000000000000000000000000000000000000000e1f1f102e1f1f10212220000e1f1f10232425262000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 010:0000819191a1819191a10000617100000000819191a1819172820000617100000000819191a1819191a1000061710000000000000000000000000000000000000000000000000000000000000000000000000000819191a1819191a1000061710000819191a1819191a100000000819191a181916171000000000000000000000000000000000000000000000000000000000000000000000000819191a1819191a161710000819191a192a2b2c2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 011:0000b1c1c1d1b1d2e2f20000617100000000b1c1c1d1b1c103130000617100000000b1c1c1d1b1c1c1d100006171d2e2f20000000000000000000000000000000000000000000000000000000000000000000000b1d2e2f2b1c1c1d1000061710000b1c1c1d1b1c1c1d100000000b1c1c1d1b1d2e2f2000000000000000000000000000000000000000000000000000000000000000000000000b1c1d2e2f2c1c1d161710000b1c1c1d123334353000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 012:0000b1c1c1d1b16373830000617172820000b1c1c1d1728272820000617100000000b1c1c1d1b1c1c1d1000061716373830000000000000000000000000000000000000000000000000000000000000000000000b1637383b1c1c1d1000061710000b1c1c1d1b172827282000000b1c1c1d1b1637383000000000000000000000000000000000000000000000000000000000000000000000000b1c1637383c1c1d161710000b1c1c1d123334353000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 013:0000e1f1f102e193a3d10000617103130000e1f1f102031303130000617100000000e1f1f102e1f1f1020000617193a3d10000000000000000000000000000000000000000000000000000000000000000000000e193a3d1e1f1f102000061710000e1f1f102e103130313000000e1f1f102e193a3d1000000000000000000000000000000000000000000000000000000000000000000000000e1f193a3d1f1f10261710000e1f1f10223b3c353000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 014:d3d3d3d3d3d3d3d3d3d3d3d3d3d31020d3d3d3d3d3d310201020d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3e3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f304d3d3d3d3d3d3d3d3d3d3d3d3d3d3140000006124d3d3d3d3d3d3d320102010d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3e3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f304d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 015:506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060344454445444544454445444544454445444544454645060506050605060506050605060740000006184506050605060506050605060506050605060506050605060506050603444544454445444544454445444544454445444546450605060506050605060506050605060506050605060506050605060506000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 016:1020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010300000000000000000000000000000000000000000000040201020102010201020102010209400000061a4102010201020102010201020102010201020102010201020102010300000000000000000000000000000000000000000000040201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 017:5070000000b4c400000000000000000000000000000000b4c400000080605070000000b4c400000000000000000000000000000000b4c400000080605070000000b4c400000000000000000000000000000000b4c40000008060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 018:1030d0e0d0e0d0e0d0e0d0e0d0e0d0e0d0e0d0e0d0e0d0e0d0e0d0e040201030d0e0d0e0d0e0d0e0d0e0d0e0d0e0d0e0d0e0d0e0d0e0d0e0d0e040201030d0e0d0e0d0e0d0e0d0e0d0e0d0e0d0e0d0e0d0e0d0e0d0e0d0e04020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 019:d4e43141314131413141314131413141314131413141314131413141806050703141314131413141314131413141314131413141314131413141f405507031413141314131413141314131413141314131413141314131418060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 020:0000000000b4c40000819191a100152500819191a10000b4c400000040201030000000b4c40000819191a100152500819191a10000b4c400000000004030000000b4c40000819191a100152500819191a10000b4c40000004020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 021:0000000000b4c40000b1c1c1d100000000b1c1c1d10000b4c400000080605070000000b4c40000b1c1c1d100000000b1c1c1d10000b4c400000000008070000000b4c40000b1c1c1d100000000b1c1c1d10000b4c40000008060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 022:0000000000b4c40000b1c1c1d100000000b1c1c1d10000b4c400000040201030000000b4c40000b1c1c1d100000000b1c1c1d10000b4c400000000004030000000b4c40000b1c1c1d100000000b1c1c1d10000b4c40000004020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 023:0000000000b4c40000e1f1f10200000000e1f1f1020000b4c400000080605070000000b4c40000e1f1f10200000000e1f1f1020000b4c400000000008070000000b4c40000e1f1f10200000000e1f1f1020000b4c40000008060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 024:0000000000b4c400000000000035353535000000000000b4c400000040201030000000b4c400000000000035353535000000000000b4c400000000004030000000b4c400000000000035353535000000000000b4c40000004020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 025:0000000000b4c400000000000045454545000000000000b4c400000080605070000000b4c400000000000045454545000000000000b4c400000000008070000000b4c400000000000045454545000000000000b4c40000008060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 026:000055655575856555655565556555655565556555655575856555654020103055655575856555655565556555655565556555655575856555650000403055655575856555655565556555655565556555655575856555654020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 027:000095a595a595a595a595a595a595a595a595a595a595a595a595a58060507095a595a595a595a595a595a595a595a595a595a595a595a595a50000807095a595a595a595a595a595a595a595a595a595a595a595a595a58060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 028:0000b5c5b5d5e5c5b5f5061626c53646b5f5061626c5b5d5e5c5b5c540201030b5c5b5d5e5c5b5f5061626c53646b5f5061626c5b5d5e5c5b5c500004030b5c5b5d5e5c5b5f5061626c53646b5f5061626c5b5d5e5c5b5c54020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 029:0000000000b4c40000b1c1c1d100566600b1c1c1d10000b4c400000080605070000000b4c40000b1c1c1d100566600b1c1c1d10000b4c400000000008070000000b4c40000b1c1c1d100566600b1c1c1d10000b4c40000008060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 030:0000000000b4c40000b1c1c1d100000000b1c1c1d10000b4c400000040201030000000b4c40000b1c1c1d100000000b1c1c1d10000b4c400000000004030000000b4c40000b1c1c1d100000000b1c1c1d10000b4c40000004020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 031:d3d3d31400b4c40000b1c1c1d100768600b1c1c1d10000b4c400000080605070000000b4c40000b1c1c1d100768600b1c1c1d10000b4c40024d3d3d35070000000b4c40000b1c1c1d100768600b1c1c1d10000b4c40000008060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 032:1020103000b4c4000096a6a6b600c6d60096a6a6b60000b4c400000040201030000000b4c4000096a6a6b600c6d60096a6a6b60000b4c400402010201030000000b4c4000096a6a6b600c6d60096a6a6b60000b4c40000004020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 033:5060507000b4c400000000000000000000000000000000b4c400000080605070000000b4c400000000000000000000000000000000b4c400806050605070000000b4c400000000000000000000000000000000b4c40000008060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 102:e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 103:172737373737172737373737172737373737172737373737172737373737172737373737172737373737172737373737172737373737172737373737000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 104:e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 105:e6f607475707e6f607070707e6f607475707e6f607070707e6f607475707e6f607070707e6f607475707e6f607070707e6f607475707e6f607070707000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 106:e6f607677707e6f607070707e6f607677707e6f607070707e6f607677707e6f607070707e6f607677707e6f607070707e6f607677707e6f607070707000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 107:e6f607879707e6f607070707e6f607879707e6f607070707e6f607879707e6f607070707e6f607879707e6f607070707e6f607879707e6f607070707000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 108:e6f607a7b707e6f607070707e6f607a7b707e6f607070707e6f607a7b707e6f607070707e6f607a7b707e6f607070707e6f607a7b707e6f607070707000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 109:e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 110:e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 111:c7d7e7e7e7e7c7d7e7e7e7e7c7d7e7e7e7e7c7d7e7e7e7e7c7d7e7e7e7e7c7d7e7e7e7e7c7d7e7e7e7e7c7d7e7e7e7e7c7d7e7e7e7e7c7d7e7e7e7e7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 112:f70818181818f70818181818f70818181818f70818181818f70818181818f70818181818f70818181818f70818181818f70818181818f70818181818000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 113:e6f607283807e6f607070707e6f607283807e6f607070707e6f607283807e6f607070707e6f607283807e6f607070707e6f607283807e6f607070707000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 114:e6f607485807e6f607070707e6f607485807e6f607070707e6f607485807e6f607070707e6f607485807e6f607070707e6f607485807e6f607070707000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 115:e6f607485807e6f607070707e6f607485807e6f607070707e6f607485807e6f607070707e6f607485807e6f607070707e6f607485807e6f607070707000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 116:e6f607f66807e6f607070707e6f607f66807e6f607070707e6f607f66807e6f607070707e6f607f66807e6f607070707e6f607f66807e6f607070707000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 117:e6f607788807e6f607070707e6f607788807e6f607070707e6f607788807e6f607070707e6f607788807e6f607070707e6f607788807e6f607070707000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 118:e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707e6f607070707000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- </MAP3>
+
+-- <FLAGS3>
+-- 000:00101010101010101010101010000000000000000000000000000000000000000000000000000010100000000000000010100000000000000000000000101010101010101010101010101000001010101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- </FLAGS3>
+
+-- <TILES4>
+-- 000:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+-- 001:bbbbbbbbbbbbbbbb00000000aaaa0baaaaaa0baaaaaa0baaaaaa0baaaaaa0baa
+-- 002:bbbbbbb0bbbbbbb000000000aa0baaa0aa0baaa0aa0baaa0aa0baaa0aa0baaa0
+-- 003:aaaa0baaaaaa0baaaaaa0baaaaaa0baaaaaa0baa11111111aaaa0baa00000000
+-- 004:aa0baaa0aa0baaa0aa0baaa0aa0baaa0aa0baaa011111111aa0baaa000000000
+-- 005:bbbbbbbbbbbbbbbb00000000aaaa0baaaaaaaaaa00000000bbbbbbbbaaaaaaaa
+-- 006:bbbbbbb0bbbbbbb000000000aa0baaa0aaaaaaaa00000000bbbbbbbbaaaaaaaa
+-- 007:000000000aaaaaaa0a1111110a1b11110a1111110a1111110a1111110a111111
+-- 008:00000000aaaaaaaa111111111111111111111111111111111111111111111111
+-- 009:00000000aaaaaaa0111111101111b11011111110111111101111111011111110
+-- 010:0eeeeeee0ddddddd000000000a1955550a1999990a1111110a1111110a111111
+-- 011:eeeeeee0ddddddd0000000005555911199999111111111111111111111111111
+-- 012:01abaaa101abaaa101abaaa101abaaa101abaaa101abaaa101abaaa101abaaa1
+-- 013:a1101010a1101010a1101010a1101010a1101010a1101010a1101010a1101010
+-- 014:0eeeeeee0ddddddd00000000fff95555fff99999ffffffffffffffffffffffff
+-- 015:eeeeeee0ddddddd00000000055559fff99999fffffffffffffffffffffffffff
+-- 016:cb0baaa0cb0baaa0cb0baaa0cb0baaa0cb0baaa0cb011111cb0baaa0cb000000
+-- 017:00000000aaaaaaaabbbbbbbbaaaaaaaa11111111111111110000000000000000
+-- 018:0abaaa100bbbbb100abaaa100abaaa100abaaa100abaaa100abaaa1001111110
+-- 019:cb0bbbb0cb0bbbb0cb000000cb0baaa0cb0baaa0cb0baaa0cb0baaa0cb0baaa0
+-- 020:0a1111110a1111110a1111110a1111110a1111110a1111110a1111110a111111
+-- 021:1111111111111111111111111111111111111111111111111111111111111111
+-- 022:1111111011111110111111101111111011111110111111101111111011111110
+-- 023:00000000bbbbbbbb1abbbaaa1abbbaaa1ab0baaa1abbbaaa1111111100000000
+-- 024:00000000bbbbb111aa111010aa111010aa101010aa1110101111111100000000
+-- 025:0a1111110a1111110a1111110a1111110a1b11110a1111110a11111100000000
+-- 026:1111111111111111111111111111111111111111111111111111111100000000
+-- 027:111111101111111011111110111111101111b110111111101111111000000000
+-- 028:000000000aaaaaaa0a1111110a1b11110a1111110a11111b0a1111b00a111b00
+-- 029:00000000aaaaaaaa1111bbbb11bbb000bb0000aab0000aaa000000aa0000000a
+-- 030:00000000aaaaaaaabbbb1111000bbb11aa0000bbaaaa000baaaa0000aaaa0000
+-- 031:00000000aaaaaaa0111111101111b11011111110b11111100b11111000b11110
+-- 032:0a11bb000a11b0aa0a1b00aa0a1b0aaa0abb0aaa0ab00aaa0ab0aaaa0ab0a000
+-- 033:0000000aa0000000aaa00000aaaaa000aaaaaa00aaaaaabb00000bbb00000bbb
+-- 034:aaaa0000aaaa0000aaaa0000aaa000000aa0000abb00000abbb00aaabbbaaaaa
+-- 035:00bb11100a0b11100a00b110aaa0b110aaa0bb10aaa00b10aaaa0b10aaaa0b10
+-- 036:0ab000000ab000000ab000000abb00000a1b00000a1b000a0a11b00a0a11bb0a
+-- 037:00000bbb000aabbb0aaaaabb0aaaa00aaaaaa000aaaa0000aaaa0000aaaa0000
+-- 038:bbbaaaaabbbaaaaabb000000aa000000aaa00000aaaaa000aaaaaaa00aaaaaaa
+-- 039:aaa00b1000000b1000000b100000bb100000b1100000b110000b1110a0bb1110
+-- 040:000000000abbbbbb0a1111110a1111110a1100000a1104440a1103330a110000
+-- 041:00000000bbbbbbbb111111111111111100000011000000113330001100000011
+-- 042:00000000bbbbbbb0111111101111111017191110111111101111111013171110
+-- 043:ccccccccc0bbbbbbc0000000c0bbbbbbc000aaaac0aaaaaac0000000ffffffff
+-- 044:ccccccccbbbbbbbb00000000bbbbbbbbaaaa0000aaaaaaaa00000000ffffffff
+-- 045:cccccccabbbbbb0a0000000abbbbbb0a0000aa0aaaaaaa0a0000000affffffff
+-- 046:0a111b000a1111b00a11111b0a1111110a1b11110a1111110a11111100000000
+-- 047:aaaa00000aaa0000b00a0000bb00000011bbb0001111bbbb1111111100000000
+-- 048:0aaaaaaa00aaaaa0000aa00b000000bb000bbb11bbbb11111111111100000000
+-- 049:00b111100b111110b1111110111111101111b110111111101111111000000000
+-- 050:0a1102220a1100000a1100000a1111110a1111110a111111000000000aaaaaaa
+-- 051:22222011000000110000001111111111111111111111111100000000aaaaaaaa
+-- 052:1111111011111110aaaaa11011111110111111101111111000000000aaaaaaa0
+-- 053:0111111101111111011111110111111101111111011111110111111101111111
+-- 054:1110a1111110a1111110a1111110a1111110a1111110a1111110a1111110a111
+-- 055:cccccccccccccccccbbbbbbbc0000000c0a0b0a0c0a0b0a0c0000000aaaaaaaa
+-- 056:ccccccccccccccccbbbbbbbb00000000b0a0b0a0b0a0b0a000000000aaaaaaaa
+-- 057:cccccccacccccccabbbbbbba0000000ab0a0b0aab0a0b0aa0000000aaaaaaaaa
+-- 058:ccccccccc0bbbbbbc0000000c0bbbbbbc0aa0000c0aaaaaac0000000ffffffff
+-- 059:aaaa0b0aaaaa0b0aaaaa0b0aaaaa0b0aaaaa0b0a1111110aaaaa0b0a0000000a
+-- 060:bbbbbb0abbbbbb0a0000000aaaaa0b0aaaaa0b0aaaaa0b0aaaaa0b0aaaaa0b0a
+-- 061:cb0a0baacb0a0baacb0a0baacb0a0baacb0a0baacb011111cb0a0baacb000000
+-- 062:cb0bbbbbcb0bbbbbcb000000cb0a0baacb0a0baacb0a0baacb0a0baacb0a0baa
+-- 063:ccccccccbbbbbbbb00000000bbbbbbbb0000aaaaaaaaaaaa00000000ffffffff
+-- 064:cccccccabbbbbb0a0000000abbbbbb0aaaaa000aaaaaaa0a0000000affffffff
+-- 065:cb0baaa0cb0baaa0cb0baaa0cb0baaa0cb0aaaaacb000000cb0bbbbbcb0aaaaa
+-- 066:aaaa0baaaaaa0baaaaaa0baaaaaa0baaaaaaaaaa00000000bbbbbbbbaaaaaaaa
+-- 067:aa0baaa0aa0baaa0aa0baaa0aa0baaa0aaaaaaaa00000000bbbbbbbbaaaaaaaa
+-- 068:0eeeeeee0ddddddd000000001119555511199999111111111111111111111111
+-- 069:eeeeeee0ddddddd0000000005555911099999110111111101111111011111110
+-- 070:0eeeeeee0ddddddd00000000aaa9555511199999111111110000000000000000
+-- 071:eeeeeee0ddddddd00000000055559aaa99999111111111110000000000000000
+-- 072:fb1ffff1fb1ffff1fb1fff1ffb1ff1fffb1ff1fffb1f1ffffb1f1ffffb11ffff
+-- 073:affffa1faffffa1ffafffa1fffaffa1fffaffa1ffffafa1ffffafa1fffffaa1f
+-- 074:faaaaaaafb1faffffb1faffffb1ffafffb1ffafffb1fffaffb1ffffafb1ffffb
+-- 075:aaaaaaaffff1fa1ffff1fa1fff1ffa1fff1ffa1ff1fffa1f1ffffa1fbffffa1f
+-- 076:bbbbbb0abbbbbb0a0000000aaa0baa0aaa0baa0aaa0baa0aaa0baa0aaa0baa0a
+-- 077:aa0baa0aaa0baa0aaa0baa0aaa0baa0aaa0baa0a1111110aaa0baa0a0000000a
+-- 079:011a1111011a1111011a1111011a1111011a1111011a1111011a1111011a1111
+-- 080:1110101011101010111010101110101011101010111010101110101011101010
+-- 081:0000111100000000001111110000000000001000000010000000100000001000
+-- 082:1111111100000000111111110000000000000000000000000000000000000000
+-- 083:1111000000000000111111000000000000010000000100000001000000010000
+-- 084:0000100000001000000010000000100000001000000010000000100000001000
+-- 085:0000aaaa00001111000011110000111100001111000011110000111100001111
+-- 086:aaaa000011110000111100001111000011110000111100001111000011110000
+-- 087:0001000000010000000100000001000000010000000100000001000000010000
+-- 088:0000100000001000000010000000100000000000000000000000000000000000
+-- 089:0001000000010000000100000001000000000000000000000000000000000000
+-- 090:00000000aaaaaaaa11aaa11111aaa11111a0a11111aaa1111111111100000000
+-- 091:00000000aaaaa111111110101111101011101010111110101111111100000000
+-- </TILES4>
+
+-- <SPRITES4>
 -- 000:ffffff00ffff0034fff02334fff02334fff02330fff02307fff02230ffff0223
 -- 001:000fffff45500fff445550ff444440ff000000ff88995f0f000000ff33440fff
 -- 002:fff00022ff034402f0344550f0334430f0233320ff022200fff00002ffff0303
@@ -1342,133 +2867,65 @@ function TIC() step() draw() sndtick() end
 -- 182:ee00dd00dddddd00ddddd00000dd0000ddddddddddd0ddd0ddd0ddd0000f000f
 -- 183:0ee00ddd0dddddd000ddddd0000dd00dddddddddddd0ddd0ddd0d000000f0fff
 -- 184:ddd0ffffdd0fffffdd0fffffdd0fffffd0ffffff0fffffffffffffffffffffff
--- </SPRITES>
+-- </SPRITES4>
 
--- <MAP>
--- 000:102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 001:201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 002:304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040102010201020102010201020102010201020102010201020102010201020102010201020102010201020304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 003:000000506000708070807080708090a00000000000000000000000000050b0c000000000d0c0000000000000000000000000000000000000d0c0708070805060708090a0000000000000000000000000d0c0000000000000506000000000d0c0000000000000000000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020f000000000d0c000000000000000000000d0c0708070807080506070800000d0c000000000000000000000d0c000005060000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 004:010101010101010101010101110101010101010101010101110101010101010101010101010101011101010101010101010101011101010101010101010101010101010101010101010101011101010101010101010101010101010101010101110101010101010101010101212010201020102010201020102010201020102010201020102010201020102010201020102010201031010101010101010101010101010101010101010111010101010101010101010101010101010101011101010101010101010100000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 005:000000415100708070807080708070800000000000000000000000000041510000000000000000000000000000000000000000000000000000007080708041517080708000000000000000000000000000000000000000004151000000000000000000000000000000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000000000000000708070807080415170800000000000000000000000000000000000004151000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 006:000000506000807080708070807080700000000000000000000000000050600000000000000000000000000000000000000000000000000000008070807050608070807000000000000000000000000000000000000000005060000000000000000000000000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102010201031000000000000000000000000000000000000807080708070506080700000000000000000000000000000000000005060000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 007:000000506000708070807061718170800000000000000000000000000050600000000000000000000000000000000000000000000000000000007080708050607080708000000000000000000000000000000000000000005060000000000000000000000000000000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000000000000000708061718180506070800000000000000000000000000000000000005060000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 008:000000506000807091a180b1c1d1807000000000000000000000000000506000000000000000000000000000000000000000000000000000000080708070506091a180700000e1f10212000000000000000000000000000050600000000000000000000000000000000000002120102010201020102010201020102010201020102010201020102010201020102010201020102010310000000000000000000000000000000000008070b1c1d1a1506080700000000000000000000000000000000000005060000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 009:000000506000708022327042526270800000000000000000000000000050600000000000000000000000000000000000000000000000000000007080708050602232708000000000000000000000000000000000000000005060000000000000000000000000000000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000000000000000708042526232506070800000000000000000000000000000000000728292a20000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 010:0000005060008070807080b2c2d28070000000000000000000000000005060000000000000000000e2f2f2f2f20300000000000000000000000080708070506080708070000000000000000000000000000000000000000050600000000000000000000000000000000000002120102010201020102010201020102010201020102010201020102010201020102010201020102010310000000000000000000000000000000000008070b2c2d270506080700000000000000000000000000000000000132333430000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 011:00000050600070807080708070807080000053637300000000000000005060000000000000000000e010201020f0000000000000000000000000708070805060e1f1021200000000000000000000000000000000000000005060000053637300000000000000000000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020f00000000000000000000000000000000000007080708070805060708000000000e1f1830000005363730000000093a3b3c30000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 012:000000415100807080708070807080700000d3e3f300e20300000000004151000000e2f2f2f2f2f210201020103100000000e2f2f2f2f2f2f2f2f2f20370415180708070000000000000000000000000000000000000000041510000d3e3f30000000000000000000000000021201020102010201020102010201020102010201020102010201020102010201020102010201020103100000000000000000000000000000000000080708070807041518070e1f18300000000000000d3e3f30000000093a3b3c30000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 013:00000050600070807080708070807080000004142400e0f000000000005060000000e010201020102010201020f000000000e0102010201020102010318050607080708000000000000000000000000000000000000000005060000004142400000000000000000000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000000000000000708070807080506070800000000000000000000004142400000000933444c30000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 014:f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f21020f2f2f2f2f2f2f2f2f2f2102010201020102010201031000000002120102010201020102010f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f20300000000e2f2f2f2f2f2f2f2f2f2f2030000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102010201031000000000000000000000000e2f2f2f2f2f2f2f2f2f2f2f2f20300000000000000000000e2f2f2f2f2f2f2f2f2f2f2f2f2f200000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 015:201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f000000000e01020102010201020102010201020102010201020102010201020102010201020f000000000e010201020102010201020f00000000000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000e0102010201020102010201020f000000000000000000000e01020102010201020102010201000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 016:102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010310000000021201020102010201020102010201020102010201020102010201020102010201031000000002120102010201020102010310000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102010201031000000000000e1f102f18300212010201020102010201020103100000000000000000000212010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 017:201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f000000000e01020102010201020102010201020102010201020102010201020102010201020f000000000e010201020102010201020f0e1f1830000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000e0102010201020102010201020f000000000000000000000e01020102010201020102010201000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 018:1020102010201020102010201020102010201020102010201020102010201020102010201020102010201020103100000000212010201020102010201020102010201020102010201020102010201020102010310000000021201020102010201020103100000000000000002120102010201020102010201020102010201020102010201020102010201020102010201020102010310000000000000000000000002120102010201020102010201020f2f2f2f2f2f2f2f2f2f2102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 019:201020102010201020102010201020102010201020102010201020102010201020102010201020102010403040540000000064304030403040304030403040304030403040304030403040304030403040304054000000006430403040304030403040540000000000000000643040304030403040304030403040304030403040304030403040304030401020102010201020102054007402f18300000000000000e01020102010201020102010201020102010201020102010201020102010201020102010201000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 020:1020102010201020102010201020102010201020102010201020102010201020102010201020102010310000000000000000000000000000d0c0708070805060708090a0000000000000000000000000d0c0000000000000506000000000d0c000000000000000000000000000000000d0c000000000708070805060708090a0000000000000d0c0506000e01020102010201020f000000000000000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 021:2010201020102010201020102010201020102010201020102010201020102010201020102010201020f0010101010101010101011101010101010101010101010101010101010101010101011101010101010101010101010101010101010101110101010101010101010101010101011101010101010101010101010101010101010101010101010101012120102010201020103101010101010101010101010101e01020102010201020102010201020102010201020102010201020102010201020102010201000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 022:10201020102010201020102010201020102010201020102010201020102010201020102010201020103100000000000000000000000000000000708070804151708070800000000000000000000000000000000000000000415100000000000000000000000000000000000000000000000000000000708070804151708070800000000000000000415100e01020102010201020f000000000000000e1f102120000212010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 023:2010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000000000008070807050608070807000000000000000000000000000000000000000005060000000000000000000000000000000000000000000000000000000008070807050608070807000000000000000005060002120102010201020103100000000000000000000000000e01020102010201020102010201020102010201020102010201020102010201020102010201000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 024:1020102010201020102010201020102010201020102010201020102010201020102010201020102010310000000000000000000000000000000070807080506070807080000000000000000000000000000000000000000050600000000000000000000000000000e1f10212000000000000000000007080708050606171818000000000000000005060006430403040304030405400000000000000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 025:2010201020102010201020102010201020102010201020102010201020102010201020102010201020f00000000000000000000000000000000080708070506091a180700000000000000000000000000000000000000000506000000000000000000000000000000000000000000000000000000000807091a15060b1c1d17000000000000000005060000000000000000000000000007402f18300000000000000e01020102010201020102010201020102010201020102010201020102010201020102010201000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 026:102010201020102010201020102010201020102010201020102010201020102010201020102010201031000000000000000000000000000000007080708050602232708000000000000000000000000000000000000000005060000000000000000000000000000000000000000000000000000000007080223250604252628000000000000000005060000000000000000000000000000000000000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 027:2010201020102010201020102010201020102010201020102010201020102010201020102010201020f000000000000000000000000000000000807080705060807080700000000000000000000000000000000000000000506000000000000000000000000000000000000000000000000000000000807080705060b2c2d27000000000000000005060000000000000000000000000000000000000000000000000e01020102010201020102010201020102010201020102010201020102010201020102010201000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 028:102010201020102010201020102010201020102010201020102010201020102010201020102010201031000000000000000000000000000000007080708050607080e2f2f203000000000000000000000000000000000000506000005363730000000000000000000000000000005363730000000000708070805060708070800000000000000000506000000000000000000000000000000000007402f183000000212010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 029:2010201020102010201020102010201020102010201020102010201020102010201020102010201020f0000000000000000000000000e2f2f2038070807041518070e01020f00000000000000000e2f2f20300000000000041510000d3e3f30000000000e2030000000000000000d3e3f300000000008070807041518070807000000000000000004151000000000000000000000000000000000000000000000000e01020102010201020102010201020102010201020102010201020102010201020102010201000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 030:102010201020102010201020102010201020102010201020102010201020102010201020102010201031000000000000000000000000212010317080708050607080212010310000000000000000212010310000000000005060000004142400000000002131000000000000000004142400000000007080708050607080708000000000000000005060000000000000000000000000000000000000000000000000212010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 031:201020102010201020102010201020102010201020102010201020102010201020102010201020102010f2f2f2f2f2f2f2f2f2f2f2f220102010f2f2f2f2f2f2f2f220102010f2f2f2f2f2f2f2f220102010f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f22010f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f20300000000e2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2201020102010201020102010201020102010201020102010201020102010201020102010201000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 032:1020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020f000000000e010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 033:201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201031000000002120102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 034:d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e50000000000000000000000000000000000000000
--- 035:f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f5060000000000000000000000000000000000000000
--- 036:d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e516261626162616261626162616261626162616261626162616261626162616261626162616261626162616261626162616261626162616261626162616261626162616261626162616261626162616261626162616261626162616261626162616e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e50000000000000000000000000000000000000000
--- 037:f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f536465666464656000000000000768600000000000000000000d0c00000000000000000000000007686d0c050600000000000000000664696a666464656664646560000000076860000d0c00000000000000000d0c076860000664646566646465666b6f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f5060000000000000000000000000000000000000000
--- 038:d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5c601010101110101010101010101010101010101010101010101010101010101010101010101010101010101010101110101010101010101010101010101010101010101010101010101010101010101011101010101010101010101010101010101d6d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e50000000000000000000000000000000000000000
--- 039:f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f536e624f6e6e62400000000000076860000000000000000000000000000000000000000000000007686000050600000000000000000f6e6e624f6e6e624f6e6e624000000007686000000000000000000000000000076860000f6e6e624f6e6e624f6b6f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f5060000000000000000000000000000000000000000
--- 040:d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5c607172707071700000000000037470000000000000000000000000000000000000000000000003747000050600000000000000000270707172707071727070717000000003747000000000000000000000000000037470000270707172707071727d6d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e50000000000000000000000000000000000000000
--- 041:f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f53646566646465600000000000076860000000000000000000000000000000000000000000000007686000041510000000000000000665767778746465666464656000000007686000000000000000000000000000076860000664646566646465666b6f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f5060000000000000000000000000000000000000000
--- 042:d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5c6e624f6e6e624000000000000374700000000000000000000000000000000000000000000000037470000506000000000000097a7b7c7d7e7f7e6e624f6e6e62400000000374797a708180000000000000000000037470000f6e6e624f6e6e624f6d6d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e50000000000000000000000000000000000000000
--- 043:f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f536e624f6e6e624000000000000768600000000000000000000000000000000000000000000000076860000506000000000000028384858687888e6e624f6e6e624000000007686283848580000000000000000000076860000f6e6e624f6e6e624f6b6f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f5060000000000000000000000000000000000000000
--- 044:d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5c6071727070717000000000000374700000000000000000000000000000000000000000000000037470000506000000000000098a8b8c8d8e8f80707172707071700000000374798a8b8c80000000000000000000037470000270707172707071727d6d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e50000000000000000000000000000000000000000
--- 045:f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f53646566646465600000000000076860000000000000000536373000000000000000000000000007686000050600000000000000919293946566646465666464656000000007686091929390000000000000000000076860000664646566646465666b6f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f5060000000000000000000000000000000000000000
--- 046:d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5c6e624f6e6e62400000000000037470000000000000000d3e3f30000000000000000000000000037470000506000000000000049596979e624f6e6e624f6e6e624000000003747495969790000000000000000000037470000f6e6e624f6e6e624f6d6d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e50000000000000000000000000000000000000000
--- 047:f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f536e624f6e6e62400000000e1f102f183000000000000000414240000000000000000000000000076860000506000000000000009899939e624f6e6e624f6e6e624000000007686098999390000000000000000000076860000f6e6e624f6e6e624f6b6f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f5060000000000000000000000000000000000000000
--- 048:d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5c607172707071700000000000037470000000000e2f2f2f2f2f2f2a9a9a9a9a9a9a9a9a9a9a9f2f2f2f2f2f2f2f20300000000e2f2f2f2f2f2f20307172774021200e2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f203470000270707172707071727d6d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e50000000000000000000000000000000000000000
--- 049:f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f53600000000000000000000000076860000000000b6f506f506f506f506f506f506f506f506f506f506f506f506f53600000000b906f506f506f53600000000000000b6f506f506f506f506f506f506f506f506f506c9860000000000000000000000b6f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f5060000000000000000000000000000000000000000
--- 050:d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5c60000e1f102f183000000000037470000000000d6d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5c600000000d9e5d5e5d5e5d5c6e1f18300000000d6d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5e9470000000000000000000000d6d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e50000000000000000000000000000000000000000
--- 051:f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f53600000000000000000000000000000000000000b6f506f506f506f506f506f506f506f506f506f506f506f506f53600000000b906f506f506f53600000000000000b6f506f506f506f506f506f506f506f506f506c900e1f1021200000000000000b6f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f5060000000000000000000000000000000000000000
--- 052:d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5c600000000000000000000000000000000000000d6d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5c600000000d9e5d5e5d5e5d5c600000000000000d6d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5e9000000000000000000000000d6d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e50000000000000000000000000000000000000000
--- 053:f90af90af90af90af90af90af90af90af90af90af90af90af90af90af90af90af90af90af90af90af90af90af90af90af90af90af90af90af90af90af90af90af91a0000000000000000007402f102120000000000b6f506f506f506f506f506f506f506f90af90af90af90af90af91a000000002a0af90af90af91a00000000e1f1833af506f506f506f506f506f506f506f506f506c90000000000000000000000003af90af90af90af90af90af90af90af90af90af90af90af90af90af506f506f506f506f506f506f50af90af90af90af90af90af90af90af90a0000000000000000000000000000000000000000
--- 054:000066464656664646564a5a4656000000000000768600005060000000000000d0c000007686000000000000000000d0c00000000000000076860000664696a6664646566646465600000000000076860000000000d6d5e5d5e5d5e5d5e5d5e5d5e5d5c6000000007686d0c050600000000000000000664696a666464656664646560000d9e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5e986000066464656e1f1021266464656d0c00000000050600000d0c00000000000007686d0c00000d9e5d5e5d5e5d5e5d5e5d5e5e900664696a66646465666464656d0c000000000000000000000000000000000000000000000
--- 055:01010101010101010101010101010101010101010101010101010101010111010101010101010101010101010101010111010101010101010101010101010101010101010101110101010101010101010101010101b6f506f506f506f506f506f506f5360101010101010101010101011101010101010101010101010101010101010101b906f506f506f506f506f506f506f506f506c9010101010101010101010101010101010101010101010101010101010101010101010101010101b906f506f506f506f506f506c901010111010101010101010101010101010000000000000000000000000000000000000000
--- 056:0000f6e6e624f6e6e624f6e6e62400000000000076860000506000000000000000000000768600000000000000000000000000000000000076860000f6e6e624f6e6e624e1f102f183000000000076860000000000d6d5e5d5e5d5e5d5e5d5e5d5e5d5c6000000007686000050600000000000000000f6e6e624f6e6e1f183e6e6240000d9e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5e9860000f6e6e624f6e6e624f6e6e624000000000000506000000000000000000000768600000000d9e5d5e5d5e5d5e5d5e5d5e5e900f6e6e624f6e6e624f6e6e624000000000000000000000000000000000000000000000000
--- 057:00002707071727070717270707170000000000003747000050600000000000000000000037470000000000000000000000000000000000003747000027070717270707172707071700000000000037470000000000b6f506f506f506f506f506f506f5360000000037470000506000000000000000002707071727070717270707170000b906f506f506f506f506f506f506f506f506c9470000270707172707071727070717000000000000506000000000000000000000374700000000b906f506f506f506f506f506c900270707172707071727070717000000000000000000000000000000000000000000000000
--- 058:00006657677787464656664646560000000000007686000041510000000000000000000076860000000000000000000000000000000000007686000066464656664646566646465600000000000076860000000000d6d5e5d5e5d5e5d5e5d5e5d5e5d5c60000000076860000415100000000000000006657677787464656664646560000d9e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5e986e1f10212465666464656664646560000000000004151000000000000000000007686000000006a26162616261626162616267a00665767778746465666464656000000000000000000000000000000000000000000000000
--- 059:0000f68ad7e7f7e6e624f6e69aaa08180000000037470000506000000000000000000000374700000000000000000000000000000000000037470000f6e6e624f6e6e624f6e6e6240000007402f102120000000000b6f506f506f506f506f506f506f5360000000037470000506000000000000097a7b7c7d7e7f7e6e624f6e6e1f18300b906f506f506f506f506f506f506f506f506c9470000f6e6e624f6e6e624f6e6e6240000000000005060000000000000000000003747000000000000000000000000000050600000f68ad7e7bacadaeaf6e6e624000000000000000000000000000000000000000000000000
--- 060:0000f6fa687888e6e624f6e6283848580000000076860000506000000000000000000000768600000000000000000000000000000000000076860000f6e6e624f6e6e624f6e6e62400000000000076860000000000d6d5e5d5e5d5e5d5e5d5e5d5e5d5c60000000076860000506000000000000028384858687888e6e624f6e6e6240000d9e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5e9860000f6e6e624f6e6e624f6e6e6240000000000005060000000000000000000007686000000000000000000000000000050600000f6fa687828384858f6728292a20000000000000000000000000000000000000000000000
--- 061:0000270bd8e8f8070717270798a8b8c8000000003747000050600000000000000000000037470000000000000000000000000000000000003747000027070717270707172707071700000000000037470000000000b6f506f506f506f506f506f506f5360000000037470000506000000000000098a8b8c8d8e8f8070717270707170000b906f506f506f506f506f506f506f506f506c947000027070717e1f102122707071700000000000050600000e1f10212000000003747000000000000000000000000000050600000270bd8e898a8b8c827132333430000000000000000000000000000000000000000000000
--- 062:0000664646566646536373460919293900000000768600005060000000000000000000007686000000000000000000000000000000000000768600005363735666464656e1f102f183000000000076860000000000d6d5e5d5e5d5e5d5e5d5e5d5e5d5c6000000007686000050600000000000000919293946566646e1f1834646560000d9e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5e9860000664646566646465666465363730000000000506000000000000000000000768600000000000000000000000000005060000066464656091929396693a3b3c30000000000000000000000000000000000000000000000
--- 063:0000f6e6e624f6e6d3e3f3e6495969790000000037470000506000000000000000000000374700000000000000000000000000000000000037470000d3e3f324f6e6e624f6e6e62400000000000037470000000000b6f506f506f506f506f506f506f5360000000037470000506000000000000049596979e624f6e6e624f6e6e6240000b906f506f506f506f506f506f506f506f506c9470000f6e6e624f6e6e624f6e6d3e3f3000000e1f102120000000000000000e1f18347000000000000000000000000000050600000f6e6e62449596979f693a3b3c30000000000000000000000000000000000000000000000
--- 064:0000f6e6e624f6e6041424e609899939000000007686000050600000000000000000000076860000000000000000000000000000000000007686000004142424f6e6e624f6e6e62400000000000076860000000000d6d5e5d5e5d5e5d5e5d5e5d5e5d5c60000000076860000506000000000000009899939e624f6e6e624f6e6e6240000d9e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5e9860000f6e6e624f6e6e624f6e604142400000000005060000000000000000000007686000000000000000000000000000050600000f6e6e62409899939f6933444c30000000000000000000000000000000000000000000000
--- 065:f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2a9a9a9a9a9a9a9a9a9a9a9f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f20300003747e2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f206f506f506f506f506f506f506f506f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f506f506f506f506f506f506f506f506f506f5f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f203000000005060000000000000000000003747e2f2f2f2f2f2a9a9a9a9a9a9a9a9f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f20000000000000000000000000000000000000000
--- 066:d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5c600007686d9e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5c6000000005060000000000000000000007686d9e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e5d5e50000000000000000000000000000000000000000
--- 067:f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f53600003747b906f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f536000000005060000000000000000000003747b906f506f506f506f506f506f506f506f506f506f506f506f506f506f506f506f5060000000000000000000000000000000000000000
--- 068:6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 069:8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 070:adbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdadbdad7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 071:00000000664646564a5a46560000506000000000000000000000d0c0000000000000664646564a5a4656000050600000000000000000000000000000d0c066464656664646560000000050cd8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 072:010101010101010101011101010101010101010101010101110101010101010101010101010101010101010101010101010101011101010101010101010101010101010101011101010101dd6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 073:00000000f6e6e624f6e6e62400004151000000000000000000000000000000000000f6e6e624f6e6e6240000415100000000000000000000000000000000f6e6e624f6e6e6240000000041cd8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 074:000000002707071727070717000050600000000000000000000000000000000000002707071727070717000050600000000000000000000000000000000027070717270707170000000050dd6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 075:000000006657677787464656000050600000000000000000000000000000000000006646465666464656000050600000000000000000000000000000000066464656664646560000000050cd8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 076:00000000f68ad7e7f7e6e62400005060000000000000000000000000000000000000f6e6e624f6e6e6240000506000000000000000000000000000000000f6e6e624f6e6e6240000000050dd6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 077:00000000f6fa687888e6e62400005060000000000000000000000000000000000000f6e6e6536373e6240000506000000074021200000000000000000000f6e6e624f6e6e6240000000050cd8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 078:00000000270bd8e8f807071700004151000000000000000000000000000000000000270707d3e3f30717000041510000000000000000000000000000000027070717270707170000000041dd6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 079:000000006646465666464656000050600000000000000000000000000000000000006646460414244656000050740212000000000074021200000000000066464656664646560000000050cd8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 080:00000000f6e6e624f6e6e62400005060000000000000000000000000000000000000f6e2f2f2f2f2f2f20300506000000000000000000000000000000000f6e6e624f6e6e6240000000050dd6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 081:00000000f6e6e624f6e6e62400005060e11200000000000000000000000000000000f6cd8d9d8d9d8d9ded00506000000000000000000000000000000000f6e6e624f6e6e6240000000050cd8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 082:f2f2f2f2f2f2f2f2f2f2f2f2f2f2036000000000e2f2f2f2f2f2f2f2f2f20300000027dd6d7d6d7d6d7dfd0050600000000000000000000000e2f2f2f2f2f2f20317270707170000000050dd6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 083:8d9d8d9d8d9d8d9d8d9d8d9d8d9ded60000000000e9d8d9d8d9d8d9d8d9ded00000000cd8d9d8d9d8d9ded0050600000000000000000000000cd8d9d8d9d8d9ded00000000000000000050cd8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 084:6d7d6d7d6d7d6d7d6d7d6d7d6d7dfd60000000001e7d6d7d6d7d6d7d6d7dfd00000000dd6d7d6d7d6d7dfd0050600000000000000000000000dd6d7d6d7d6d7dfd00000000000000000050dd6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 085:8d9d8d9d8d9d8d9d8d9d8d9d8d9ded60000000000e9d8d9d8d9d8d9d8d9ded00000000cd8d9d8d9d8d9ded0050600000000000000000000000cd8d9d8d9d8d9ded7402f183000000000050cd8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 086:6d7d6d7d6d7d6d7d6d7d6d7d6d7d6df2f2f2f2f26d7d6d7d6d7d6d7d6d7d6df2f2f2f27d6d7d6d7d6d7d6df2f2f2f2f2f2f2f2f2f2f2f2f2f27d6d7d6d7d6d7dfd00000000000000000050dd6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 087:8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9ded000000000000000000502e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e3e4e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 088:6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7dfd5666464656007402f183600000d0c00000000000000000664646564a5a465600000000506000000000000000000000000000005060664696a6664646560000d0c000000000000066464656664696a6000000005060010101010101010101015e6e010101010101010101015e6e010101010101010100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 089:8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9ded01010101011101010101010101010101010101110101010101010101010101010111010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101015060000000003747000000000000000000003747000000000000000000374700506000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 090:6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7dfd24f6e6e624000000004151000000000000000000000000f6e6e624f6e6e62400000000415100000000000000000000000000004151f6e6e624f6e6e62400000000000000000000f6e6e624f6e6e624000000004151000000007686000000000000000000007686000000000000000000768600415100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 091:8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9ded17270707170000000050600000000000000000000000002707071727070717000000005060000000000000000000000000000050602707071727070717000000000000000000002707071727070717000000005060000000003747000000000000000000003747000000000000000000374700506000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 092:6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7dfd7402f183560000000050600000000000000000000000006657677787464656000000005060000000000000000000000000000050606646465666464656000000000000000000006657677787464656000000005060000000007686000000000000000000007686000000000000000000768600506000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 093:8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9ded24f6e6e624000000005060000000000000000000000000f68ad7e7f7e6e62400000000506000000000000000000000000000005060f6e6e624f6e6e62400000000000000000000f68ad7e7f7e6e624000000005060000000003747000000000000000000003747000000000000000000374700506000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 094:6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7dfd24f6e6e624000000005060000000000000000000000000f6fa687888e6e62400000000506000000000000000000000000000005060f6e6e624f6e6e62400000000000000000000f6fa687888e6e624000000005060000000007686000000000000000000007686000000000000000000768600506000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 095:8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9ded1727070717007402f18351000000000000000000000000270bd8e8f807071700000000415100000000000000000074021200004151270707172707071700000000e2f2f2f20300270bd8e8f80707170000000041510000007402f1830000000000000000003747000000000000000000374700415100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 096:6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7dfd56664646560000000050600000536373000000000000006646465666464656000000005060000000000000000000000000000050606646536373464656000000001e7d6d7dfd006646465666464656000000005060000000007686000000000000000000007686000000000000000000768600506000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 097:8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9ded24f6e6e6240000000050600000d3e3f300000000000000f6e6e624f6e6e62400000000506000000000e1f102120000000000748360f6e6d3e3f3e6e624e2f2f2f28d9d8d9d8df2f2f20324f6e6e624000000005060000000003747000000000000000000003747000000000000000000374700506000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 098:6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7dfd24f6e6e624000000005060000004142400000000000000f6e6e624f6e6e62400000000506000000000000000000000000000005060f6e6041424e6e6241e7d6d7d6d7d6d7d6d7d6d7dfd24f6e6e624000000005060000000007686000000000000000000007686000000000000000000768600506000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 099:8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8df2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2030000000000000000000000005060e2f2f2f2f2f2f2f28d9d8d9d8d9d8d9d8d9d8d9d8df2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 100:6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7e00000000000000000000000050601e7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d6d7d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 101:8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d8e00000000000000000000000050600e9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d8d9d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 102:8484848494a484848484848484848484848484848484848494a494a4848484848484848484848484848484848494a484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848494a484848484848484848484848484848484848484848494a4848484848484848484848494a494a48484848484848484848484848484848494a494a48484848484848484848484848484848494a494a48484848484848484000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 103:8484848494a484848484848484848484848484848484848494a494a4848484848484848484848484848484848494a4848484848484848484848484841b2b848484848484848484841b2b848484848484848484841b2b84848484848494a484841b2b848484848484848484841b2b848484848494a4848484848484848484848494a494a48484848484848484848484848484848494a494a48484848484848484848484848484848494a494a48484848484848484000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 104:8484848494a484848484848484848484848484848484848494a494a4848484848484848484848484848484848494a4848484848484848484848484843b4b848484848484848484843b4b848484848484848484843b4b84848484848494a484843b4b848484848484848484843b4b848484848494a48484849eaeaebe9eaeaebe94a494a49eaeaebe9eaeaebe9eaeaebe9eaeaebe94a494a49eaeaebe9eaeaebe9eaeaebe9eaeaebe94a494a49eaeaebe9eaeaebe000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 105:b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4cedeeefecedeeefe94a494a4cedeeefecedeeefecedeeefecedeeefe94a494a4cedeeefecedeeefecedeeefecedeeefe94a494a4cedeeefecedeeefe000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 106:c4c4c4c494a4c4c4c4c4c4c4c4c4d4e4c4c4c4c4c4c4c4c494a494a4c4c4c4c4c4c4d4e4c4c4c4c4c4c4c4c4d494a4c4c4c4c4c4c4c4d4e4c4c4c4c43b4b848484848484848484843b4b848484848484848484843b4b84848484848494a484843b4b848484848484848484843b4b848484848494a48484840f84841f0f84841f94a494a40f84841f0f84841f0f84841f0f84841f94a494a40f84841f0f84841f0f84841f0f84841f94a494a40f84841f0f84841f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 107:c4c4f40594a41525c4c4c4c4f40535451525c4c4c4c4f40594a494a4c4c4c4c4f40535451525c4c4c4c4f4053594a425c4c4c4c4f40535451525c4c41b2b848484848484848484841b2b848484848484848484841b2b84848484848494a484841b2b848484848484848484841b2b848484848494a48484849eaeaebe9eaeaebe94a494a49eaeaebe9eaeaebe9eaeaebe9eaeaebe94a494a49eaeaebe9eaeaebe9eaeaebe9eaeaebe94a494a49eaeaebe9eaeaebe000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 108:c4c4558494a48465c4c4c4c4558484848465c4c4c4c4558494a494a4c4c4c4c4558484848465c4c4c4c455848494a465c4c4c4c4558484848465c4c45b6b7b7b7b7b7b7b7b7b7b7b5b6b7b7b7b7b7b7b7b7b7b7b5b6b7b7b7b7b7b7b94a47b7b5b6b7b7b7b7b7b7b7b7b7b7b5b6b7b7b7b7b7b94a47b7b7bcedeeefecedeeefea5b5a5b5cedeeefecedeeefecedeeefecedeeefea5b5a5b5cedeeefecedeeefecedeeefecedeeefea5b5a5b5cedeeefecedeeefe000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 109:c475848494a4848485c4c47584848484848485c4c475848494a494a485c4c47584848484848485c4c47584848494a48485c4c47584848484848485c41b2b848484848484848484841b2b848484848484848484841b2b84848484848494a484841b2b848484848484848484841b2b848484848494a48484840f84841f0f84841f94a494a40f84841f0f84841f0f84841f0f84841f94a494a40f84841f0f84841f0f84841f0f84841f94a494a40f84841f0f84841f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 110:c4958484a5b58484c5c4c495848484848484c5c4c495848494a494a4c5c4c495848484848484c5c4c49584848494a484c5c4c495848484848484c5c43b4b848484848484848484843b4b848484848484848484843b4b84848484848494a484843b4b848484848484848484843b4b848484848494a48484849eaeaebe9eaeaebe94a494a49eaeaebe9eaeaebe9eaeaebe9eaeaebe94a494a49eaeaebe9eaeaebe9eaeaebe9eaeaebe94a494a49eaeaebe9eaeaebe000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 111:c495848494a48484c5c4c495848484848484c5c4c495848494a494a4c5c4c495848484848484c5c4c49584848494a484c5c4c495848484848484c5c41b2b848484848484848484841b2b84848b9babbb848484841b2b84848484848494a484841b2b8b9babbb8484848484841b2b8484848484a5b5848484cedeeefecedeeefe94a494a4cedeeefecedeeefecedeeefecedeeefe94a494a4cedeeefecedeeefecedeeefecedeeefe94a494a4cedeeefecedeeefe000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 112:c495848494a48484c5c4c495848484848484c5c4c495848494a494a4c5c4c495848484848484c5c4c49584848494a484c5c4c495848484848484c5c43b4b848484848484848484843b4b8484cbdbebfb848484843b4b84848484848494a484843b4bcbdbebfb8484848484843b4b848484848494a48484840f84841f0f84841f94a494a40f84841f0f84841f0f84841f0f84841f94a494a40f84841f0f84841f0f84841f0f84841f94a494a40f84841f0f84841f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 113:c495848494a48484c5c4c495848484848484c5c4c4958484a5b5a5b5c5c4c495848484848484c5c4c49584848494a484c5c4c495848484848484c5c41b2b840c46461c0c46461c841b2b84842c3c4c5c848484841b2b840c46461c8494a484841b2b2c3c4c5c8484848484841b2b848484848494a48484849eaeaebe9eaeaebe94a494a49eaeaebe9eaeaebe9eaeaebe9eaeaebe94a494a49eaeaebe9eaeaebe9eaeaebe9eaeaebe94a494a49eaeaebe9eaeaebe000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 114:c495848494a48484c5c4c495848484848484c5c4c495848494a494a4c5c4c495848484848484c5c4c49584848494a484c5c4c495848484848484c5c43b4b846c7c7c8c6c7c7c8c843b4b84849cacbccc848484843b4b846c7c7c8c8494a484843b4b9cacbccc8484848484843b4b848484848494a4848484cedeeefecedeeefea5b5a5b5cedeeefecedeeefecedeeefecedeeefea5b5a5b5cedeeefecedeeefecedeeefecedeeefea5b5a5b5cedeeefecedeeefe000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 115:b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b41b2b84dcecfcc8dcecfcc8841b2b848484848484848484841b2b84dcecfcc88494a484841b2b848484848484848484841b2b848484848494a48484840f84841f0f84841f94a494a40f84841f0f84841f0f84841f0f84841f94a494a40f84841f0f84841f0f84841f0f84841f94a494a40f84841f0f84841f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 116:c495848494a48484c5c4c495848484848484c5c4c495848494a494a4c5c4c495848484848484c5c4c49584848494a484c5c4c495848484848484c5c43b4b840d1d2d390d1d2d39843b4b848484848484848484843b4b840d1d2d398494a484843b4b848484848484848484843b4b848484848494a48484849eaeaebe9eaeaebe94a494a49eaeaebe9eaeaebe9eaeaebe9eaeaebe94a494a49eaeaebe9eaeaebe9eaeaebe9eaeaebe94a494a49eaeaebe9eaeaebe000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 117:c495848494a48484c5c4c495848484848484c5c4c495848494a494a4c5c4c495848484848484c5c4c49584848494a484c5c4c495848484848484c5c41b2b843d4d4d5d3d4d4d5d841b2b848484848484848484841b2b843d4d4d5d8494a484841b2b848484848484848484841b2b848484848494a4848484cedeeefecedeeefe94a494a4cedeeefecedeeefecedeeefecedeeefe94a494a4cedeeefecedeeefecedeeefecedeeefe94a494a4cedeeefecedeeefe000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- 118:c495848494a48484c5c4c495848484848484c5c4c495848494a494a4c5c4c495848484848484c5c4c49584848494a484c5c4c495848484848484c5c43b4b840de6e6390de6e639843b4b848484848484848484843b4b840de6e6398494a484843b4b848484848484848484843b4b848484848494a48484840f84841f0f84841f94a494a40f84841f0f84841f0f84841f0f84841f94a494a40f84841f0f84841f0f84841f0f84841f94a494a40f84841f0f84841f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
--- </MAP>
+-- <MAP4>
+-- 000:102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 001:304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 002:506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050605060506050201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 003:0000000070808090a0b080900000c0d000000000000000000000e0f000000000000070808090a0b080900000c0d00000000000000000000000000000e0f0708080907080809000000000c0013040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 004:111111111111111111112111111111111111111111111111211111111111111111111111111111111111111111111111111111112111111111111111111111111111111111112111111111311020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 005:000000004151516141515161000071810000000000000000000000000000000000004151516141515161000071810000000000000000000000000000000041515161415151610000000071013040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 006:0000000091a1a1b191a1a1b10000c0d000000000000000000000000000000000000091a1a1b191a1a1b10000c0d00000000000000000000000000000000091a1a1b191a1a1b100000000c0311020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 007:0000000070c1d1e1f18080900000c0d000000000000000000000000000000000000070808090708080900000c0d000000000000000000000000000000000708080907080809000000000c0013040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 008:0000000041021222325151610000c0d000000000000000000000000000000000000041515161415151610000c0d000000000000000000000000000000000415151614151516100000000c0311020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 009:0000000041425262725151610000c0d00000000000000000000000000000000000004151518292a251610000c0d0000000b2c2d200000000000000000000415151614151516100000000c0013040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 010:0000000091e2f20313a1a1b10000718100000000000000000000000000000000000091a1a1233343a1b1000071810000000000000000000000000000000091a1a1b191a1a1b10000000071311020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 011:0000000070808090708080900000c0d000000000000000000000000000000000000070808053636180900000c0b2c2d20000000000b2c2d2000000000000708080907080809000000000c0013040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 012:0000000041515161415151610000c0d000000000000000000000000000000000000041738383838383839300c0d000000000000000000000000000000000415151614151516100000000c0311020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 013:0000000041515161415151610000c0d0a3d2000000000000000000000000000000004101304030403040b300c0d000000000000000000000000000000000415151614151516100000000c0013040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 014:838383838383838383838383838393d00000000073838383838383838383930000009131102010201020c300c0d000000000000000000000007383838383838393b191a1a1b100000000c0311020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 015:3040304030403040304030403040b3d000000000d3403040304030403040b30000000001304030403040b300c0d0000000000000000000000001304030403040b3000000000000000000c0013040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 016:1020102010201020102010201020c3d000000000e3201020102010201020c30000000031102010201020c300c0d0000000000000000000000031102010201020c3000000000000000000c0311020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 017:3040304030403040304030403040b3d000000000d3403040304030403040b30000000001304030403040b300c0d0000000000000000000000001304030403040b3b2c2f3040000000000c0013040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 018:10201020102010201020102010201083838383831020102010201020102010838383832010201020102010838383838383838383838383838320102010201020c3000000000000000000c0311020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 019:30403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040b3000000000000000000c0142434243424342434243424342434243424342434243424342434243424342434243424342434243424342434243424342434243424342434243424342434243424342434243424342434243424342434243424342434243424342434243424342434243424342434243400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 020:10201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020c3907080809000b2c2f304d00000e0f0000000000000000070808090a0b0809000000000c0d00000000000000000000000000000c0d070804454708080900000e0f0000000000000708080907080445400000000c0d0111111111111111111116474111111111111111111116474111111111111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 021:30403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040b31111111111211111111111111111111111111121111111111111111111111111112111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111c0d0000000008494000000000000000000008494000000000000000000849400c0d000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 022:10201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020c36141515161000000007181000000000000000000000000415151614151516100000000718100000000000000000000000000007181415151614151516100000000000000000000415151614151516100000000718100000000a4b400000000000000000000a4b4000000000000000000a4b400718100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 023:30403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040b3b191a1a1b100000000c0d000000000000000000000000091a1a1b191a1a1b100000000c0d00000000000000000000000000000c0d091a1a1b191a1a1b10000000000000000000091a1a1b191a1a1b100000000c0d0000000008494000000000000000000008494000000000000000000849400c0d000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 024:10201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020c3b2c2f3049000000000c0d000000000000000000000000070c1d1e1f180809000000000c0d00000000000000000000000000000c0d070808090708080900000000000000000000070c1d1e1f180809000000000c0d000000000a4b400000000000000000000a4b4000000000000000000a4b400c0d000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 025:30403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040b3614151516100000000c0d0000000000000000000000000410212223251516100000000c0d00000000000000000000000000000c0d0415151614151516100000000000000000000410212223251516100000000c0d0000000008494000000000000000000008494000000000000000000849400c0d000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 026:10201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020c3614151516100000000c0d0000000000000000000000000414252627251516100000000c0d00000000000000000000000000000c0d0415151614151516100000000000000000000414252627251516100000000c0d000000000a4b400000000000000000000a4b4000000000000000000a4b400c0d000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 027:30403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040b3b191a1a1b100b2c2f3048100000000000000000000000091e2f20313a1a1b1000000007181000000000000000000b2c2d20000718191a1a1b191a1a1b10000000073838383930091e2f20313a1a1b1000000007181000000b2c2f3040000000000000000008494000000000000000000849400718100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 028:10201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020c3907080809000000000c0d000008292a200000000000000708080907080809000000000c0d00000000000000000000000000000c0d070808292a280809000000000e3201020c300708080907080809000000000c0d000000000a4b400000000000000000000a4b4000000000000000000a4b400c0d000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 029:30403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040b3614151516100000000c0d0000023334300000000000000415151614151516100000000c0d000000000a3f3c2d20000000000b204d0415123334351516173838383304030403083838393614151516100000000c0d0000000008494000000000000000000008494000000000000000000849400c0d000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 030:10201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020c3614151516100000000c0d0000053636100000000000000415151614151516100000000c0d00000000000000000000000000000c0d04151536361515161e32010201020102010201020c3614151516100000000c0d000000000a4b400000000000000000000a4b4000000000000000000a4b400c0d000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 031:3040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030838383838383838383838383838383838383838383838383838383838383838383838383838393000000000000000000000000c0d07383838383838383304030403040304030403040308383838383838383838383838383838383838383838383838383838383838383838383838383838383838300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 032:10201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010c4000000000000000000000000c0d0e320102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 033:30403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030d4000000000000000000000000c0d0d340304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304030403040304000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 102:e4e4e4e4e4e4e4e4f405f405e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4f405f405e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4f405f405e4e4e4e4e4e4e4e4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 103:e4e4e4e4e4e4e4e4f405f405e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4f405f405e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4f405f405e4e4e4e4e4e4e4e4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 104:1525253515252535f405f40515252535152525351525253515252535f405f40515252535152525351525253515252535f405f4051525253515252535000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 105:4555657545556575f405f40545556575455565754555657545556575f405f40545556575455565754555657545556575f405f4054555657545556575000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 106:85e4e49585e4e495f405f40585e4e49585e4e49585e4e49585e4e495f405f40585e4e49585e4e49585e4e49585e4e495f405f40585e4e49585e4e495000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 107:1525253515252535f405f40515252535152525351525253515252535f405f40515252535152525351525253515252535f405f4051525253515252535000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 108:4555657545556575a5b5a5b545556575455565754555657545556575a5b5a5b545556575455565754555657545556575a5b5a5b54555657545556575000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 109:85e4e49585e4e495f405f40585e4e49585e4e49585e4e49585e4e495f405f40585e4e49585e4e49585e4e49585e4e495f405f40585e4e49585e4e495000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 110:1525253515252535f405f40515252535152525351525253515252535f405f40515252535152525351525253515252535f405f4051525253515252535000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 111:4555657545556575f405f40545556575455565754555657545556575f405f40545556575455565754555657545556575f405f4054555657545556575000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 112:85e4e49585e4e495f405f40585e4e49585e4e49585e4e49585e4e495f405f40585e4e49585e4e49585e4e49585e4e495f405f40585e4e49585e4e495000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 113:1525253515252535f405f40515252535152525351525253515252535f405f40515252535152525351525253515252535f405f4051525253515252535000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 114:4555657545556575a5b5a5b545556575455565754555657545556575a5b5a5b545556575455565754555657545556575a5b5a5b54555657545556575000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 115:85e4e49585e4e495f405f40585e4e49585e4e49585e4e49585e4e495f405f40585e4e49585e4e49585e4e49585e4e495f405f40585e4e49585e4e495000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 116:1525253515252535f405f40515252535152525351525253515252535f405f40515252535152525351525253515252535f405f4051525253515252535000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 117:4555657545556575f405f40545556575455565754555657545556575f405f40545556575455565754555657545556575f405f4054555657545556575000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- 118:85e4e49585e4e495f405f40585e4e49585e4e49585e4e49585e4e495f405f40585e4e49585e4e49585e4e49585e4e495f405f40585e4e49585e4e495000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- </MAP4>
 
--- <FLAGS>
--- 000:00101010100000000000000000001010000010100000000000000000000020202020000000000000000000000000101010000000000000002000000000000000000000000010102000000000000000000000000000000000000000000010101010101010000000000000001010100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000501010101010101010100000101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101010101010101010101010101010000010100000000000000000000000000000000000000000000000
--- </FLAGS>
+-- <FLAGS4>
+-- 000:00101010101010000000000000000000100000100000000000000000000000000000000000000000000000202020000000000000000000101010201010101020201010100000000000000000101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+-- </FLAGS4>
 
 -- <SCREEN>
 -- 000:000000000000989899989999000000000000999999999999000000000000999999999999000000000000999999999999000000000000999999999999000000000000999999999999000000000000999999999999000000000000999999999999000000000000999999999999000000000000999999999999

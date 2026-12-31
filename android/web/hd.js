@@ -44,6 +44,7 @@ function sprite(m,id,x0,y0,vira){
 const ACENTO={'{':'\u0301','~':'\u0303','^':'\u0302','}':'\u0327'};
 function acentos(s){ let r='',m=''; for(const k of s){ if(ACENTO[k])m=ACENTO[k]; else{r+=k+m;m=''} } return r.normalize('NFC') }
 
+const CHEFES=['ESCAVADEIRA K-9','DRAGA S-1','CADINHO F-2','TURBINA V-3','TECELÃ E-4'];
 function monta(m){ // m: memoria do TIC-80
   const s16=a=>{const v=m[a]|m[a+1]<<8;return v>32767?v-65536:v}, fim=m[12]|m[13]<<8;
   for(let i=0;i<base.length;i+=4){base[i]=0;base[i+1]=base[i+2]=base[i+3]=255} solido.fill(0); textos=[]; claro=false;
@@ -67,7 +68,7 @@ function monta(m){ // m: memoria do TIC-80
       default: a=fim;
     }
   }
-  const e=est={modo:m[16],vida:m[17],arma:m[18],energia:m[19],vidas:m[20],pontos:m[21]|m[22]<<8|m[23]<<16,chefe:m[24],setor:m[25],troca:m[26],vivo:m[27],vira:m[28],fx:s16(32),fy:s16(34),x:s16(36),n:Math.min(32,m[14])};
+  const e=est={modo:m[16],vida:m[17],arma:m[18],energia:m[19],vidas:m[20],pontos:m[21]|m[22]<<8|m[23]<<16,chefe:m[24],nome:CHEFES[m[50]]||'',setor:m[25],troca:m[26],vivo:m[27],vira:m[28],fx:s16(32),fy:s16(34),x:s16(36),n:Math.min(32,m[14])};
   // a camera e o heroi andam em fracoes; aqui viram fracoes do ponto da tela final, para nada tremer
   const z=NIVEIS[Q]||4, ar=v=>Math.round(v*z)/z, f8=a=>s16(a)/256, cx=f8(38), cy=f8(40), hx=f8(42), hy=f8(44);
   e.cx=ar(cx); e.cy=ar(cy); e.hx=e.cx+ar(hx-cx); e.hy=e.cy+ar(hy-cy); e.bx=ar(f8(46))-e.cx; e.by=ar(f8(48))-e.cy; if(e.vivo){e.fx+=e.hx;e.fy+=e.hy}
@@ -237,9 +238,9 @@ function interfaceHD(){
     pedaco(2,e.pontos+','+e.vidas,200,40,()=>{ escreve(String(e.pontos).padStart(6,'0'),235,9.3,6,'#f4f4f4','right'); escreve('x'+e.vidas+(e.vidas===1?' vida':' vidas'),235,15.6,4.4,'#aab0ba','right') });
   }
   const chefe=joga&&e.chefe<255; mostra(ui,chefe||textos.length>0); if(!chefe&&!textos.length)return;
-  let v=ui.width+'|'+pal; if(chefe)v+='|'+e.chefe; for(const t of textos)v+='|'+t;
+  let v=ui.width+'|'+pal; if(chefe)v+='|'+e.chefe+e.nome; for(const t of textos)v+='|'+t;
   if(v===uiAntes)return; uiAntes=v; ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,ui.width,ui.height); ctx.setTransform(ui.width/W,0,0,ui.height/H,0,0);
-  if(chefe){ ctx.fillStyle='rgba(0,0,0,.75)'; ctx.fillRect(66,127,108,4); ctx.fillStyle='#d63e2e'; ctx.fillRect(66.6,127.6,106.8*e.chefe/200,2.8); escreve('ESCAVADEIRA K-9',120,125.4,4.6,'#e6e6eb','center') }
+  if(chefe){ ctx.fillStyle='rgba(0,0,0,.75)'; ctx.fillRect(66,127,108,4); ctx.fillStyle='#d63e2e'; ctx.fillRect(66.6,127.6,106.8*e.chefe/200,2.8); escreve(e.nome,120,125.4,4.6,'#e6e6eb','center') }
   for(const [k,s,x,y,c,z] of textos){
     if(k===14){ const l=letras(s,0,0,6,0,false)+12; ctx.fillStyle='rgba(0,0,0,.75)'; ctx.fillRect(120-l/2,34,l,11); escreve(s,120,41.8,6,cor(9),'center') }
     else if(k===13){ const l=s.length*6*z, t=7.6*z, r=letras(s,0,0,t,0,false), f=Math.min(1.6,l*.97/r);

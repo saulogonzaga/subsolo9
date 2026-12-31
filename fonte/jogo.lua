@@ -29,7 +29,8 @@ DF={
  drop=.42,     -- chance de um inimigo soltar um item
  prensa=2,     -- dano da prensa
  coleira=110,  -- distancia que o drone persegue a partir do seu posto
- chefe=84,     -- vida do chefe
+ chefe=84,     -- vida dos chefes: ESCAVADEIRA K-9 (setor 5)
+ draga=48,     -- DRAGA S-1 (setor 1)
  vento=1,      -- forca do vento que empurra para os lados (setor 3)
  mina=1,       -- dano da explosao da mina (setor 3)
  desce=2,      -- velocidade da descida do elevador (setor 4)
@@ -218,26 +219,14 @@ function upfx()
  sweep(PT) sweep(BM)
 end
 
----------------------------------------------------------------- MAPAS COMPRIMIDOS
--- os setores 3 e 4 trazem blocos e mapa proprios dentro do codigo; os outros usam o mapa do cartucho
-function unz(l)
- local s,p,b,k,o,n=l.z,1,0,0,{},0
- local function g(c) while k<c do local v=s:byte(p) or 48 p=p+1 if v>92 then v=v-1 end b=b|(v-48)<<k k=k+6 end local r=b&((1<<c)-1) b=b>>c k=k-c return r end
- local function e() local c=0 while g(1)==0 do c=c+1 end return (1<<c)|g(c) end
- while n<l.zn do
-  if g(1)==0 then o[n]=g(8) n=n+1 else local c=e()+1 local h=e()-1 local d=(h<<4|g(4))+1 for i=1,c do o[n]=o[n-d] n=n+1 end end
- end
- n=l.nt*32 for i=0,n-1 do poke(0x4000+i,o[i]) end
- for i=0,l.nt-1 do for j=0,2 do fset(i,j,o[n+i]>>j&1==1) end end n=n+l.nt
- for x=0,l.w-1 do for y=0,33 do mset(x,y,o[n]) n=n+1 end end
- for x=0,59 do for y=0,16 do mset(x,102+y,o[n]) n=n+1 end end
-end
-function maps(n) sync(69,0,false) if LV[n].z then unz(LV[n]) end end
+---------------------------------------------------------------- BANCOS
+-- cada setor tem um banco com blocos, sprites, mapa e flags; sync so vale uma vez por quadro
+function maps(i) sync(71,LV[i].n-1,false) end
 
 ---------------------------------------------------------------- JOGO
 WNAME={"PULSO","DISPERSOR","PERFURANTE"}
 function newgame() lives=3 score=0 WP=1 HV={true,false,false} EN=0 loadlv(1) end
-function loadlv(n) LN=n L=LV[n] PN=n maps(n) CP=1 BOSSD=false spawn() mode="card" MT=0 FD=4 FT=0 end
+function loadlv(i) LI=i L=LV[i] LN=L.n PN=LN maps(i) CP=1 BOSSD=false spawn() mode="card" MT=0 FD=4 FT=0 end
 function spawn()
  ES={} SH={} EB={} PT={} BM={} BOSS=nil ARENA=false
  setrides() for _,e in ipairs(L.e) do add(e[1],e[2]*8,e[3]*8,e[4]) end
@@ -246,7 +235,8 @@ function spawn()
  CX=max(0,min(L.w*8-240,P.x-90)) CY=camy() SHK=0 FC=60
 end
 
-SZ={crawler={14,14,2},drone={14,12,2},sent={12,22,3},turret={14,13,3},stalk={12,12,3},mine={12,12,2},guard={12,22,4},miss={12,6,1},boss={44,48,84}}
+SZ={crawler={14,14,2},drone={14,12,2},sent={12,22,3},turret={14,13,3},stalk={12,12,3},mine={12,12,2},guard={12,22,4},miss={12,6,1},boss={44,48,84},draga={30,24,48}}
+BN={boss="ESCAVADEIRA K-9",draga="DRAGA S-1"} -- nomes dos chefes
 function add(t,x,y,a)
  local z=SZ[t] local e={t=t,x=x,y=y,w=16,h=16,a=a or 0,tm=a or 0,f=1,vx=0,vy=0,fl=0,x0=x,y0=y}
  if z then e.w=z[1] e.h=z[2] e.hp=z[3] e.foe=true end
@@ -254,10 +244,9 @@ function add(t,x,y,a)
  if t=="turret" or t=="drone" then e.x=x+1 end
  if t=="i_w2" and HV and HV[2] or t=="i_w3" and HV and HV[3] then return end
  if t:sub(1,2)=="i_" then e.y=y-16 e.item=true end
- if t=="boss" then e.hp=DF.chefe end
  if t=="press" or t=="arc" then local r=y//8 while r<33 and not fget(mget(x//8,r+L.y0),0) do r=r+1 end e.fy=r*8 end
  if t=="door" then e.w=12 e.h=30 e.x=x+10 e.y=y-30 end
- if t=="boss" then BOSS=e e.st="wait" e.on=false end
+ if BN[t] then BOSS=e e.boss=true e.st="wait" e.on=false e.hp=t=="boss" and DF.chefe or DF[t] e.mx=e.hp end
  ES[#ES+1]=e return e
 end
 
@@ -559,7 +548,7 @@ function U.wave(e)
  if ov(P,e) then damage(1,e.x+4) end if e.x<CX-10 then e.dead=true end
 end
 function U.door(e)
- if P.gr and not P.dead and ov(P,e) and mode=="play" then mode="clear" MT=0 snd("door") score=score+1000 end
+ if P.gr and not P.dead and ov(P,e) and mode=="play" then local n=LV[LI+1] mode=n and n.n==LN and "pass" or "clear" MT=0 snd("door") score=score+1000 end
 end
 function U.item(e)
  if e.grav then e.vy=min(3,e.vy+.12) if mvy(e,e.vy) then e.vy=0 end if e.tm>420 then e.dead=true end end
@@ -570,18 +559,23 @@ function U.item(e)
   e.dead=true score=score+50 snd("item") spark(e.x+e.w/2,e.y+e.h/2,8,9,.8)
  end
 end
--- chefe: o nucleo so sofre dano com a comporta aberta
+-- chefes: entrada na arena e explosao final sao iguais para todos
+function arena(e,d)
+ if not ARENA and P.x>(L.w*8-240)+d then ARENA=true e.st="enter" e.k=0 MSG={BN[e.t],140} snd("groan") end
+ e.k=(e.k or 0)+1 return ARENA
+end
+function dying(e,x,y,w,h)
+ if e.k%6==0 then boom(x+rnd(w)-8,y+rnd(h)-8) snd("boom") SHK=4 end
+ if e.k==150 then snd("bigb") SHK=24 for i=1,14 do boom(x+rnd(w)-8,y+rnd(h)-8) spark(x+w/2,y+h/2,6,i%2==0 and 9 or 8,3) end e.dead=true score=score+5000 mode="clear" MT=0 end
+end
+-- ESCAVADEIRA K-9: o nucleo so sofre dano com a comporta aberta
 function U.boss(e)
- if not ARENA then
-  if P.x>(L.w*8-240)+44 then ARENA=true e.x=L.w*8+20 e.st="enter" e.k=0 MSG={"ESCAVADEIRA K-9",140} snd("groan") end
-  return
- end
- e.k=e.k+1
+ if not ARENA then e.x=L.w*8+20 end
+ if not arena(e,44) then return end
  local fast=e.hp<DF.chefe/2 local R=L.w*8
  local function go(s) e.st=s e.k=0 end
  if e.st=="dying" then
-  if e.k%6==0 then boom(e.x+rnd(50)-6,e.y+rnd(46)-4) snd("boom") SHK=4 end
-  if e.k==150 then snd("bigb") SHK=24 for i=1,14 do boom(e.x+rnd(60)-10,e.y+rnd(50)-6) spark(e.x+20,e.y+24,6,i%2==0 and 9 or 8,3) end e.dead=true score=score+5000 mode="clear" MT=0 end
+  dying(e,e.x,e.y,50,46)
   return
  end
  if e.st=="enter" then e.x=e.x-.7 if e.k%12==0 then snd("tread",e.x) end if e.x<R-66 then go("wait") end return end
@@ -610,11 +604,75 @@ function U.boss(e)
  if fast and T%9==0 then smoke(e.x+36,e.y-6,14) end
  if ov(P,{x=e.x,y=e.y+6,w=44,h=42}) then damage(2,e.x+20) P.x=min(P.x,e.x-10) end
 end
+-- DRAGA S-1: vive nos fossos. O borbulhar avisa de onde ela sai; so a boca aberta sofre dano
+function U.draga(e)
+ local R=L.w*8-240 local q,B=e.q or 1,L.pits
+ local function px(i) local p=B[#B-2+i] return (p[1]+p[2]+1)*4 end -- os dois ultimos fossos sao os da arena
+ local function go(s) e.st=s e.k=0 end
+ if not e.sg then e.sg={} e.cx=px(2) e.cy=330 for i=1,8 do e.sg[i]={x=e.cx,y=330} end end
+ if not arena(e,30) then return end
+ local fast=e.hp<e.mx/2
+ e.open=false
+ if e.st=="dying" then e.open=true e.cy=min(e.cy+.12,246) dying(e,e.cx-22,e.cy-18,44,40)
+ elseif e.st=="enter" then e.cy=330 if e.k>110 then e.n=0 go("wait") end
+ elseif e.st=="wait" then -- escondida: escolhe o fosso e o golpe
+  if e.k==1 then
+   e.n=e.n+1 local o={"lob","jump","jato","jump"} e.nx=o[(e.n-1)%4+1]
+   e.q=abs(P.x-px(1))>abs(P.x-px(2)) and 1 or 2 if e.nx=="jump" then e.q=3-e.q end
+   e.cx=px(e.q) e.cy=330 for _,g in ipairs(e.sg) do g.x=e.cx g.y=330 end
+  end
+  if e.k>12 then if e.k%4==0 then spark(e.cx-14+rnd(28),258,2,12,1) smoke(e.cx-14+rnd(28),256,11) end if e.k%16==0 then snd("splash",e.cx) end end
+  if e.k>(fast and 46 or 62) then go(e.nx) snd("fall",e.cx) spark(e.cx,256,20,12,2.2) SHK=4 end
+ elseif e.st=="lob" or e.st=="jato" then
+  if e.k<150 then e.cy=e.cy+(229+sin(e.k*.07)*3-e.cy)*.09 else e.cy=e.cy+min(3.2,(e.k-150)*.12) end
+  if e.k<56 then e.f=P.x+5>e.cx and 1 or -1 end
+  e.open=e.k>34 and e.k<150
+  if e.st=="lob" then
+   if e.k>=56 and e.k<=(fast and 122 or 100) and (e.k-56)%22==0 then local g=add("glob",e.cx+e.f*20-4,e.cy-6) g.vy=-2.7 g.vx=max(-2,min(2,(P.x+1-g.x+P.vx*18)/52)) e.f=P.x+5>e.cx and 1 or -1 snd("spread",e.cx) e.rc=5 end
+  else
+   if e.k==50 then snd("charge") end if e.k>=84 and e.k<126 and e.k%10==4 then snd("beam") end
+   if e.k>=84 and e.k<126 and ov(P,{x=e.f>0 and e.cx+16 or R,y=e.cy-6,w=e.f>0 and R+240-e.cx-16 or e.cx-16-R,h=9}) then damage(2,e.cx) end
+  end
+  if e.k>182 then go("wait") end
+ elseif e.st=="jump" then
+  local a,b=px(e.q),px(3-e.q) local t=e.k/(fast and 58 or 66) local function arc(t) t=max(0,min(1,t)) return a+(b-a)*t,290-420*t*(1-t) end
+  if t<=1 then e.f=b>a and 1 or -1 e.cx,e.cy=arc(t) else if e.cy<300 then spark(b,256,20,12,2.2) snd("splash",b) SHK=4 end e.cy=330 end
+  for i,g in ipairs(e.sg) do g.x,g.y=arc(t-i*.066) end -- o corpo passa pelo mesmo arco
+  if e.k>(fast and 96 or 112) then e.jn=(e.jn or 0)+1 if fast and e.jn%2==1 then e.q=3-e.q e.k=0 e.cx=px(e.q) for _,g in ipairs(e.sg) do g.x=e.cx g.y=330 end else e.jn=0 go("wait") end end
+ end
+ if e.rc and e.rc>0 then e.rc=e.rc-1 end
+ local y=e.cy+8
+ for i,g in ipairs(e.sg) do
+  if e.st~="jump" then g.x=g.x+(e.cx-(e.f or 1)*(i<3 and 9 or 5)+sin(T*.05+i)*2-g.x)*.2 g.y=y+i*14-6 end
+  if e.st~="dying" and g.y<262 and ov(P,{x=g.x-8,y=g.y-8,w=16,h=16}) then damage(1,g.x) end
+ end
+ e.x=e.cx-15 e.y=e.cy-12
+ if e.st~="dying" and e.cy<262 and ov(P,e) then damage(2,e.cx) end
+end
+-- bolha de acido: sobe, cai e respinga
+function U.glob(e)
+ e.w=8 e.h=8 e.vy=e.vy+.1 e.x=e.x+e.vx e.y=e.y+e.vy
+ if e.tm%5==0 then smoke(e.x+4,e.y+4,11) end
+ if ov(P,e) then damage(1,e.x+4) e.dead=true end
+ if sol(e.x+4,e.y+8) or e.y>268 then e.dead=true snd("splash",e.x) end
+ if e.dead then spark(e.x+4,e.y+4,10,12,1.3) end
+end
+-- onde o tiro pega: 1 fere, 2 bate na couraca
+BH={}
+function BH.boss(e,s)
+ if s.x>e.x+4 and s.x<e.x+26 and s.y>e.y+17 and s.y<e.y+42 then return e.open and 1 or 2 end
+ if s.x>e.x+14 and s.x<e.x+50 and s.y>e.y and s.y<e.y+48 then return 2 end
+end
+function BH.draga(e,s)
+ if e.cy>262 then return end
+ if abs(s.x-e.cx)<19 and abs(s.y-e.cy)<15 then return e.open and s.vx*e.f<0 and 1 or 2 end
+ for _,g in ipairs(e.sg) do if abs(s.x-g.x)<9 and abs(s.y-g.y)<9 then return 2 end end
+end
 
 function hurt(e,d)
  e.hp=e.hp-d e.fl=4 snd("ping",e.x)
  if e.hp>0 then return end
- if e.t=="boss" then e.st="dying" e.k=0 e.open=true EB={} for _,o in ipairs(ES) do if o.t=="miss" or o.t=="wave" then o.dead=true end end return end
+ if e.boss then e.st="dying" e.k=0 e.open=true EB={} for _,o in ipairs(ES) do if o.t=="miss" or o.t=="wave" or o.t=="glob" then o.dead=true end end return end
  e.dead=true boom(e.x+e.w/2,e.y+e.h/2) if e.t=="sent" then boom(e.x+e.w/2+3,e.y+4) end
  spark(e.x+e.w/2,e.y+e.h/2,12,14,1.8) spark(e.x+e.w/2,e.y+e.h/2,6,8,1.4) snd("boom",e.x) SHK=max(SHK,3)
  score=score+({crawler=100,drone=150,sent=300,turret=250,stalk=350,mine=120,guard=500,miss=50})[e.t]
@@ -624,11 +682,11 @@ end
 function upents()
  if FC>0 then FC=FC-1 end
  for i=1,#ES do local e=ES[i]
-  if e.t=="boss" or abs(e.x-CX-120)<190 and abs(e.y-CY-68)<125 then
+  if e.boss or abs(e.x-CX-120)<190 and abs(e.y-CY-68)<125 then
    e.tm=e.tm+1 if e.fl>0 then e.fl=e.fl-1 end
    if e.item then U.item(e) elseif U[e.t] then U[e.t](e) end
-   if e.foe and e.t~="boss" and e.t~="miss" and not e.dead and ov(P,e) then if e.t=="mine" then e.k=99 end damage(1,e.x+e.w/2) end
-   if e.foe and e.t~="drone" and e.t~="miss" and e.t~="boss" then for _,q in ipairs(L.pits) do if e.x+6>q[1]*8 and e.x+6<q[2]*8+8 and e.y+e.h>q[3]+4 and e.y<q[3]+40 and e.t~="mine" and not e.wall then e.dead=true if not q[4] then spark(e.x+6,q[3],10,12,1.5) snd(LN==3 and "crash" or "splash") end end end end
+   if e.foe and not e.boss and e.t~="miss" and not e.dead and ov(P,e) then if e.t=="mine" then e.k=99 end damage(1,e.x+e.w/2) end
+   if e.foe and e.t~="drone" and e.t~="miss" and not e.boss then for _,q in ipairs(L.pits) do if e.x+6>q[1]*8 and e.x+6<q[2]*8+8 and e.y+e.h>q[3]+4 and e.y<q[3]+40 and e.t~="mine" and not e.wall then e.dead=true if not q[4] then spark(e.x+6,q[3],10,12,1.5) snd(LN==3 and "crash" or "splash") end end end end
   end
  end
  sweep(ES)
@@ -638,12 +696,8 @@ function upents()
   elseif sol(s.x,s.y) then s.dead=true spark(s.x-s.vx,s.y,3,9,.8) snd("clink",s.x)
   else for _,e in ipairs(ES) do
    if e.foe and not e.dead and not s.dead and not s.h[e] then
-    if e.t=="boss" then
-     if e.st~="dying" then
-      if s.x>e.x+4 and s.x<e.x+26 and s.y>e.y+17 and s.y<e.y+42 then
-       s.dead=true if e.open then hurt(e,s.d) spark(s.x,s.y,4,8) else snd("clink",s.x) spark(s.x,s.y,3,5,.9) end
-      elseif s.x>e.x+14 and s.x<e.x+50 and s.y>e.y and s.y<e.y+48 then s.dead=true snd("clink",s.x) spark(s.x,s.y,3,5,.9) end
-     end
+    if e.boss then local r=ARENA and e.st~="dying" and BH[e.t](e,s)
+     if r then s.dead=true if r==1 then hurt(e,s.d) spark(s.x,s.y,4,8) else snd("clink",s.x) spark(s.x,s.y,3,5,.9) end end
     elseif s.x>e.x-3 and s.x<e.x+e.w+3 and s.y>e.y-2 and s.y<e.y+e.h+1 and e.t=="guard" and e.st~="aim" and s.k~=3 and s.vx*e.f<0 then s.dead=true snd("clink",s.x) spark(s.x,s.y,4,5,1) e.sh=4
     elseif s.x>e.x-3 and s.x<e.x+e.w+3 and s.y>e.y-2 and s.y<e.y+e.h+1 then
      hurt(e,s.d) spark(s.x,s.y,4,9) s.h[e]=true if s.k~=3 then s.dead=true end
@@ -758,6 +812,23 @@ function D.boss(e,x,y)
  end
  if e.rc and e.rc>2 then flash(bx-3,by+25) end
 end
+function tapa(c,x,y) map(c,L.y0+31,3,3,x,y,15) end
+function D.glob(e,x,y) circ(x+4,y+4,4,0) circ(x+4,y+4,3,11) circ(x+4,y+4,2,12) pix(x+3,y+3,5) line(x+4,y+4,x+4-e.vx*3,y+4-e.vy*3,12) end
+function D.draga(e,x,y)
+ if not ARENA or not e.sg then return end
+ local ox,oy=x-e.x,y-e.y local fl=(e.f or -1)>0 and 1 or 0 local cx,cy=e.cx+ox-(e.f or 1)*(e.rc or 0),e.cy+oy
+ for i=#e.sg,1,-1 do local g=e.sg[i] if g.y+oy<150 then if i==#e.sg then ms("cauda",g.x+ox-8,g.y+oy-8,fl) else ms("gomo",g.x+ox-12,g.y+oy-12,fl) end end end
+ if cy<160 then
+  ms("draga",cx-(fl==1 and 28 or 20),cy-20,fl)
+  local mx=cx+(fl==1 and 4 or -4) if e.fl>0 then white(false) end
+  if e.open then local p=e.st=="jato" and min(3,e.k/28) or T//6%3 circ(mx,cy,5,6) circ(mx,cy,4,7) circ(mx,cy,2+p*.6,8) circ(mx-1,cy-1,1,e.fl>0 and 5 or 9) else circ(mx,cy,5,0) line(mx-5,cy,mx+5,cy,14) line(mx,cy-6,mx,cy+6,13) end
+  if e.st=="jato" and e.k<126 then local a=mx+(fl==1 and 8 or -8) local b=fl==1 and 240 or 0
+   if e.k>50 and e.k<84 then if e.k%4<2 then line(a,cy,b,cy,4) end
+   elseif e.k>=84 then local l,w,h=min(a,b),abs(b-a),4+T%2 rect(l,cy-h,w,h*2,2) rect(l,cy-h+1,w,h*2-2,3) rect(l,cy-2,w,4,4) rect(l,cy-1,w,2,5) for i=1,6 do pix(l+(i*37+T*7)%w,cy-h-1+i%2*(h*2+2),4) end end end
+ end
+ -- a borda do fosso e o acido ficam na frente do corpo
+ local cc,yy=floor(CX),floor(CY) for i=#L.pits-1,#L.pits do local q=L.pits[i] local a=q[1]*8-cc acid(a,(q[2]-q[1]+1)*8,q[3]-yy) tapa(q[1]-3,a-24,248-yy) tapa(q[2]+1,(q[2]+1)*8-cc,248-yy) end
+end
 function drawplayer()
  local p=P if p.dead or (p.inv>0 and p.inv%6<3 and mode=="play") then return end
  local n="h_idle"
@@ -766,6 +837,7 @@ function drawplayer()
  ms(n,p.f==0 and x-4 or x-10,y+(p.dk and 0 or 0),p.f)
  if p.mz and p.mz>0 then flash(x+5+(p.f==0 and 17 or -17),(p.dk and p.y+5 or p.y+9)-cy) end
 end
+function acid(x,w,s) rect(x,s,w,14,10) for i=0,w-1 do local h=sin(i*.35+T*.06)+sin(i*.13-T*.04) pix(x+i,s-1+floor(h+.5),h>.6 and 12 or 11) if (i*7+T//9)%23==0 then line(x+i,s+4,x+i+3,s+4,11) end end end
 function scene()
  cls(0)
  local cx,cy=floor(CX),floor(CY) local ox,oy=floor(cx*.4)%480,floor(cy*.4+EO)%136
@@ -776,7 +848,7 @@ function scene()
  -- acido no fundo dos fossos
  for _,q in ipairs(L.pits) do local x,w,s=q[1]*8-cx,(q[2]-q[1]+1)*8,q[3]-cy
   if q[4] then elseif LN==3 then if x<240 and x+w>0 and s<140 and s>-20 then rect(x,s+1,w,16,0) rotor(x,s+2,w) end
-  elseif x<240 and x+w>0 and s<140 and s>-20 then rect(x,s,w,14,10) for i=0,w-1 do local h=sin(i*.35+T*.06)+sin(i*.13-T*.04) pix(x+i,s-1+floor(h+.5),h>.6 and 12 or 11) if (i*7+T//9)%23==0 then line(x+i,s+4,x+i+3,s+4,11) end end
+  elseif x<240 and x+w>0 and s<140 and s>-20 then acid(x,w,s)
    if T%26==0 then smoke(q[1]*8+rnd(w),q[3]-2,11) end end
  end
  if RD and RD.st==2 then drawride(RD) else map(cx//8,L.y0+cy//8,min(31,240-cx//8),min(L.rides[1] and 17 or 18,34-cy//8),-(cx%8),-(cy%8),15) end
@@ -813,7 +885,7 @@ function hud()
  rectb(110,3,30,5,13) if EN>0 then rect(111,4,EN,3,9) end
  print(string.format("%06d",score),150,3,5,true)
  print("x"..max(0,lives),222,3,14,true) rect(211,2,8,7,3) rect(213,4,6,2,8) line(211,2,218,2,4)
- if ARENA and BOSS and BOSS.st~="enter" then rect(60,126,120,8,0) rectb(60,126,120,8,14) rect(62,128,floor(116*max(0,BOSS.hp)/DF.chefe),4,7) line(62,128,62+floor(115*max(0,BOSS.hp)/DF.chefe),128,8) end
+ if ARENA and BOSS and BOSS.st~="enter" then rect(60,126,120,8,0) rectb(60,126,120,8,14) rect(62,128,floor(116*max(0,BOSS.hp)/BOSS.mx),4,7) line(62,128,62+floor(115*max(0,BOSS.hp)/BOSS.mx),128,8) end
  if MSG then MSG[2]=MSG[2]-1 if MSG[2]%8>1 or MSG[2]<80 then local w=tlen(MSG[1]) rect(116-w//2,36,w+8,11,0) ctr(MSG[1],39,9) end if MSG[2]<=0 then MSG=nil end end
 end
 
@@ -842,15 +914,18 @@ function MD.card() cls(0) ctr("SETOR "..LN,52,14) big(L.name:gsub("[{~^}]",""),1
 function accents(s,x,y) for i=1,#s do local k=s:sub(i,i) if k=="{" then line(x+4,y-2,x+6,y-4,5) line(x+5,y-2,x+7,y-4,5) elseif k=="~" then line(x+1,y-2,x+3,y-4,5) line(x+3,y-4,x+6,y-2,5) line(x+6,y-2,x+8,y-4,5) elseif k=="}" then line(x+4,y+12,x+5,y+13,11) line(x+5,y+13,x+3,y+15,11) else x=x+12 end end end
 function MU.play() upplayer() if mode~="play" then return end upride() upents() upcam() upfx() end
 function MD.play() scene() hud() end
+-- passagem para a segunda parte do setor: leva a vida e as armas
+function MU.pass() P.vx=0 P.inv=0 upfx() if MT>12 then FT=4 end if MT>40 then local h=P.hp loadlv(LI+1) P.hp=h mode="play" MSG={"SETOR "..LN.." - PARTE "..L.pt,110} end end
+function MD.pass() scene() hud() end
 function MU.clear()
  MSG=nil
- P.vx=0 P.inv=0 upfx() for _,e in ipairs(ES) do if e.t=="boss" then U.boss(e) end end
+ P.vx=0 P.inv=0 upfx() for _,e in ipairs(ES) do if e.boss then U[e.t](e) end end
  if MT>90 then FT=4 end
- if MT>125 then FT=0 if LN<#LV then loadlv(LN+1) else mode="win" MT=0 FD=4 rec() end end
+ if MT>125 then FT=0 if LI<#LV then loadlv(LI+1) else mode="win" MT=0 FD=4 rec() end end
 end
-function MD.clear() scene() hud() if MT%10<8 then ctr(LN<#LV and "SETOR LIMPO" or "ALVO DESTRU{IDO",50,5) end end
+function MD.clear() scene() hud() if MT%10<8 then ctr(LI<#LV and "SETOR LIMPO" or "ALVO DESTRU{IDO",50,5) end end
 function rec() if score>HI then HI=score pmem(0,HI) end end
-function MU.over() if MT==1 then rec() snd("groan") end if MT>40 and (hit(4) or hit(5)) then lives=3 score=0 loadlv(LN) end end
+function MU.over() if MT==1 then rec() snd("groan") end if MT>40 and (hit(4) or hit(5)) then lives=3 score=0 loadlv(LI) end end
 function MD.over() cls(0) big("SINAL PERDIDO",42,46,2,{8,7,6}) ctr("PONTOS "..string.format("%06d",score),72,14) if MT>40 and T%50<34 then ctr("Z PARA VOLTAR AO SETOR "..LN,96,5) end end
 function MU.win() if MT%2==0 and MT<310 and rnd()<.6 then snd("key") end if MT==330 or MT==352 or MT==374 then CX=0 snd("thud") end if MT>400 and (hit(4) or hit(5)) then maps(1) mode="title" MT=0 end end
 function MD.win() cls(0) if typed(FIM,6,MT//2) then ctr("PONTOS "..string.format("%06d",score),118,14) end end

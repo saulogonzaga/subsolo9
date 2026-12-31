@@ -27,6 +27,7 @@ function print(s,x,y,c,f,z) s=tostring(s) text(12,s,x,y,c,z or 1) return #s*6*(z
 function txt(s,x,y,c) text(12,s,x,y,c,1) end
 function big(s,x,y,z,c) if mode~="card" then text(13,s,x,y,c[1]<<4|c[#c],z) end end
 function accents(s,x,y) text(13,s,x,y,5<<4|11,2) end
+function tapa(c,x,y) op(5,255,x,y,24,24) end -- esconde o corpo da draga atras da borda do fosso
 local ms0=ms function ms(n,x,y,f) B=n:sub(1,4)=="boom" and 1 or 0 ms0(n,x,y,f) B=0 end
 local function quiet(t,k) local f=t[k] t[k]=function(...) local e=E E=0 f(...) E=e end end
 for _,k in ipairs{"turret","press","jet","item","lamp"} do quiet(D,k) end quiet(_G,"cables")
@@ -45,6 +46,11 @@ local function lights()
   elseif e.t=="boss" and ARENA then
    if e.st=="beam" and e.k>45 and e.k<92 then for a=0,x,38 do lt(1,a,y+26,46,255,150,90,1) end elseif e.st=="beam" then lt(1,x+14,y+26,50,255,120,50,e.k/40) elseif e.open then lt(1,x+14,y+26,34,255,110,50,.9) end
    if e.rc and e.rc>2 then lt(1,x-10,y+17,44,255,190,90,1.4) end
+  elseif e.t=="draga" and ARENA and e.cy then
+   local a,b,g=e.cx-cx,e.cy-cy,e.f or 1
+   if e.open and b<140 then lt(1,a+g*6,b,34,255,120,50,.9) end
+   if e.st=="wait" then lt(1,a,122,40,130,255,190,min(1,e.k/40)) elseif e.st=="jato" and e.k>50 and e.k<126 then for i=20,240,40 do lt(1,a+g*i,b,40,120,180,255,e.k<84 and .3 or 1.1) end end
+  elseif e.t=="glob" then lt(1,x+4,y+4,28,130,255,190,.8)
   elseif e.t=="arc" and e.on then for a=8,e.fy-e.y,30 do lt(1,x+4,y+a,40,110,170,255,1.1+T*7%5*.08) end
   elseif e.t=="mine" and e.k and e.k%8<4 then lt(1,x+6,y+6,34,255,90,50,1)
   elseif e.t=="wave" then lt(1,x+4,y+6,34,255,190,90,1.1)
@@ -58,13 +64,13 @@ local function lights()
  -- os fossos tem luz propria, para nunca sumirem no escuro
  for _,q in ipairs(L.pits) do if not q[4] then for x=q[1]*8+16,q[2]*8+8,32 do if LN==3 then lt(1,x-cx,q[3]-cy,26,255,120,60,.45) else lt(1,x-cx,q[3]-cy-3,30,130,255,190,.5) end end end end
 end
-local MODE={title=0,story=1,card=2,play=3,clear=4,over=5,win=6} local fr=0
+local MODE={title=0,story=1,card=2,play=3,pass=3,clear=4,over=5,win=6} local fr=0
 local MG={0x53,0x39,0x48,0x44,0xA7,0x5C,0xE3,0x1B}
 local draw0=draw
 function draw()
  N=448 E=1 Y=0 M=false draw0() local n=N
- local pl=mode=="play" or mode=="clear" if pl then lights() else nl=0 end
- fr=fr+1 local b=BOSS and ARENA and BOSS.st~="enter" and max(0,BOSS.hp)*200//DF.chefe or 255
+ local pl=mode=="play" or mode=="clear" or mode=="pass" if pl then lights() else nl=0 end
+ fr=fr+1 local b=BOSS and ARENA and BOSS.st~="enter" and max(0,BOSS.hp)*200//BOSS.mx or 255
  N=8 w(fr) w(fr>>16) w(n) poke(14,nl)
  local pp=P and pl and not P.dead
  for i,v in ipairs{MODE[mode],P and P.hp or 0,WP or 1,EN or 0,max(0,lives or 0),score and score&255 or 0,score and score>>8&255 or 0,score and score>>16&255 or 0,b,LN or 1,P and P.wm and 1 or 0,pp and 1 or 0,pp and P.f or 0} do poke(15+i,v//1) end
@@ -74,6 +80,7 @@ function draw()
  local function fr8(v) return v*256//1 end local a,b,c,d,e,f=0,0,0,0,0,0
  if pl then local cx,cy=floor(CX),floor(CY) a=CX-cx b=CY-cy e=CX*.4-floor(cx*.4) f=CY*.4+EO-floor(cy*.4+EO) if pp then c=P.x-floor(P.x) if not P.gr then d=P.y+P.h-floor(P.y+P.h) end end end
  w(fr8(a)) w(fr8(b)) w(fr8(c)) w(fr8(d)) w(fr8(e)) w(fr8(f))
+ poke(50,BOSS and ({draga=1,cadinho=2,turbina=3,tecela=4})[BOSS.t] or 0)
  for i=1,8 do poke(i-1,MG[i]) end
 end
 end
