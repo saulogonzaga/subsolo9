@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -49,6 +50,7 @@ public class MainActivity extends Activity {
         s.setTextZoom(100);
         tela.setWebViewClient(new Arquivos());
         setContentView(tela);
+        tela.requestFocus(); // teclado e controle funcionam antes do primeiro toque
         tela.loadUrl("https://" + ORIGEM + "/index.html");
     }
 
@@ -123,6 +125,17 @@ public class MainActivity extends Activity {
     protected void onDestroy() {
         tela.destroy();
         super.onDestroy();
+    }
+
+    /** Start do controle ou Esc do teclado: pausa ou continua, sem depender do foco da pagina. */
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent e) {
+        int k = e.getKeyCode();
+        if (k != KeyEvent.KEYCODE_BUTTON_START && k != KeyEvent.KEYCODE_ESCAPE) return super.dispatchKeyEvent(e);
+        if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) {
+            tela.evaluateJavascript("HD.pausa(!HD.pausado)", null);
+        }
+        return true;
     }
 
     @SuppressWarnings("deprecation")

@@ -126,9 +126,6 @@ for tecla in ('KEYCODE_ESCAPE', 'KEYCODE_BUTTON_START'):
     n = linhas()
     time.sleep(6)
     parou = brilho(pausado) < brilho(antes) * .7 and linhas() == n
-    if 'BUTTON' in tecla and not parou:
-        print('controle simulado nao chegou ao app; o Start fica sem este teste')
-        continue
     confere(parou, f'{tecla} pausa o jogo')
     toque(w / 2, h / 2)
     time.sleep(6)
