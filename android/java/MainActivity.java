@@ -78,6 +78,7 @@ public class MainActivity extends Activity {
         if (nome.endsWith(".html")) return "text/html";
         if (nome.endsWith(".js")) return "text/javascript";
         if (nome.endsWith(".wasm")) return "application/wasm";
+        if (nome.endsWith(".woff2")) return "font/woff2";
         return "application/octet-stream";
     }
 

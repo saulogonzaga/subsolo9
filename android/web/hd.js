@@ -204,9 +204,21 @@ function pinta(){
 
 // ------------------------------------------------ placar e textos, em letra lisa
 const cor=(i,a=1)=>`rgba(${[0,1,2].map(k=>Math.round(cores[i*3+k]*255))},${a})`;
-const LETRA='"Roboto Condensed","sans-serif-condensed","Liberation Sans Narrow","Arial Narrow",sans-serif';
+const fonte=u=>`400 ${u}px Geo,"sans-serif-condensed",sans-serif`;
 const TIRA=18; // altura da tira do placar, em pontos do jogo
-function escreve(s,x,y,t,c,al='left',esp=0){ ctx.font=`700 ${t}px ${LETRA}`; ctx.textAlign=al; ctx.textBaseline='alphabetic'; ctx.letterSpacing=esp+'px'; ctx.fillStyle='rgba(0,0,0,.85)'; ctx.fillText(s,x+.5,y+.6); ctx.fillStyle=c; ctx.fillText(s,x,y) }
+// Os algarismos da Geo sao baixos e o 1 parece um 7: aqui eles crescem ate a altura das maiusculas e o 1 ganha um pe.
+// Com pinta=false so mede. O contorno fino da mesma cor engrossa o traco, para ler em tela de celular.
+let degrade=null; // titulos: de cima para baixo
+function letras(s,x,y,t,esp,pinta){
+  const x0=x, n=t*1.26; ctx.textAlign='left'; ctx.textBaseline='alphabetic'; ctx.lineJoin='miter'; ctx.letterSpacing='0px';
+  const poe=(k,u)=>{ if(pinta){ if(degrade){const g=ctx.createLinearGradient(0,-degrade[2],0,0);g.addColorStop(0,degrade[0]);g.addColorStop(1,degrade[1]);ctx.fillStyle=ctx.strokeStyle=g} ctx.fillText(k,0,0); ctx.lineWidth=u*.03; ctx.strokeText(k,0,0) } };
+  for(const k of s.match(/\d|\D/g)||[]){ const num=k>='0'&&k<='9', u=num?n*1.27:n, f=num?.8:1; ctx.font=fonte(u);
+    if(pinta){ ctx.save(); ctx.translate(x,y); ctx.scale(f,1); poe(k,u); if(k==='1'){ctx.fillRect(u*.15,-u*.085,u*.32,u*.1)} ctx.restore() }
+    x+=ctx.measureText(k).width*f+esp }
+  return x-x0-esp;
+}
+function escreve(s,x,y,t,c,al='left',esp=0){ if(al!=='left'){const l=letras(s,0,0,t,esp,false); x-=al==='center'?l/2:l}
+  for(const [d,k] of [[.5,'rgba(0,0,0,.85)'],[0,c]]){ ctx.fillStyle=ctx.strokeStyle=k; letras(s,x+d,y+d*1.2,t,esp,true) } }
 function faixa(x,y,w,h){ ctx.beginPath(); ctx.moveTo(x,y);ctx.lineTo(x+w,y);ctx.lineTo(x+w-4,y+h);ctx.lineTo(x,y+h);ctx.closePath(); ctx.fillStyle='rgba(6,9,13,.75)'; ctx.fill(); ctx.strokeStyle=cor(12,.55); ctx.lineWidth=.35; ctx.stroke() }
 // O placar fica numa tira pequena no alto e so redesenha o pedaco que mudou: atirar gasta energia a toda hora.
 // A folha dos textos cobre a tela toda; sem texto ela some, e a placa de video nao precisa mistura-la.
@@ -229,9 +241,10 @@ function interfaceHD(){
   if(v===uiAntes)return; uiAntes=v; ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,ui.width,ui.height); ctx.setTransform(ui.width/W,0,0,ui.height/H,0,0);
   if(chefe){ ctx.fillStyle='rgba(0,0,0,.75)'; ctx.fillRect(66,127,108,4); ctx.fillStyle='#d63e2e'; ctx.fillRect(66.6,127.6,106.8*e.chefe/200,2.8); escreve('ESCAVADEIRA K-9',120,125.4,4.6,'#e6e6eb','center') }
   for(const [k,s,x,y,c,z] of textos){
-    if(k===14){ ctx.font=`700 6px ${LETRA}`; const l=ctx.measureText(s).width+12; ctx.fillStyle='rgba(0,0,0,.75)'; ctx.fillRect(120-l/2,34,l,11); escreve(s,120,41.8,6,cor(9),'center') }
-    else if(k===13){ const l=s.length*6*z, t=7.6*z; ctx.font=`700 ${t}px ${LETRA}`; ctx.textAlign='left'; ctx.textBaseline='alphabetic'; ctx.letterSpacing='0px'; const f=Math.min(1.25,l/ctx.measureText(s).width);
-      ctx.save(); ctx.translate(x+(l-ctx.measureText(s).width*f)/2,y+5.6*z); ctx.scale(f,1); ctx.fillStyle='rgba(0,0,0,.9)'; ctx.fillText(s,z*.4,z*.5); const g=ctx.createLinearGradient(0,-5.4*z,0,0); g.addColorStop(0,cor(c>>4)); g.addColorStop(1,cor(c&15)); ctx.fillStyle=g; ctx.fillText(s,0,0); ctx.restore() }
+    if(k===14){ const l=letras(s,0,0,6,0,false)+12; ctx.fillStyle='rgba(0,0,0,.75)'; ctx.fillRect(120-l/2,34,l,11); escreve(s,120,41.8,6,cor(9),'center') }
+    else if(k===13){ const l=s.length*6*z, t=7.6*z, r=letras(s,0,0,t,0,false), f=Math.min(1.6,l*.97/r);
+      ctx.save(); ctx.translate(x+(l-r*f)/2,y+5.6*z); ctx.scale(f,1); ctx.fillStyle=ctx.strokeStyle='rgba(0,0,0,.9)'; letras(s,z*.4,z*.5,t,0,true);
+      degrade=[cor(c>>4),cor(c&15),5.4*z]; letras(s,0,0,t,0,true); degrade=null; ctx.restore() }
     else{ const l=s.length*6*z-z; if(z===1&&x>24&&Math.abs(x+l/2-120)<4)escreve(s,120,y+5.4,6.4,cor(c),'center',.35); else escreve(s,x,y+5.4,6.4*z,cor(c),'left',.35) }
   }
 }
@@ -289,6 +302,7 @@ function inicia(cena,textosEl){
   barra=document.createElement('canvas'); barra.style.cssText='position:fixed;pointer-events:none;display:none'; textosEl.after(barra); cb=barra.getContext('2d');
   gl=cena.getContext('webgl2',{alpha:false,antialias:false,depth:false,powerPreference:'high-performance'}); if(!gl)return false;
   ui=textosEl; ctx=ui.getContext('2d'); cria(); qualidade(0); tamanho(); addEventListener('resize',tamanho);
+  if(document.fonts)document.fonts.load('20px Geo').then(()=>{uiAntes='';barraAntes=[]},()=>{}); // redesenha os textos quando a letra chega
   cena.addEventListener('webglcontextlost',e=>e.preventDefault()); cena.addEventListener('webglcontextrestored',()=>{alvo={};cria();qualidade(Q)});
   return true;
 }
