@@ -31,6 +31,9 @@ DF={
  coleira=110,  -- distancia que o drone persegue a partir do seu posto
  chefe=84,     -- vida dos chefes: ESCAVADEIRA K-9 (setor 5)
  draga=48,     -- DRAGA S-1 (setor 1)
+ cadinho=56,   -- CADINHO F-2 (setor 2)
+ turbina=60,   -- TURBINA V-3 (setor 3)
+ tecela=64,    -- TECELA E-4 (setor 4)
  vento=1,      -- forca do vento que empurra para os lados (setor 3)
  mina=1,       -- dano da explosao da mina (setor 3)
  desce=2,      -- velocidade da descida do elevador (setor 4)
@@ -228,15 +231,15 @@ WNAME={"PULSO","DISPERSOR","PERFURANTE"}
 function newgame() lives=3 score=0 WP=1 HV={true,false,false} EN=0 loadlv(1) end
 function loadlv(i) LI=i L=LV[i] LN=L.n PN=LN maps(i) CP=1 BOSSD=false spawn() mode="card" MT=0 FD=4 FT=0 end
 function spawn()
- ES={} SH={} EB={} PT={} BM={} BOSS=nil ARENA=false
+ ES={} SH={} EB={} PT={} BM={} BOSS=nil ARENA=false BW=0
  setrides() for _,e in ipairs(L.e) do add(e[1],e[2]*8,e[3]*8,e[4]) end
  local x=L.cps[CP][1]*8 local y=L.cps[CP][2]*8-22
  P={sx=x,sy=y,x=x,y=y,w=10,h=22,vx=0,vy=0,f=0,hp=8,inv=60,cd=0,an=0,gr=false,co=0,jb=0,fl=0}
  CX=max(0,min(L.w*8-240,P.x-90)) CY=camy() SHK=0 FC=60
 end
 
-SZ={crawler={14,14,2},drone={14,12,2},sent={12,22,3},turret={14,13,3},stalk={12,12,3},mine={12,12,2},guard={12,22,4},miss={12,6,1},boss={44,48,84},draga={30,24,48}}
-BN={boss="ESCAVADEIRA K-9",draga="DRAGA S-1"} -- nomes dos chefes
+SZ={crawler={14,14,2},drone={14,12,2},sent={12,22,3},turret={14,13,3},stalk={12,12,3},mine={12,12,2},guard={12,22,4},miss={12,6,1},boss={44,48,84},draga={30,24,48},cadinho={42,50,56},turbina={44,50,60},tecela={40,40,64}}
+BN={boss="ESCAVADEIRA K-9",draga="DRAGA S-1",cadinho="CADINHO F-2",turbina="TURBINA V-3",tecela="TECEL~A E-4"} -- nomes dos chefes
 function add(t,x,y,a)
  local z=SZ[t] local e={t=t,x=x,y=y,w=16,h=16,a=a or 0,tm=a or 0,f=1,vx=0,vy=0,fl=0,x0=x,y0=y}
  if z then e.w=z[1] e.h=z[2] e.hp=z[3] e.foe=true end
@@ -274,7 +277,7 @@ function fall()
 end
 function overpit() local x=P.x+5 for _,q in ipairs(L.pits) do if not q[4] and x>q[1]*8-10 and x<q[2]*8+18 and P.y<q[3] and P.y>q[3]-110 then return q end end end
 function wind(x,y)
- local a,b=0,0 for _,q in ipairs(L.wind) do if x>=q[1]*8 and x<q[2]*8+8 and y>=q[3]*8 and y<q[4]*8+8 then a=a+q[5]*.01*DF.vento b=b+q[6]*.01 end end return a,b
+ local a,b=BW,0 for _,q in ipairs(L.wind) do if x>=q[1]*8 and x<q[2]*8+8 and y>=q[3]*8 and y<q[4]*8+8 then a=a+q[5]*.01*DF.vento b=b+q[6]*.01 end end return a,b
 end
 function inwater(x,ft) for _,q in ipairs(L.water) do if x>q[1]*8 and x<q[2]*8+8 and ft>q[3]+3 and ft<q[3]+20 then return q end end end
 function firm(p)
@@ -494,8 +497,9 @@ RW={
   {{"turret",0,20},{"crawler",150,60},{"junk",100,120}},{{"crawler",60,40},{"turret",1,60},{"crawler",168,110},{"junk",130,150}},{{"i_hp",112,30}},{{"guard",180,40}},{{"guard",46,40},{"crawler",176,120}}},
  {{{"sent",46,40},{"crawler",170,90}},{{"turret",0,20},{"turret",1,140},{"junk",60,80},{"junk",150,130},{"junk",100,190}},{{"guard",170,40},{"drone",50,120},{"drone",190,180}},{{"sent",46,40},{"sent",180,130}},{{"i_hp",112,30}},
   {{"crawler",60,40},{"crawler",110,70},{"crawler",170,100},{"junk",140,170}},{{"guard",180,40},{"crawler",60,110},{"junk",90,170}},{{"i_hp",112,30}},{{"turret",0,20},{"sent",176,70},{"junk",120,130}},{{"guard",46,40},{"sent",182,150}}},
+ {{{"crawler",60,40},{"crawler",168,60},{"junk",110,120}},{{"drone",40,40},{"drone",190,90}},{{"guard",180,40},{"junk",70,120}},{{"i_hp",112,30}},{{"turret",0,20},{"turret",1,120},{"crawler",110,70}},{{"sent",46,40},{"sent",180,100},{"junk",120,170}},{{"i_hp",70,30},{"i_en",150,40}},{{"guard",46,40},{"guard",180,150}}},
 }
-function blk(r,k) for x=0,29 do for y=0,16 do if not ((y==14 or y==15) and x>3 and x<26) then mset(r.x+x,y,mget(k*30+x,17+y)) end end end end
+function blk(r,k) for x=0,29 do for y=0,16 do if not ((y==14 or y==15) and x>3 and x<26) then mset(r.x+x,L.y0+y,mget(k*30+x,L.y0+17+y)) end end end end
 function setrides()
  RD=nil EO=0 RS={}
  for i,x in ipairs(L.rides) do local r={x=x,i=i,st=L.cps[CP][1]>x and 3 or 0,k=0,q={}} RS[i]=r blk(r,r.st==3 and 1 or 0) end
@@ -512,7 +516,7 @@ function upride()
  local n=0 for _,e in ipairs(ES) do if e.rd then n=n+1 end if e.wall then e.y=e.y-r.v if e.y<-14 then e.dead=true end end end
  r.t=r.t+1
  if not r.tot and not P.dead and #r.q==0 and (n==0 and r.t>DF.folga or r.t>900) then
-  r.w=r.w+1 r.t=0 local w=RW[r.i][r.w]
+  r.w=r.w+1 r.t=0 local w=RW[(L.pt-1)*2+r.i][r.w]
   if w then for _,o in ipairs(w) do r.q[#r.q+1]={o[1],o[2],k=o[3]} end else r.tot=(floor(r.y)//136+2)*136 end
  end
  for _,o in ipairs(r.q) do o.k=o.k-1
@@ -528,8 +532,8 @@ function upride()
 end
 function drawride(r)
  local n,o=floor(r.y)//136,floor(r.y)%136
- for j=0,1 do local k=n+j map((k==0 and 0 or r.tot and k*136>=r.tot and 1 or 2)*30,17,30,17,0,j*136-o,15) end
- map(r.x+4,14,22,2,32,112,15)
+ for j=0,1 do local k=n+j map((k==0 and 0 or r.tot and k*136>=r.tot and 1 or 2)*30,L.y0+17,30,17,0,j*136-o,15) end
+ map(r.x+4,L.y0+14,22,2,32,112,15)
 end
 function cables(r,cx)
  local x=r.x*8-cx if x<-240 or x>240 then return end
@@ -565,6 +569,7 @@ function arena(e,d)
  e.k=(e.k or 0)+1 return ARENA
 end
 function dying(e,x,y,w,h)
+ BW=0
  if e.k%6==0 then boom(x+rnd(w)-8,y+rnd(h)-8) snd("boom") SHK=4 end
  if e.k==150 then snd("bigb") SHK=24 for i=1,14 do boom(x+rnd(w)-8,y+rnd(h)-8) spark(x+w/2,y+h/2,6,i%2==0 and 9 or 8,3) end e.dead=true score=score+5000 mode="clear" MT=0 end
 end
@@ -657,11 +662,130 @@ function U.glob(e)
  if sol(e.x+4,e.y+8) or e.y>268 then e.dead=true snd("splash",e.x) end
  if e.dead then spark(e.x+4,e.y+4,10,12,1.3) end
 end
+-- metal derretido: cai em arco e deixa uma brasa no chao
+function U.lava(e)
+ e.w=8 e.h=8 e.vy=min(3.4,e.vy+.1) e.x=e.x+e.vx e.y=e.y+e.vy
+ if e.tm%4==0 then spark(e.x+4,e.y+4,1,8,.5) end
+ if ov(P,e) then damage(1,e.x+4) end
+ if e.vy>0 and sol(e.x+4,e.y+8) then e.dead=true add("brasa",e.x-3,(e.y+8)//8*8-6) snd("steam",e.x) spark(e.x+4,e.y+4,8,9,1.3) elseif e.x<CX-10 or e.y>CY+140 then e.dead=true end
+end
+function U.brasa(e)
+ e.w=14 e.h=6 if e.tm%9==0 then smoke(e.x+2+rnd(10),e.y,14) end
+ if e.tm<76 and ov(P,{x=e.x+2,y=e.y+1,w=10,h=5}) then damage(1,e.x+7) end if e.tm>90 then e.dead=true end
+end
+function U.sucata(e)
+ e.x=e.x+e.vx if ov(P,{x=e.x+3,y=e.y+3,w=10,h=10}) then damage(1,e.x+20) end if e.x<CX-20 then e.dead=true end
+end
+-- CADINHO F-2: anda e bate o martelo. A grade da fornalha fica alta: so pulando ou da plataforma
+function U.cadinho(e)
+ local R=L.w*8-240 local fast=e.hp<e.mx/2 local function go(s) e.st=s e.k=0 end
+ if not ARENA then e.x=R+252 e.y=186 e.p=0 end
+ if not arena(e,40) then return end
+ e.open=e.st~="wait" and e.st~="walk" and e.st~="enter"
+ if e.st=="dying" then dying(e,e.x+10,e.y+8,50,50) return end
+ if e.st=="enter" or e.st=="walk" then
+  local d=e.st=="enter" and R+150-e.x or e.tx-e.x e.x=e.x+max(-.75,min(.75,d)) e.p=e.p*.9
+  if e.k%18==0 then snd("slam",e.x) end
+  if abs(d)<1 then if e.st=="enter" then e.n=0 go("wait") else local o={"mart","pour","mart","rain"} go(o[(e.n-1)%4+1]) end end
+ elseif e.st=="wait" then if e.k>(fast and 26 or 46) then e.n=e.n+1 e.tx=R+96+rnd(56) go("walk") end
+ elseif e.st=="mart" then -- e.p: -1 martelo erguido, 1 no chao
+  local k=(e.k-1)%64+1 if k<40 then e.p=max(-1,e.p-.05) elseif k<48 then e.p=min(1,e.p+.27) else e.p=max(0,e.p-.04) end
+  if k==12 then snd("winch",e.x) end
+  if k==47 then local w=add("wave",e.x-8,236) w.vx=fast and -2.2 or -1.9 snd("slam") SHK=7 for i=1,6 do smoke(e.x-8+rnd(20),246) end end
+  if k>=43 and k<54 and ov(P,{x=e.x-12,y=214,w=26,h=34}) then damage(2,e.x+14) end
+  if e.k>=(fast and 128 or 64) then go("cool") end
+ elseif e.st=="cool" then if e.k>34 then go("wait") end
+ elseif e.st=="pour" then
+  local i=(e.k-30)//15 if e.k>=30 and (e.k-30)%15==0 and i<(fast and 4 or 3) then local g=add("lava",e.x+22,e.y+6) g.vy=-2.4 g.vx=max(-2.6,min(1,(P.x+({0,-34,30,0})[i+1]-g.x)/66)) snd("spread",e.x) end
+  if e.k>124 then go("wait") end
+ elseif e.st=="rain" then
+  if e.k==1 then snd("groan") SHK=6 end
+  if e.k==18 then e.rn={} for i=1,5 do e.rn[i]=max(R+6,min(R+232,P.x+(i-3)*36+rnd(8)-4)) end end
+  if e.k>18 and e.k<62 and e.k%5==0 then for _,x in ipairs(e.rn) do spark(x+4,166,1,9,.4) end end
+  if e.k>=62 and (e.k-62)%9==0 and e.rn[(e.k-62)//9+1] then local g=add("lava",e.rn[(e.k-62)//9+1],164) g.vy=.4 end
+  if e.k>150 then go("wait") end
+ end
+ if ov(P,{x=e.x+16,y=e.y+14,w=42,h=50}) then damage(2,e.x+30) P.x=min(P.x,e.x+4) end
+end
+-- TURBINA V-3: voa. A grade abre quando ela atira ou sopra; na investida, abaixe
+function U.turbina(e)
+ local R=L.w*8-240 local fast=e.hp<e.mx/2 local function go(s) e.st=s e.k=0 end
+ if not ARENA then e.cx=R+280 e.cy=50 e.sp=.1 end
+ local r=arena(e,40) e.x=e.cx-22 e.y=e.cy-25 if not r then return end
+ local function vai(x,y,v) e.cx=e.cx+max(-v,min(v,(x-e.cx)*.08)) e.cy=e.cy+max(-v,min(v,(y-e.cy)*.08)) end
+ e.open=(e.st=="rajada" or e.st=="sopro") and e.k>24 BW=0
+ e.sp=e.sp+((e.st=="sopro" and .5 or e.st=="dash" and .4 or .16)-e.sp)*.05 e.an=(e.an or 0)+e.sp
+ if e.tm%14==0 then snd("rotor",e.cx) end
+ if e.st=="dying" then e.open=true e.cy=min(e.cy+.15,86) dying(e,e.cx-26,e.cy-26,52,52) return end
+ if e.st=="enter" then vai(R+192,58,1.2) if e.k>110 then e.n=0 go("wait") end
+ elseif e.st=="wait" then vai(R+192,58+sin(e.k*.08)*6,1.6) if e.k>(fast and 34 or 54) then e.n=e.n+1 local o={"rajada","dash","sopro","dash"} go(o[(e.n-1)%4+1]) end
+ elseif e.st=="rajada" then
+  vai(R+194,82,1.6)
+  if e.k==40 then snd("lock",e.cx) end
+  if e.k==56 or e.k==96 or fast and e.k==136 then local x,y=aim(e.cx-14,e.cy,1) local a=math.atan(y,x) for i=-1,1 do ebul(e.cx-14,e.cy,cos(a+i*.45)*1.6,sin(a+i*.45)*1.6) end snd("eshot",e.cx) end
+  if e.k>(fast and 170 or 138) then go("wait") end
+ elseif e.st=="sopro" then
+  vai(R+198,80,1.6) if e.k==20 or e.k==90 then snd("whoosh") end
+  if e.k>30 and e.k<200 then BW=-.5 if e.k%(fast and 32 or 40)==0 then local alto=rnd()<.5 local j=add("sucata",R+242,alto and 79 or 97) j.vx=-2.3 snd("crash",j.x) end end
+  if e.k>236 then go("wait") end
+ elseif e.st=="dash" then
+  local v=fast and 3.3 or 2.7
+  if e.k<50 then vai(R+202,68,1.6) e.cx=e.cx+(e.k>20 and rnd(3)-2 or 0) if e.k==14 then snd("charge") end
+  elseif not e.vt then e.cy=68 e.cx=max(R+34,e.cx-v) if e.cx<=R+34 then e.vt=e.k SHK=3 end
+  elseif e.k>e.vt+34 then e.cx=min(R+194,e.cx+v) if e.cx>=R+194 then e.vt=nil go("wait") end end
+  if e.k%5==0 and e.k>50 then smoke(e.cx+26,e.cy+rnd(20)-10) end
+ end
+ if ov(P,{x=e.cx-22,y=e.cy-25,w=44,h=50}) then damage(2,e.cx) end
+end
+-- TECELA E-4: pendurada no cabo. Cai em cima, estende fios eletricos, balanca e solta crias
+function U.tecela(e)
+ local R=L.w*8-240 local fast=e.hp<e.mx/2 local function go(s) e.st=s e.k=0 end
+ if not ARENA then e.cx=R+150 e.sy=-70 end
+ local r=arena(e,40) e.x=e.cx-20 e.y=e.sy+6 if not r then return end
+ local function vai(x,y,v) e.cx=e.cx+max(-v,min(v,(x-e.cx)*.1)) e.sy=e.sy+max(-v,min(v,(y-e.sy)*.1)) end
+ e.open=false
+ if e.st=="dying" then e.open=true if e.sy<64 then e.sy=min(64,e.sy+1.4) end dying(e,e.cx-24,e.sy+2,48,44) return end
+ if e.st=="enter" then vai(R+150,16,1.1) if e.k%16==0 then snd("winch",e.cx) end if e.k>120 then e.n=0 go("wait") end
+ elseif e.st=="wait" then vai(max(R+40,min(R+200,P.x+(P.x-R>120 and -70 or 70))),18+sin(e.k*.09)*4,1.3) if e.k>(fast and 30 or 50) then e.n=e.n+1 local o={"queda","teia","queda","bal","cria"} go(o[(e.n-1)%5+1]) end
+ elseif e.st=="queda" then
+  if e.k<44 then vai(max(R+12,min(R+228,P.x+5)),14,2.6) if e.k%8==0 then snd("winch",e.cx) end
+  elseif e.k==44 then snd("lock",e.cx)
+  elseif e.k>64 and not e.po then e.vy=e.vy+.35 e.sy=e.sy+e.vy if e.sy>=64 then e.sy=64 e.vy=0 e.po=e.k snd("slam") SHK=9 for i=1,8 do smoke(e.cx-24+rnd(48),110) end end
+  elseif e.po then local t=e.k-e.po e.open=t<(fast and 62 or 80) if not e.open then e.sy=e.sy-1.5 if t%10==0 then snd("winch",e.cx) end if e.sy<=18 then e.po=nil go("wait") end end end
+ elseif e.st=="teia" then
+  vai(R+120,30,1.6) e.open=e.k>20
+  if e.k==30 then local x=P.x+5 e.fi={x,x-58,x+58} if fast then e.fi[4]=x-116 e.fi[5]=x+116 end end
+  if e.k>30 and e.k<76 and e.k%8==0 then snd("relay",e.cx) end
+  if e.k>=76 and e.k<126 then if e.k%7==0 then snd("arc",e.cx) end for _,x in ipairs(e.fi) do if ov(P,{x=x-3,y=16,w=6,h=96}) then damage(2,x) end end end
+  if e.k>150 then e.fi=nil go("wait") end
+ elseif e.st=="bal" then
+  local a=.95 local t=e.k<50 and a or a*cos((e.k-50)*(fast and .064 or .055)) local x,y=R+120+sin(t)*96,-45+cos(t)*96
+  if e.k<50 then vai(x,y,2.4) if e.k==20 then snd("charge") end else e.cx=x e.sy=y if e.k%24==0 then snd("whoosh") end end
+  if e.k>50+6.283*2/(fast and .064 or .055) then go("wait") end
+ elseif e.st=="cria" then
+  vai(R+120,24,1.6) e.open=e.k>16
+  if e.k==40 or e.k==64 or fast and e.k==88 then local n=0 for _,o in ipairs(ES) do if o.t=="crawler" then n=n+1 end end if n<3 then local c=add("crawler",e.cx-7+(P.x>e.cx and -34 or 34),58) snd("chitter",e.cx) c.f=P.x>c.x and 1 or -1 end end
+  if e.k>130 then go("wait") end
+ end
+ if ov(P,{x=e.cx-20,y=e.sy+6,w=40,h=40}) then damage(2,e.cx) end
+end
 -- onde o tiro pega: 1 fere, 2 bate na couraca
 BH={}
 function BH.boss(e,s)
  if s.x>e.x+4 and s.x<e.x+26 and s.y>e.y+17 and s.y<e.y+42 then return e.open and 1 or 2 end
  if s.x>e.x+14 and s.x<e.x+50 and s.y>e.y and s.y<e.y+48 then return 2 end
+end
+function BH.cadinho(e,s)
+ local x,y=s.x-e.x,s.y-e.y if x>20 and x<50 and y>20 and y<42 then return e.open and 1 or 2 end
+ if x>20 and x<58 and y>10 and y<62 then return 2 end
+end
+function BH.turbina(e,s)
+ local x,y=abs(s.x-e.cx),abs(s.y-e.cy) if x<22 and y<19 then return e.open and 1 or x<14 and 2 end
+ if x*x+y*y<780 then return e.open and x>14 and y<19 and 1 or 2 end
+end
+function BH.tecela(e,s)
+ local x,y=abs(s.x-e.cx),s.y-e.sy if x<16 and y>20 and y<46 then return e.open and 1 or 2 end
+ if x<20 and y>8 and y<=20 then return 2 end
 end
 function BH.draga(e,s)
  if e.cy>262 then return end
@@ -669,10 +793,11 @@ function BH.draga(e,s)
  for _,g in ipairs(e.sg) do if abs(s.x-g.x)<9 and abs(s.y-g.y)<9 then return 2 end end
 end
 
+KO={miss=1,wave=1,glob=1,lava=1,brasa=1,sucata=1,crawler=1} -- somem quando o chefe cai
 function hurt(e,d)
  e.hp=e.hp-d e.fl=4 snd("ping",e.x)
  if e.hp>0 then return end
- if e.boss then e.st="dying" e.k=0 e.open=true EB={} for _,o in ipairs(ES) do if o.t=="miss" or o.t=="wave" or o.t=="glob" then o.dead=true end end return end
+ if e.boss then e.st="dying" e.k=0 e.open=true EB={} for _,o in ipairs(ES) do if KO[o.t] then o.dead=true end end return end
  e.dead=true boom(e.x+e.w/2,e.y+e.h/2) if e.t=="sent" then boom(e.x+e.w/2+3,e.y+4) end
  spark(e.x+e.w/2,e.y+e.h/2,12,14,1.8) spark(e.x+e.w/2,e.y+e.h/2,6,8,1.4) snd("boom",e.x) SHK=max(SHK,3)
  score=score+({crawler=100,drone=150,sent=300,turret=250,stalk=350,mine=120,guard=500,miss=50})[e.t]
@@ -811,6 +936,41 @@ function D.boss(e,x,y)
   elseif e.k<92 then local h=4+T%2 rect(0,cy-h,cx-6,h*2,7) rect(0,cy-h+1,cx-6,h*2-2,8) rect(0,cy-2,cx-6,4,9) rect(0,cy-1,cx-6,2,5) end
  end
  if e.rc and e.rc>2 then flash(bx-3,by+25) end
+end
+function haste(x,y,a,b) local h=abs(a-x)>abs(b-y) for i=-3,3 do local c=abs(i)==3 and 0 or i==-2 and 5 or i<1 and 14 or 13 if h then line(x,y+i,a,b+i,c) else line(x+i,y,a+i,b,c) end end end
+function brasa(x,y,r,k) circ(x,y,r+1,6) circ(x,y,r,7) circ(x,y,r-2+k*.4,8) circ(x-1,y-1,max(1,r-3),9) end -- nucleo dos chefes
+function D.lava(e,x,y) circ(x+4,y+4,4,7) circ(x+4,y+4,3,8) circ(x+3,y+3,1,9) line(x+4,y+4,x+4-e.vx*3,y+4-e.vy*3,8) end
+function D.brasa(e,x,y) for i=0,12,2 do local h=(e.tm>76 and 1 or 2)+(T//4+i*3)%3 rect(x+i,y+6-h,2,h,i%4==0 and 8 or 7) if h>2 then pix(x+i,y+6-h,9) end end end
+function D.sucata(e,x,y) ms("junk",x,y,e.tm//5%2) end
+function D.cadinho(e,x,y)
+ if not ARENA then return end
+ y=y+((e.st=="walk" or e.st=="enter") and e.k//6%2 or 0) ms("cadinho",x,y)
+ if e.open then brasa(x+38,y+31,5,T//5%4) for i=0,4 do line(x+31+i*4,y+25,x+31+i*4,y+37,0) end else for i=0,3 do rect(x+30,y+26+i*3,17,2,13) line(x+30,y+26+i*3,x+46,y+26+i*3,14) end end
+ -- braco e martelo: e.p de -1 (erguido) a 1 (no chao)
+ local p=e.p or 0 local ax,ay,hx,hy=x+(p<0 and 42-p*6 or 42-p*14),y+(p<0 and 2+p*4 or 2+p*20),x+(p<0 and 11-p*14 or 11-p*12),y+(p<0 and 14+p*20 or 14+p*36)
+ haste(x+58,y+17,ax,ay) haste(ax,ay,hx+2,hy-7) circ(ax,ay,3,0) circ(ax,ay,2,14) ms("martelo",hx-10,hy-9) circ(x+58,y+18,4,0) circ(x+58,y+18,3,13) pix(x+57,y+17,14)
+end
+function D.turbina(e,x,y)
+ if not ARENA then return end
+ local cx,cy=x+22,y+25 ms("turbina",cx-30,cy-32)
+ for i=0,4 do local a=e.an+i*1.2566 local c,s,c2,s2=cos(a),sin(a),cos(a+.75),sin(a+.75) tri(cx+c*6,cy+s*6,cx+c*20,cy+s*20,cx+c2*20,cy+s2*20,13) line(cx+c*6,cy+s*6,cx+c*20,cy+s*20,14) end
+ ms("cubo",cx-12,cy-12) if e.fl>0 then white(false) end
+ if e.open then brasa(cx,cy,5,T//5%4) else circ(cx,cy,5,13) for i=-1,1 do line(cx-4,cy+i*3,cx+4,cy+i*3,0) end end
+ if BW~=0 then for i=1,14 do local b=(i*47+T*(3+i%3))%240 line(240-b,20+i*37%90,246-b+i%3*4,20+i*37%90,i%3==0 and 12 or 11) end end
+ if e.st=="dash" and e.k<50 and e.k%6<3 then line(0,93,cx-26,93,8) end
+end
+function D.tecela(e,x,y)
+ if not ARENA then return end
+ local cx,sy=x+20,y-6 local px,py=e.st=="bal" and e.k>49 and 120 or cx,0 line(px,py,cx-1,sy+4,14) line(px+1,py,cx,sy+4,13)
+ local ap=e.po and 1 or 0 for k=-1,1,2 do for i=0,2 do
+  local a,b=cx+k*12,sy+18+i*5 local jx,jy=cx+k*(34+i*7),sy-6+i*13+sin(T*.08+i)*2 local fx,fy=cx+k*(46+i*3-i*i*3),min(111,sy+24+i*16+sin(T*.08+i+k)*2)
+  if ap==1 then jx,jy,fx,fy=cx+k*(30+i*7),sy+2+i*8,cx+k*(38+i*9),111 end
+  for w=-1,2 do local c=w==0 and 14 or w==1 and 13 or 0 line(a,b+w,jx,jy+w,c) line(jx+w,jy,fx+w,fy,c) end circ(jx,jy,3,0) circ(jx,jy,2,14) end end
+ ms("tecela",cx-28,sy) if e.fl>0 then white(false) end
+ if e.open then brasa(cx,sy+33,5,T//5%4) else rect(cx-8,sy+29,17,9,13) for i=0,2 do line(cx-8,sy+29+i*3,cx+8,sy+29+i*3,14) end end
+ if e.st=="queda" and e.k>40 and not e.po and e.k%6<3 then line(cx-20,sy+46,cx-20,111,8) line(cx+20,sy+46,cx+20,111,8) end
+ if e.fi then local cc=floor(CX) for _,q in ipairs(e.fi) do local a=q-cc
+  if e.k<76 then if e.k%6<3 then line(a,16,a,111,4) end elseif e.k<126 then local px=a for yy=16,106,6 do local nx=yy>100 and a or a+rnd(7)-4 line(px-1,yy,nx-1,yy+6,3) line(px+1,yy,nx+1,yy+6,4) line(px,yy,nx,yy+6,5) px=nx end end end end
 end
 function tapa(c,x,y) map(c,L.y0+31,3,3,x,y,15) end
 function D.glob(e,x,y) circ(x+4,y+4,4,0) circ(x+4,y+4,3,11) circ(x+4,y+4,2,12) pix(x+3,y+3,5) line(x+4,y+4,x+4-e.vx*3,y+4-e.vy*3,12) end

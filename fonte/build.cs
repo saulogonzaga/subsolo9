@@ -273,13 +273,11 @@ public class Build {
     // comporta do nucleo e faixas
     c.Rect(29, 25, 19, 13, 0); c.Rect(30, 26, 17, 11, 6); c.Rect(31, 27, 15, 9, 7); c.Rect(33, 29, 11, 5, 8); c.H(34, 30, 8, 9); for (int i = 0; i < 5; i++) c.V(31 + i * 4, 25, 13, 0);
     c.Line(22, 22, 25, 36, 0); c.Line(55, 22, 52, 36, 0);
-    // braco do martelo
-    c.Cap(56, 22, 6, 61, 10, 4.4, RD, true); c.Cap(61, 9, 3.6, 40, 3, 3, G5, true);  // sobe e vem para a frente
-    c.Rect(3, 8, 16, 17, 13); c.Rect(3, 8, 16, 2, 5); c.Rect(3, 10, 16, 3, 14); c.V(3, 8, 17, 14); c.V(18, 8, 17, 0); for (int i = 0; i < 16; i++) for (int j = 0; j < 4; j++) c.Set(3 + i, 21 + j, (i + j) / 3 % 2 == 0 ? 8 : 0);
-    c.Cap(40, 3, 3, 11, 6, 2.6, G5, false); c.Ell(40, 3, 3, 3, RD); c.Rect(9, 4, 5, 5, 14); c.V(9, 4, 5, 5);
     // olho
     c.Rect(33, 20, 11, 4, 0); c.H(34, 21, 9, 7); c.H(34, 22, 9, 6); c.H(35, 21, 3, 9);
     Chefe(2, "cadinho", c);
+    c = new Cv(24, 24); c.Rect(2, 4, 17, 17, 13); c.Rect(2, 4, 17, 2, 5); c.Rect(2, 6, 17, 3, 14); c.V(2, 4, 17, 14); c.V(18, 4, 17, 0); c.Rect(9, 1, 5, 4, 14); c.V(9, 1, 4, 5); c.H(4, 11, 12, 0); c.H(4, 12, 12, 7);
+    for (int i = 0; i < 17; i++) for (int j = 0; j < 5; j++) c.Set(2 + i, 17 + j, (i + j) / 3 % 2 == 0 ? 8 : 0); Chefe(2, "martelo", c);
   }
   // Setor 3, TURBINA V-3: motor voador; o codigo gira as pas dentro do aro.
   static void Turbina() {
@@ -408,13 +406,8 @@ public class Build {
     OnFloor(L, 4, 5, (x, y) => { Door(c, x, y); L.E("door", x / 8, y / 8 + 5); }, 195);
     L.Cp(3, 14); L.Cp(49, 14); L.Cp(70, 14); L.Cp(96, 31); L.Cp(118, 31); L.Cp(144, 31); L.Cp(166, 14); PaintSolids(L); return L;
   }
-  // Setor 4: elevador. Linhas 0-16: corredores e as duas plataformas. Linhas 17-33, em blocos de 30 colunas:
-  // 0 = poco na saida, 1 = poco na chegada, 2 = trecho que se repete durante a descida.
-  static Level LElev() {
-    var L = new Level(4, 176, "ELEVADOR"); var c = L.main; FarE(L.far);
-    L.Room(0, 175, 3, 13); L.Acid(91, 94, 14, 16, 132);
-    L.Fill(14, 15, 12, 13, 1); L.Fill(22, 25, 12, 13, 1); L.Fill(24, 25, 10, 11, 1); L.Fill(103, 106, 12, 13, 1);
-    for (int k = 0; k < 3; k++) {
+  static void Poco(Level L, int k) {
+    var c = L.main;
       int x = k * 30; L.Room(x + 2, x + 27, 17, 33); if (k == 0) L.Room(x, x + 1, 20, 30); if (k == 1) L.Room(x + 28, x + 29, 20, 30);
       if (k == 0) L.Fill(x, x + 3, 31, 33, 1); if (k == 1) L.Fill(x + 26, x + 29, 31, 33, 1);
       int X = x * 8 + 16, Y = 136; c.Rect(X, Y, 208, 136, 15);
@@ -422,7 +415,15 @@ public class Build {
       foreach (int j in new[] { 8, 76 }) { Beam(c, X, Y + j, X + 208, BG); }
       foreach (int j in new[] { 24, 92 }) { Panel(c, X + 56, Y + j, 32, 32, BG); Panel(c, X + 120, Y + j, 32, 32, BG); Lamp(c, X + 96, Y + j); }
       Hazard(c, X + 88, Y + 60, 32); Vent(c, X + 96, Y + 112, BG);
-    }
+  }
+  static void Cabine(Cv c, int x) { int X = x * 8, Y = 112; c.Rect(X, Y, 176, 16, 15); c.H(X, Y, 176, 5); c.H(X, Y + 1, 176, 14); c.H(X, Y + 2, 176, 13); c.Rect(X, Y + 3, 176, 6, 0); for (int i = 0; i < 176; i++) for (int j = 0; j < 4; j++) if (((i + j) / 4) % 2 == 0) c.Set(X + i, Y + 4 + j, 8); c.H(X, Y + 9, 176, 14); c.H(X, Y + 10, 176, 13); c.H(X, Y + 11, 176, 0); for (int i = 0; i < 176; i += 16) { c.Line(X + i, Y + 11, X + i + 7, Y + 15, 13); c.Line(X + i + 8, Y + 15, X + i + 15, Y + 11, 13); } c.H(X, Y + 15, 176, 14); c.V(X, Y, 16, 14); c.V(X + 175, Y, 16, 13); }
+  // Setor 4: elevador. Linhas 0-16: corredores e as duas plataformas. Linhas 17-33, em blocos de 30 colunas:
+  // 0 = poco na saida, 1 = poco na chegada, 2 = trecho que se repete durante a descida.
+  static Level LElev() {
+    var L = new Level(4, 176, "ELEVADOR"); var c = L.main; FarE(L.far);
+    L.Room(0, 175, 3, 13); L.Acid(91, 94, 14, 16, 132);
+    L.Fill(14, 15, 12, 13, 1); L.Fill(22, 25, 12, 13, 1); L.Fill(24, 25, 10, 11, 1); L.Fill(103, 106, 12, 13, 1);
+    for (int k = 0; k < 3; k++) Poco(L, k);
     foreach (int x in new[] { 50, 120 }) { L.Room(x, x + 29, 0, 16); L.Fill(x, x + 1, 0, 2, 1); L.Fill(x, x + 3, 14, 16, 1); L.Fill(x + 26, x + 29, 14, 16, 1); L.Fill(x + 28, x + 29, 0, 2, 1); L.Fill(x + 4, x + 25, 14, 15, 1); L.rides.Add(new[] { x }); L.pits.Add(new[] { x, x + 29, 138, 1 }); }
     foreach (int x in new[] { 2, 18, 34, 84, 98, 110, 154, 166 }) for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) Panel(c, (x + i * 4) * 8, 48 + j * 32, 32, 32, BG);
     foreach (var q in new[] { new[] { 0, 50 }, new[] { 80, 120 }, new[] { 150, 176 } }) { Beam(c, q[0] * 8, 24, q[1] * 8, BG); HPipe(c, q[0] * 8, 40, q[1] * 8, BG); }
@@ -434,7 +435,7 @@ public class Build {
     OnFloor(L, 4, 5, (x, y) => { Door(c, x, y); L.E("door", x / 8, y / 8 + 5); }, 170);
     L.Cp(3, 14); L.Cp(46, 14); L.Cp(82, 14); L.Cp(116, 14); L.Cp(152, 14); PaintSolids(L);
     foreach (var b in new[] { new[] { 14, 12 }, new[] { 22, 12 }, new[] { 24, 12 }, new[] { 24, 10 }, new[] { 103, 12 }, new[] { 105, 12 } }) Box(c, b[0] * 8, b[1] * 8);
-    foreach (int x in new[] { 54, 124 }) { int X = x * 8, Y = 112; c.Rect(X, Y, 176, 16, 15); c.H(X, Y, 176, 5); c.H(X, Y + 1, 176, 14); c.H(X, Y + 2, 176, 13); c.Rect(X, Y + 3, 176, 6, 0); for (int i = 0; i < 176; i++) for (int j = 0; j < 4; j++) if (((i + j) / 4) % 2 == 0) c.Set(X + i, Y + 4 + j, 8); c.H(X, Y + 9, 176, 14); c.H(X, Y + 10, 176, 13); c.H(X, Y + 11, 176, 0); for (int i = 0; i < 176; i += 16) { c.Line(X + i, Y + 11, X + i + 7, Y + 15, 13); c.Line(X + i + 8, Y + 15, X + i + 15, Y + 11, 13); } c.H(X, Y + 15, 176, 14); c.V(X, Y, 16, 14); c.V(X + 175, Y, 16, 13); }
+    Cabine(c, 54); Cabine(c, 124);
     return L;
   }
 
@@ -531,8 +532,88 @@ public class Build {
     OnFloor(L, 3, 3, (x, y) => Console(c, x, y, BG), 37, 78, 120); Lamps(L, 8, 26, 38, 60, 78, 92, 120, 128, 142, 160, 172);
     L.E("arc", 11, 3); L.E("arc", 24, 3, 60); L.E("stalk", 28, 3); L.E("sent", 40, 12); L.E("drone", 50, 5); L.E("turret", 61, 3); L.E("i_hp", 59, 14);
     L.E("press", 82, 20); L.E("stalk", 89, 20); L.E("arc", 94, 20); L.E("sent", 99, 31); L.E("drone", 111, 22); L.E("i_hp", 119, 31); L.E("arc", 123, 20, 40); L.E("stalk", 132, 20); L.E("turret", 139, 20); L.E("sent", 143, 31);
-    L.E("i_hp", 148, 31); L.E("i_en", 150, 31); L.E("boss", 172, 31);
+    L.E("i_hp", 148, 31); L.E("stalk", 156, 20); L.E("sent", 163, 31); L.E("arc", 169, 20);
+    OnFloor(L, 4, 5, (x, y) => { Door(c, x, y); L.E("door", x / 8, y / 8 + 5); }, 175);
     L.Cp(3, 14); L.Cp(36, 12); L.Cp(58, 14); L.Cp(76, 31); L.Cp(120, 31); L.Cp(147, 31); PaintSolids(L); return L;
+  }
+
+  // Setor 2, parte 2: esteira sob prensas, subida, ponte, descida, lagoa de metal e a arena do cadinho.
+  static Level L2b() {
+    var L = new Level(2, 240, "FUNDI}C~AO"); L.part = 2; var c = L.main; Far2(L.far);
+    L.Room(0, 58, 20, 30); L.Belt(10, 25, 31); L.Acid(36, 45, 31, 33, 260); L.Plat(38, 29, 3); L.Plat(43, 29, 2);
+    L.Room(59, 70, 3, 30); L.Plat(65, 28, 5); L.Plat(60, 25, 5); L.Plat(65, 22, 5); L.Plat(60, 19, 5); L.Plat(65, 16, 6); L.zones.Add(new[] { 59, 70 });
+    L.Room(71, 132, 3, 13); L.Belt(78, 91, 14); L.Acid(97, 100, 14, 17, 132); L.Fill(118, 121, 12, 13, 1);
+    L.Room(133, 144, 3, 30); L.Plat(134, 17, 4); L.Plat(140, 20, 4); L.Plat(134, 24, 4); L.Plat(140, 27, 4); L.zones.Add(new[] { 133, 144 });
+    L.Room(145, 239, 20, 30); L.Acid(152, 165, 31, 33, 260); L.Plat(154, 29, 3); L.Plat(159, 27, 3); L.Plat(163, 29, 2); L.Belt(172, 187, 31); L.Plat(213, 28, 4); L.Plat(219, 28, 3);
+    for (int yo = 0; yo < 272; yo += 136) {
+      foreach (int x in new[] { 2, 46, 76, 118, 146, 206 }) for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) Panel(c, (x + i * 4) * 8, 24 + yo + j * 32, 32, 32, BG);
+      foreach (int x in new[] { 20, 36, 60, 92, 104, 134, 164, 184, 198, 222 }) Truss(c, x * 8, 24 + yo, 136 + yo, BG);
+      foreach (int x in new[] { 28, 72, 112, 172, 230 }) { VPipe(c, x * 8, yo, 136 + yo, BG); VFl(c, x * 8, 56 + yo, BG); }
+      HPipe(c, 0, 32 + yo, 240 * 8, BG); foreach (int x in new[] { 14, 40, 70, 96, 130, 160, 194 }) HJ(c, x * 8, 32 + yo, BG);
+      foreach (int x in new[] { 3, 119, 207 }) Fan(c, x * 8, 56 + yo, BG);
+    }
+    OnFloor(L, 4, 6, (x, y) => Tank(c, x, y, BG), 28, 104, 148, 200); OnFloor(L, 3, 3, (x, y) => Console(c, x, y, BG), 5, 52, 74, 168); Lamps(L, 6, 18, 32, 46, 56, 74, 86, 102, 116, 128, 148, 158, 170, 182, 196, 212, 224, 234);
+    L.E("i_hp", 7, 31); L.E("press", 13, 20); L.E("press", 19, 20, 50); L.E("press", 25, 20, 100); L.E("crawler", 31, 31); L.E("drone", 48, 23); L.E("sent", 52, 31);
+    L.E("jet", 66, 22, 30); L.E("turret", 68, 3); L.E("crawler", 84, 14); L.E("press", 89, 3); L.E("drone", 99, 5); L.E("sent", 107, 14); L.E("press", 111, 3); L.E("press", 115, 3, 60); L.E("i_en", 120, 12); L.E("sent", 128, 14);
+    L.E("turret", 141, 3); L.E("drone", 157, 22); L.E("i_hp", 160, 27); L.E("press", 174, 20); L.E("press", 180, 20, 75); L.E("crawler", 178, 31); L.E("sent", 191, 31); L.E("turret", 199, 20); L.E("i_hp", 206, 31); L.E("i_en", 208, 31); L.E("cadinho", 232, 31);
+    L.Cp(3, 31); L.Cp(34, 31); L.Cp(56, 31); L.Cp(73, 14); L.Cp(103, 14); L.Cp(147, 31); L.Cp(169, 31); L.Cp(202, 31); PaintSolids(L); return L;
+  }
+  // Setor 3, parte 2: ponte de vento, descida, galeria com vento contra e a favor, coluna de subida e a arena da turbina.
+  static Level LVentB() {
+    var L = new Level(3, 240, "VENTILA}C~AO"); L.part = 2; var c = L.main; FarV(L.far);
+    L.Room(0, 50, 3, 13); L.Acid(14, 23, 14, 17, 132); L.Wind(14, 23, 8, 17, 0, 34); L.Wind(30, 42, 3, 13, 50, 0); L.Fill(36, 38, 12, 13, 1);
+    L.Room(51, 60, 3, 30); L.Plat(51, 17, 4); L.Plat(57, 21, 4); L.Plat(51, 26, 4); L.Wind(51, 60, 12, 28, 0, 11); L.zones.Add(new[] { 51, 60 });
+    L.Room(61, 140, 20, 30); L.Acid(72, 75, 31, 33, 260); L.Wind(66, 80, 20, 33, -30, 0); L.Fill(86, 88, 29, 30, 1); L.Wind(100, 103, 22, 30, 0, 34); L.Fill(104, 114, 25, 30, 1); L.Acid(121, 125, 31, 33, 260); L.Wind(117, 129, 20, 33, 45, 0);
+    L.Room(141, 152, 3, 30); L.Fill(149, 152, 22, 30, 1); L.Plat(145, 20, 4); L.Wind(141, 144, 19, 30, 0, 34); L.Wind(149, 152, 7, 21, 0, 34); L.zones.Add(new[] { 141, 152 });
+    L.Room(153, 239, 3, 13); L.Acid(163, 176, 14, 17, 132); L.Wind(163, 176, 10, 17, 0, 34); L.Fill(169, 171, 3, 5, 1); L.Wind(184, 196, 3, 13, -50, 0); L.Fill(190, 191, 12, 13, 1);
+    for (int yo = 0; yo < 272; yo += 136) {
+      foreach (int x in new[] { 2, 26, 62, 90, 128, 154, 178, 214 }) for (int i = 0; i < 2; i++) Louver(c, (x + i * 6) * 8, 72 + yo, 48, 32, BG);
+      Duct(c, 0, 40 + yo, 240 * 8, BG);
+      foreach (int x in new[] { 24, 46, 78, 104, 142, 168, 200, 232 }) { VPipe(c, x * 8, yo, 136 + yo, BG); VFl(c, x * 8, 32 + yo, BG); VFl(c, x * 8, 64 + yo, BG); }
+    }
+    OnFloor(L, 3, 3, (x, y) => Console(c, x, y, BG), 5, 64, 132, 156, 204); Lamps(L, 8, 26, 34, 46, 64, 84, 96, 118, 132, 158, 180, 198, 212, 224, 236);
+    foreach (var f in new[] { new[] { 18, 8, 22 }, new[] { 56, 14, 26 }, new[] { 83, 26, 22 }, new[] { 112, 22, 16 }, new[] { 146, 15, 26 }, new[] { 172, 8, 20 } }) L.E("fan", f[0], f[1], f[2]);
+    L.E("i_hp", 7, 14); L.E("crawler", 10, 14); L.E("mine", 19, 5); L.E("sent", 28, 14); L.E("mine", 40, 6); L.E("crawler", 46, 14); L.E("turret", 54, 3); L.E("mine", 58, 14);
+    L.E("sent", 79, 31); L.E("mine", 90, 25); L.E("crawler", 95, 31); L.E("i_en", 98, 31); L.E("sent", 111, 25); L.E("turret", 118, 20); L.E("mine", 123, 24); L.E("i_hp", 131, 31); L.E("sent", 136, 31);
+    L.E("mine", 146, 15); L.E("mine", 151, 8); L.E("mine", 167, 7); L.E("mine", 174, 8); L.E("sent", 181, 14); L.E("crawler", 194, 14); L.E("mine", 199, 7); L.E("i_hp", 206, 14); L.E("i_en", 208, 14); L.E("turbina", 230, 8);
+    L.Cp(3, 14); L.Cp(26, 14); L.Cp(48, 14); L.Cp(63, 31); L.Cp(83, 31); L.Cp(117, 31); L.Cp(138, 31); L.Cp(156, 14); L.Cp(179, 14); L.Cp(202, 14); PaintSolids(L); return L;
+  }
+  // Setor 4, parte 2: corredores, uma descida e o poco da tecela. As linhas 17-33 guardam as paredes do poco, como na parte 1.
+  static Level LElevB() {
+    var L = new Level(4, 240, "ELEVADOR"); L.part = 2; var c = L.main; FarE(L.far);
+    L.Room(0, 239, 3, 13); L.Acid(27, 30, 14, 16, 132); L.Acid(56, 60, 14, 16, 132); L.Acid(151, 154, 14, 16, 132); L.Acid(170, 174, 14, 16, 132);
+    L.Fill(18, 19, 12, 13, 1); L.Fill(43, 48, 12, 13, 1); L.Fill(45, 46, 10, 11, 1); L.Fill(160, 163, 12, 13, 1); L.Fill(184, 185, 12, 13, 1);
+    for (int k = 0; k < 3; k++) Poco(L, k);
+    foreach (int x in new[] { 90 }) { L.Room(x, x + 29, 0, 16); L.Fill(x, x + 1, 0, 2, 1); L.Fill(x, x + 3, 14, 16, 1); L.Fill(x + 26, x + 29, 14, 16, 1); L.Fill(x + 28, x + 29, 0, 2, 1); L.Fill(x + 4, x + 25, 14, 15, 1); L.rides.Add(new[] { x }); L.pits.Add(new[] { x, x + 29, 138, 1 }); }
+    L.Room(212, 237, 0, 2);
+    foreach (int x in new[] { 2, 34, 66, 122, 138, 178, 194, 214, 226 }) for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) Panel(c, (x + i * 4) * 8, 48 + j * 32, 32, 32, BG);
+    foreach (var q in new[] { new[] { 0, 90 }, new[] { 120, 210 } }) { Beam(c, q[0] * 8, 24, q[1] * 8, BG); HPipe(c, q[0] * 8, 40, q[1] * 8, BG); }
+    foreach (int x in new[] { 12, 28, 60, 76, 132, 156, 188, 204 }) { VPipe(c, x * 8, 40, 136, BG); VFl(c, x * 8, 72, BG); }
+    OnFloor(L, 3, 3, (x, y) => Console(c, x, y, BG), 7, 64, 86, 126, 202); Lamps(L, 9, 24, 36, 52, 66, 82, 122, 138, 148, 166, 180, 198);
+    L.E("i_hp", 6, 14); L.E("crawler", 13, 14); L.E("guard", 23, 14); L.E("drone", 32, 6); L.E("sent", 38, 14); L.E("turret", 50, 3); L.E("i_en", 45, 10); L.E("drone", 58, 5); L.E("guard", 66, 14); L.E("sent", 74, 14); L.E("i_hp", 82, 14);
+    L.E("i_en", 124, 14); L.E("crawler", 133, 14); L.E("guard", 141, 14); L.E("drone", 153, 5); L.E("sent", 161, 12); L.E("turret", 167, 3); L.E("drone", 172, 6); L.E("crawler", 180, 14); L.E("guard", 192, 14); L.E("i_hp", 205, 14); L.E("i_en", 208, 14); L.E("tecela", 228, 6);
+    L.Cp(3, 14); L.Cp(33, 14); L.Cp(63, 14); L.Cp(84, 14); L.Cp(123, 14); L.Cp(147, 14); L.Cp(177, 14); L.Cp(200, 14); PaintSolids(L);
+    foreach (var b in new[] { new[] { 18, 12 }, new[] { 43, 12 }, new[] { 45, 12 }, new[] { 47, 12 }, new[] { 45, 10 }, new[] { 160, 12 }, new[] { 162, 12 }, new[] { 184, 12 } }) Box(c, b[0] * 8, b[1] * 8);
+    Cabine(c, 94); return L;
+  }
+  // Setor 5, parte 2: arcos em sequencia, fosso largo, descida, prensas e a arena da escavadeira.
+  static Level L3b() {
+    var L = new Level(5, 240, "N{UCLEO"); L.part = 2; var c = L.main; Far3(L.far);
+    L.Room(0, 79, 3, 13); L.Fill(20, 25, 12, 13, 1); L.Acid(33, 36, 14, 17, 132); L.Acid(44, 57, 14, 17, 132); L.Plat(46, 12, 3); L.Plat(51, 10, 3); L.Plat(55, 12, 2);
+    L.Room(80, 89, 3, 30); L.Plat(80, 17, 4); L.Plat(86, 20, 4); L.Plat(80, 24, 4); L.Plat(86, 27, 4); L.zones.Add(new[] { 80, 89 });
+    L.Room(90, 239, 20, 30); L.Acid(103, 106, 31, 33, 260); L.Fill(114, 124, 29, 30, 1); L.Fill(118, 121, 27, 28, 1); L.Acid(134, 147, 31, 33, 260); L.Plat(136, 29, 3); L.Plat(141, 27, 3); L.Plat(145, 29, 2); L.Fill(166, 172, 20, 24, 1); L.Acid(182, 185, 31, 33, 260); L.Plat(211, 27, 4);
+    for (int yo = 0; yo < 272; yo += 136) {
+      foreach (int x in new[] { 4, 38, 62, 92, 124, 150, 188 }) for (int i = 0; i < 2; i++) for (int j = 0; j < 3; j++) Panel(c, (x + i * 4) * 8, 24 + yo + j * 32, 32, 32, BG);
+      foreach (int x in new[] { 14, 48, 74, 104, 136, 164, 204 }) { VPipe(c, x * 8, yo, 136 + yo, BG); VFl(c, x * 8, 40 + yo, BG); VFl(c, x * 8, 80 + yo, BG); }
+      HPipe(c, 0, 32 + yo, 206 * 8, BG); foreach (int x in new[] { 10, 24, 52, 70, 84, 98 }) HJ(c, x * 8, 32 + yo, BG);
+      foreach (int x in new[] { 5, 93, 189 }) Fan(c, x * 8, 56 + yo, BG);
+    }
+    foreach (int x in new[] { 212, 224, 235 }) Truss(c, x * 8, 160, 272, BG); HPipe(c, 208 * 8, 160, 240 * 8, BG);
+    OnFloor(L, 3, 3, (x, y) => Console(c, x, y, BG), 28, 66, 110, 176); Lamps(L, 6, 22, 38, 60, 76, 94, 110, 126, 142, 156, 176, 194, 210, 222, 234);
+    L.E("i_hp", 6, 14); L.E("arc", 12, 3); L.E("arc", 17, 3, 65); L.E("sent", 23, 12); L.E("arc", 40, 3, 30); L.E("drone", 51, 5); L.E("stalk", 61, 3); L.E("turret", 67, 3); L.E("sent", 72, 14); L.E("i_en", 76, 14);
+    L.E("stalk", 95, 20); L.E("arc", 100, 20); L.E("sent", 110, 31); L.E("turret", 119, 20); L.E("arc", 126, 20); L.E("arc", 130, 20, 65); L.E("drone", 141, 22); L.E("i_hp", 142, 27); L.E("press", 153, 20); L.E("press", 158, 20, 50); L.E("press", 163, 20, 100); L.E("crawler", 169, 31);
+    L.E("stalk", 178, 20); L.E("guard", 192, 31); L.E("arc", 197, 20); L.E("i_hp", 203, 31); L.E("i_en", 205, 31); L.E("boss", 230, 31);
+    L.Cp(3, 14); L.Cp(27, 14); L.Cp(42, 14); L.Cp(59, 14); L.Cp(92, 31); L.Cp(112, 31); L.Cp(132, 31); L.Cp(150, 31); L.Cp(174, 31); L.Cp(201, 31); PaintSolids(L); return L;
   }
 
   // ---------------------------------------------------------------- SAIDA
@@ -578,7 +659,7 @@ public class Build {
       }
       if (b < 0 || usou) log.AppendLine("sprites" + (b < 0 ? " comuns" : " com o chefe " + (b + 1)) + ": " + dic.Count + "/256");
     }
-    var lv = new[] { L1(), L1b(), L2(), LVent(), LElev(), L3() }; var tids = new Dictionary<string, int>[NB]; data.Append("}\nLV={\n");
+    var lv = new[] { L1(), L1b(), L2(), L2b(), LVent(), LVentB(), LElev(), LElevB(), L3(), L3b() }; var tids = new Dictionary<string, int>[NB]; data.Append("}\nLV={\n");
     { var bl = new byte[32]; for (int i = 0; i < 32; i++) bl[i] = 0xff; for (int b = 0; b < NB; b++) { tids[b] = new Dictionary<string, int>(); tids[b]["0" + Convert.ToBase64String(bl)] = 0; Array.Copy(bl, 0, tilB[b], 0, 32); } }
     for (int n = 0; n < lv.Length; n++) {
       var L = lv[n]; int bk = L.n - 1, li = L.part - 1; var tid = tids[bk];

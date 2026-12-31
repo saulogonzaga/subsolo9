@@ -50,6 +50,16 @@ local function lights()
    local a,b,g=e.cx-cx,e.cy-cy,e.f or 1
    if e.open and b<140 then lt(1,a+g*6,b,34,255,120,50,.9) end
    if e.st=="wait" then lt(1,a,122,40,130,255,190,min(1,e.k/40)) elseif e.st=="jato" and e.k>50 and e.k<126 then for i=20,240,40 do lt(1,a+g*i,b,40,120,180,255,e.k<84 and .3 or 1.1) end end
+  elseif e.t=="cadinho" and ARENA then
+   if e.open then lt(1,x+38,y+31,36,255,120,50,1) end lt(1,x+36,y+2,44,255,170,80,.7)
+   if e.st=="rain" and e.k>18 and e.k<62 then for _,q in ipairs(e.rn) do lt(1,q+4-cx,164-cy,26,255,140,60,.4+e.k/90) end end
+  elseif e.t=="turbina" and ARENA then lt(1,x+22,y+25,e.open and 44 or 24,255,120,50,e.open and 1.1 or .5) if e.st=="dash" and e.k<50 then lt(1,x-6,y+25,46,255,90,50,e.k/40) end
+  elseif e.t=="tecela" and ARENA then
+   lt(1,x+20,y+14,80,150,190,230,.55)
+   if e.open then lt(1,x+20,y+27,36,255,120,50,1) end
+   if e.fi then for _,q in ipairs(e.fi) do if e.k<76 then lt(1,q-cx,106,26,120,180,255,e.k/90) elseif e.k<126 then for i=26,110,42 do lt(1,q-cx,i,44,110,170,255,1.1+T*7%5*.08) end end end end
+  elseif e.t=="lava" then lt(1,x+4,y+4,32,255,150,60,1.1)
+  elseif e.t=="brasa" then if e.tm<80 then lt(1,x+7,y+2,30,255,130,50,.8) end
   elseif e.t=="glob" then lt(1,x+4,y+4,28,130,255,190,.8)
   elseif e.t=="arc" and e.on then for a=8,e.fy-e.y,30 do lt(1,x+4,y+a,40,110,170,255,1.1+T*7%5*.08) end
   elseif e.t=="mine" and e.k and e.k%8<4 then lt(1,x+6,y+6,34,255,90,50,1)
