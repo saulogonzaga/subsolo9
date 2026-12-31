@@ -33,6 +33,10 @@ public class MainActivity extends Activity {
             getWindow().getAttributes().layoutInDisplayCutoutMode =
                     WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
         }
+        // o jogo anda a 60 quadros por segundo; em tela de 90 ou 120 Hz o ritmo ficaria irregular
+        WindowManager.LayoutParams janela = getWindow().getAttributes();
+        janela.preferredRefreshRate = 60f;
+        getWindow().setAttributes(janela);
         tela = new WebView(this);
         tela.setBackgroundColor(Color.BLACK);
         tela.setOverScrollMode(View.OVER_SCROLL_NEVER);

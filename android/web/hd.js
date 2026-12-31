@@ -63,6 +63,7 @@ function monta(m){ // m: memoria do TIC-80
       case 10: trian([...tri,v(0),v(1)],c); a+=4; break;
       case 11: claro=!!c; a+=2; break;
       case 12: case 13: case 14: {const n=v(3); let s=''; for(let i=0;i<n;i++)s+=String.fromCharCode(m[a+8+i]); textos.push([k,acentos(s),v(0),v(1),c,v(2)]); a+=8+n; break}
+      case 15: {const x=v(0),y=v(1); a+=4; for(let i=0;i<c;i++){const d=m[a++]; px(x+i,y+(d>>4)-8,d&15)} break}
       default: a=fim;
     }
   }
@@ -77,60 +78,69 @@ function monta(m){ // m: memoria do TIC-80
 }
 
 // ------------------------------------------------ programas da placa de video
-const VS='#version 300 es\nout vec2 uv;void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);uv=p*.5+.5;gl_Position=vec4(p,0,1);}';
-const CAB='#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;in vec2 uv;out vec4 o;\n';
+// O que pesa em celular e o numero de pontos calculados. Por isso a luz e somada em 240x136 (cor + direcao media),
+// o relevo e o brilho em 480x272, e so a cena final roda em resolucao alta, com uma conta por ponto.
+const VS='#version 300 es\nuniform vec2 tr;uniform float vira;out vec2 uv;void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);uv=p*.5+.5;if(vira>.5)uv.y=1.-uv.y;uv-=tr;gl_Position=vec4(p,0,1);}';
+const CAB='#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;in vec2 uv;layout(location=0) out vec4 o;\n';
 const FS={
 // alisa os degraus dos pixels, dobrando o tamanho (EPX), nas quatro camadas de uma vez
 dobra:`uniform sampler2D t;
 vec4 f(ivec2 p){return texelFetch(t,clamp(p,ivec2(0),textureSize(t,0)-1),0);}
 void main(){ivec2 q=ivec2(gl_FragCoord.xy),p=q>>1;vec4 C=f(p),U=f(p+ivec2(0,-1)),D=f(p+ivec2(0,1)),L=f(p+ivec2(-1,0)),R=f(p+ivec2(1,0));
 vec4 ok=vec4(notEqual(U,D))*vec4(notEqual(L,R));vec4 A=(q.y&1)==0?U:D,B=(q.x&1)==0?L:R;o=mix(C,B,ok*vec4(equal(A,B)));}`,
-// altura de cada camada: juntas pretas sao fundas, cor clara e alta
+// altura de cada camada: juntas pretas sao fundas, cor clara e alta. R guarda o corpo dos personagens
 altura:`uniform sampler2D t;uniform vec3 pal[16];uniform float esc;
-float h(float v,float s){int i=int(v*255.+.5);if(i==255)return 0.;i&=15;if(i==0)return 0.;vec3 c=pal[i];float l=max(c.r,max(c.g,c.b));return s>0.?1.3+1.2*l:1.7+.9*l;}
-void main(){vec4 v=texelFetch(t,ivec2(gl_FragCoord.xy),0);o=vec4(h(v.r,0.),h(v.g,0.),h(v.b,0.),h(v.a,1.))*esc;}`,
-corpo:`uniform sampler2D t;void main(){int i=int(texelFetch(t,ivec2(gl_FragCoord.xy),0).a*255.+.5);o=vec4(i<16?1.:0.);}`,
-borra:`uniform sampler2D t;uniform vec2 d;uniform float s;void main(){vec4 c=vec4(0);float n=0.;int r=int(ceil(s*2.4));for(int i=-r;i<=r;i++){float w=exp(-.5*float(i*i)/(s*s));c+=texture(t,uv+d*float(i))*w;n+=w;}o=c/n;}`,
+float h(float v,vec2 k){int i=int(v*255.+.5);if(i==255)return 0.;i&=15;if(i==0)return 0.;vec3 c=pal[i];return k.x+k.y*max(c.r,max(c.g,c.b));}
+void main(){vec4 v=texelFetch(t,ivec2(gl_FragCoord.xy),0);o=vec4(v.a<.9?1.:0.,vec3(h(v.g,vec2(1.7,.9)),h(v.b,vec2(1.7,.9)),h(v.a,vec2(1.3,1.2)))*esc);}`,
+// dois borroes em um: largo no corpo (R), curto nas alturas; cada leitura ja soma dois pontos vizinhos
+borraAlt:`uniform sampler2D t;uniform vec2 d;void main(){vec4 c=texture(t,uv)*vec4(.1173,.3991,.3991,.3991);
+c+=(texture(t,uv+d*1.2)+texture(t,uv-d*1.2))*vec4(0.,.3004,.3004,.3004);
+c.r+=(texture(t,uv+d*1.47).r+texture(t,uv-d*1.47).r)*.2110+(texture(t,uv+d*3.43).r+texture(t,uv-d*3.43).r)*.1424+(texture(t,uv+d*5.4).r+texture(t,uv-d*5.4).r)*.0667+(texture(t,uv+d*7.4).r+texture(t,uv-d*7.4).r)*.0212;o=c;}`,
+borra:`uniform sampler2D t;uniform vec2 d;uniform vec4 k,w;uniform float w0;void main(){vec3 c=texture(t,uv).rgb*w0;for(int i=0;i<4;i++)c+=(texture(t,uv+d*k[i]).rgb+texture(t,uv-d*k[i]).rgb)*w[i];o=vec4(c,1);}`,
 copia:`uniform sampler2D t;void main(){o=texture(t,uv);}`,
 emite:`uniform sampler2D t;uniform vec3 pal[16];
-vec3 e(ivec2 p){vec4 v=texelFetch(t,p,0);int s=int(v.a*255.+.5),m=int(v.g*255.+.5),b=int(v.b*255.+.5);if(s<255)return s>15?pal[s&15]:vec3(0);if(b<255)return vec3(0);return m>15&&m<255?pal[m&15]*vec3(1.,.9,.7):vec3(0);}
-void main(){ivec2 p=ivec2(gl_FragCoord.xy)*2;o=vec4((e(p)+e(p+ivec2(1,0))+e(p+ivec2(0,1))+e(p+ivec2(1,1)))*.25,1);}`,
-cena:`uniform sampler2D t,alt,crp;uniform vec3 pal[16];uniform vec4 la[32],lb[32];uniform int n;uniform float ras[${RAIOS}];uniform vec4 fei;uniform vec2 tam;uniform float esc,escuro;
-const vec3 Ld=normalize(vec3(-.52,-.62,.59));
-vec4 A(vec2 p){return texture(alt,p)/esc;}
-void main(){
- vec2 P=vec2(uv.x*240.,uv.y*136.);
- vec3 c0=vec3(0),c1=vec3(0),c2=vec3(0),c3=vec3(0),em=vec3(0);float m1=0.,m2=0.,m3=0.,me=0.;
- for(int k=0;k<4;k++){vec2 j=(vec2(k&1,k>>1)-.5)*.5/tam;vec4 v=texture(t,uv+j)*255.;ivec4 i=ivec4(v+.5);
-  c0+=pal[i.r&15];if(i.g<255){c1+=pal[i.g&15];m1++;}if(i.b<255){c2+=pal[i.b&15];m2++;}if(i.a<255){c3+=pal[i.a&15];m3++;}
-  int e=i.a<255?i.a:i.b<255?0:i.g<255?i.g:0;if(e>15){me++;em+=pal[e&15];}}
- float a1=m1*.25,a2=m2*.25,a3=m3*.25,ek=me*.25;
- vec3 col=mix(mix(mix(c0*.25,c1/max(m1,1.),a1),c2/max(m2,1.),a2),c3/max(m3,1.),a3);
- vec2 d=vec2(.35/240.,.35/136.);vec4 gx=(A(uv+vec2(d.x,0))-A(uv-vec2(d.x,0)))/.7,gy=(A(uv+vec2(0,d.y))-A(uv-vec2(0,d.y)))/.7;
- vec2 dc=vec2(.7/240.,.7/136.);
- #define V(p) (3.6*smoothstep(.42,1.,texture(crp,p).r))
- vec2 gc=vec2(V(uv+vec2(dc.x,0))-V(uv-vec2(dc.x,0)),V(uv+vec2(0,dc.y))-V(uv-vec2(0,dc.y)))/1.4;
- #define NR(g,k) normalize(vec3(-(g)*(k),1.))
- vec3 N=mix(mix(mix(NR(vec2(gx.r,gy.r),.45),NR(vec2(gx.g,gy.g),.8),a1),NR(vec2(gx.b,gy.b),.8),a2),NR(vec2(gx.a,gy.a)+gc,.62),a3);N=normalize(N);
- float z=mix(mix(mix(1.,8.,a1),21.,a2),19.,a3),sp=mix(mix(mix(.05,.3,a1),.28,a2),.75,a3),gan=mix(mix(1.25,.98,a2),.86,a3);
- float amb=mix(.42,.085,escuro),key=mix(.95,.13,escuro),bo=1.+(1.9*a3+.45*a2*(1.-a3))*escuro; // personagens e piso nunca somem no escuro
- vec3 L=(amb*(.82-.28*N.y)+key*max(dot(N,Ld),0.)/Ld.z*vec3(.93,1.,1.06))*bo*vec3(.9,1.,.97);
- vec3 S=vec3(pow(max(dot(N,normalize(Ld+vec3(0,0,1))),0.),38.)*key*.55);
- for(int i=0;i<n;i++){vec3 D=vec3(la[i].xy-P,max(la[i].z-z*.6,5.));float d2=dot(D.xy,D.xy),r=la[i].w,at=1./pow(1.+d2/(r*r)*2.2,1.6);
+void main(){vec4 v=texelFetch(t,ivec2(gl_FragCoord.xy),0);int s=int(v.a*255.+.5),m=int(v.g*255.+.5),b=int(v.b*255.+.5);
+o=vec4(s<255?(s>15?pal[s&15]:vec3(0)):b<255?vec3(0):m>15&&m<255?pal[m&15]*vec3(1.,.9,.7):vec3(0),1);}`,
+soma:`uniform sampler2D b1,b2,b3,b4;void main(){o=vec4((texture(b1,uv).rgb*.5+texture(b2,uv).rgb*.5+texture(b3,uv).rgb*.42+texture(b4,uv).rgb*.3)*.675,1);}`,
+luz:`layout(location=1) out vec4 dir;uniform sampler2D t;uniform vec4 la[32],lb[32];uniform int n;uniform float ras[${RAIOS}];uniform vec4 fei;
+void main(){vec2 P=gl_FragCoord.xy;vec4 v=texelFetch(t,ivec2(P),0);bool piso=v.b<.99&&v.a>.99;float z=v.a<.99?19.:v.b<.99?21.:v.g<.99?8.:1.;
+ vec3 L=vec3(0),Q=vec3(0);float W=1e-4;
+ for(int i=0;i<n;i++){vec3 D=vec3(la[i].xy-P,max(la[i].z-z*.6,5.));float d2=dot(D.xy,D.xy),r=la[i].w,at=pow(1.+d2/(r*r)*2.2,-1.6);
   if(lb[i].w<.5){float b=max(-D.y,0.),k=D.x/(20.+.55*b);at*=(.12+.88*smoothstep(-3.,3.,-D.y))*exp(-k*k);}
-  if(at<.004)continue;vec3 l=normalize(D);L+=lb[i].rgb*at*max(dot(N,l),0.)*1.25;S+=lb[i].rgb*at*pow(max(dot(N,normalize(l+vec3(0,0,1))),0.),30.)*.8;}
- // feixe do capacete
+  vec3 c=lb[i].rgb*at;float w=c.r+c.g+c.b;L+=c;W+=w;Q+=normalize(D)*w;}
  float nev=0.;
  if(fei.w>.5){vec2 q=P-fei.xy;q.x*=fei.z;float r=length(q),t=atan(q.y,q.x)-.10;
   if(q.x>0.&&abs(t)<.449){float u=(t/.9+.5)*${RAIOS-1}.;int i=int(u);float lim=mix(ras[i],ras[min(i+1,${RAIOS-1})],fract(u));
-   float fo=exp(-t*t/.035)+.22*exp(-t*t/.0035),vis=1.-smoothstep(lim+3.,lim+11.,r),at=fo*vis*smoothstep(1.,9.,r)/(1.+r*r/9000.);
-   vec3 cb=vec3(.80,.93,1.),l=normalize(vec3(-q.x*fei.z*.55,-q.y,24.));L+=cb*at*3.4*max(dot(N,l),0.);S+=cb*at*pow(max(dot(N,normalize(l+vec3(0,0,1))),0.),24.)*1.1;
-   nev=fo*(1.-smoothstep(lim-2.,lim+2.,r))*smoothstep(1.,7.,r)/(1.+r*r/3200.)*(1.-.7*a2);}}
- vec3 f=col*L*gan+S*sp*.5*(.3+max(col.r,max(col.g,col.b)));
- f=mix(f,em/max(me,1.)*1.35,ek)+nev*vec3(.62,.80,.95)*.26;o=vec4(f*.5,1);}`,
-fim:`uniform sampler2D t,b1,b2,b3,b4;uniform vec2 tr;uniform float q;
-void main(){vec2 p=vec2(uv.x,1.-uv.y)-tr;vec3 c=texture(t,p).rgb*2.+(texture(b1,p).rgb*.5+texture(b2,p).rgb*.5+texture(b3,p).rgb*.42+texture(b4,p).rgb*.3)*1.35;
-c=mix(c,.7+.3*tanh((c-.7)/.3),step(.7,c));c=pow(max(c,0.),vec3(.94));c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;o=vec4(c,1);}`};
+   float fo=exp(-t*t/.035)+.22*exp(-t*t/.0035);vec3 c=vec3(.80,.93,1.)*(2.72*fo*(1.-smoothstep(lim+3.,lim+11.,r))*smoothstep(1.,9.,r)/(1.+r*r/9000.));
+   float w=c.r+c.g+c.b;L+=c;W+=w;Q+=normalize(vec3(-q.x*fei.z*.55,-q.y,24.))*w;
+   nev=fo*(1.-smoothstep(lim-2.,lim+2.,r))*smoothstep(1.,7.,r)/(1.+r*r/3200.)*(piso?.3:1.);}}
+ o=vec4(L*.2,nev);dir=vec4(Q/W*.5+.5,1);}`,
+cena:`uniform sampler2D t,alt,lz,dr,bl;uniform vec3 pal[16];uniform float esc,escuro;
+const vec3 Ld=vec3(-.519,-.619,.589),Hd=vec3(-.2911,-.3472,.8914);
+vec3 c0,c1,c2,c3,em;float m1,m2,m3,me;
+void soma(vec4 v){ivec4 i=ivec4(v*255.+.5);c0+=pal[i.r&15];if(i.g<255){c1+=pal[i.g&15];m1++;}if(i.b<255){c2+=pal[i.b&15];m2++;}if(i.a<255){c3+=pal[i.a&15];m3++;}
+ int e=i.a<255?i.a:i.b<255?0:i.g<255?i.g:0;if(e>15){me++;em+=pal[e&15];}}
+vec4 f(ivec2 p,ivec2 M){return texelFetch(t,clamp(p,ivec2(0),M),0);}
+void main(){
+ c0=c1=c2=c3=em=vec3(0);m1=m2=m3=me=0.;
+ // o ultimo alisamento e feito aqui mesmo: os quatro filhos do ponto, ja somados
+ ivec2 M=textureSize(t,0)-1,p=ivec2(floor(uv*vec2(M+1)));vec4 C=f(p,M),U=f(p+ivec2(0,-1),M),D=f(p+ivec2(0,1),M),E=f(p+ivec2(-1,0),M),R=f(p+ivec2(1,0),M);
+ if(U==C&&D==C&&E==C&&R==C){soma(C);c0*=4.;c1*=4.;c2*=4.;c3*=4.;em*=4.;m1*=4.;m2*=4.;m3*=4.;me*=4.;}
+ else{vec4 ok=vec4(notEqual(U,D))*vec4(notEqual(E,R));soma(mix(C,E,ok*vec4(equal(U,E))));soma(mix(C,R,ok*vec4(equal(U,R))));soma(mix(C,E,ok*vec4(equal(D,E))));soma(mix(C,R,ok*vec4(equal(D,R))));}
+ float a1=m1*.25,a2=m2*.25,a3=m3*.25,ek=me*.25;
+ vec3 col=mix(mix(mix(c0*.25,c1/max(m1,1.),a1),c2/max(m2,1.),a2),c3/max(m3,1.),a3);
+ vec2 d=vec2(.4/240.,.4/136.);vec4 x0=texture(alt,uv-vec2(d.x,0)),x1=texture(alt,uv+vec2(d.x,0)),y0=texture(alt,uv-vec2(0,d.y)),y1=texture(alt,uv+vec2(0,d.y));
+ vec4 pr=vec4(0,vec3(1.25/esc)),gx=(x1-x0)*pr,gy=(y1-y0)*pr;
+ vec2 gc=vec2(smoothstep(.42,1.,x1.r)-smoothstep(.42,1.,x0.r),smoothstep(.42,1.,y1.r)-smoothstep(.42,1.,y0.r))*4.5;
+ vec3 N=normalize(vec3(-mix(mix(vec2(gx.g,gy.g)*.8*a1,vec2(gx.b,gy.b)*.8,a2),(vec2(gx.a,gy.a)+gc)*.62,a3),1.));
+ float sp=mix(mix(mix(.05,.3,a1),.28,a2),.75,a3),gan=mix(mix(1.25,.98,a2),.86,a3),amb=mix(.42,.085,escuro),key=mix(.95,.13,escuro),bo=1.+(1.9*a3+.45*a2*(1.-a3))*escuro; // personagens e piso nunca somem no escuro
+ vec4 lu=texture(lz,uv);vec3 lc=lu.rgb*5.,dm=texture(dr,uv).xyz*2.-1.;float k=length(dm);
+ vec3 L=(amb*(.82-.28*N.y)+key*max(dot(N,Ld),0.)*1.698*vec3(.93,1.,1.06))*bo*vec3(.9,1.,.97)+lc*max(dot(N,dm),0.)*1.25;
+ float s1=max(dot(N,Hd),0.),s2=max(dot(N,normalize(dm/max(k,.01)+vec3(0,0,1))),0.);
+ vec3 S=vec3(pow(s1,38.)*key*.55)+lc*pow(s2,30.)*k*k*.7;
+ vec3 q=col*L*gan+S*sp*.5*(.3+max(col.r,max(col.g,col.b)));
+ q=mix(q,em/max(me,1.)*1.35,ek)+lu.a*vec3(.161,.208,.247)+texture(bl,uv).rgb*2.;
+ q=mix(q,.7+.3*tanh((q-.7)/.3),step(.7,q));o=vec4(pow(max(q,0.),vec3(.94)),1);}`};
 
 function programa(nome){
   const p=gl.createProgram();
@@ -147,34 +157,38 @@ function tela(w,h,liso,fino){ // textura onde se pode desenhar
   for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
   gl.bindFramebuffer(gl.FRAMEBUFFER,f); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0); return {t,f,w,h};
 }
+function dupla(w,h){ // dois resultados no mesmo passo: cor e direcao da luz
+  const a=tela(w,h,1,1),b=tela(w,h,1,1); gl.bindFramebuffer(gl.FRAMEBUFFER,a.f); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT1,gl.TEXTURE_2D,b.t,0); gl.drawBuffers([gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1]); a.dir=b; return a;
+}
 function passo(nome,para,tex,uni){
   const {p,u}=prog[nome]; gl.useProgram(p); gl.bindFramebuffer(gl.FRAMEBUFFER,para?para.f:null); gl.viewport(0,0,para?para.w:gl.canvas.width,para?para.h:gl.canvas.height);
   let i=0; for(const k in tex){ gl.activeTexture(gl.TEXTURE0+i); gl.bindTexture(gl.TEXTURE_2D,tex[k].t); gl.uniform1i(u[k],i++) }
+  if(!para){gl.uniform1f(u.vira,1);gl.uniform2f(u.tr,est.dx/W,est.dy/H)} else gl.invalidateFramebuffer(gl.FRAMEBUFFER,para.dir?DUPLO:SIMPLES);
   if(u.pal)gl.uniform3fv(u.pal,cores); if(uni)uni(u); gl.drawArrays(gl.TRIANGLES,0,3);
 }
-function borra(de,aux,para,s){ passo('borra',aux,{t:de},u=>{gl.uniform2f(u.d,1/aux.w,0);gl.uniform1f(u.s,s)}); passo('borra',para,{t:aux},u=>{gl.uniform2f(u.d,0,1/para.h);gl.uniform1f(u.s,s)}) }
+const SIMPLES=[0x8CE0],DUPLO=[0x8CE0,0x8CE1];
+// pesos do borrao: cada leitura cai entre dois pontos e vale pelos dois
+const pesos={}; function gauss(s){ if(pesos[s])return pesos[s]; const g=i=>Math.exp(-.5*i*i/(s*s)),k=[],w=[];let n=1; for(let i=1;i<9;i+=2){const a=g(i),b=g(i+1);k.push((a*i+b*(i+1))/(a+b));w.push(a+b);n+=2*(a+b)} return pesos[s]={k,w:w.map(x=>x/n),w0:1/n} }
+function borra(de,aux,para,s){ const g=gauss(s),f=(x,y)=>u=>{gl.uniform2f(u.d,x,y);gl.uniform4fv(u.k,g.k);gl.uniform4fv(u.w,g.w);gl.uniform1f(u.w0,g.w0)}; passo('borra',aux,{t:de},f(1/aux.w,0)); passo('borra',para,{t:aux},f(0,1/para.h)) }
 
-const NIVEIS=[5,4,3,2,1.5]; // pontos por pixel do jogo; os dois ultimos dispensam a camada de 1920
+const NIVEIS=[4,3,2]; // pontos por pixel do jogo na cena final
 function cria(){
   gl.disable(gl.BLEND); meio=!!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float'));
   vao=gl.createVertexArray(); gl.bindVertexArray(vao); for(const k in FS)prog[k]=programa(k);
-  const a=alvo={}; a.i1=tela(W,H); a.i2=tela(W*2,H*2); a.i4=tela(W*4,H*4); a.i8=tela(W*8,H*8);
-  a.h1=tela(W*4,H*4,1,1); a.h2=tela(W*4,H*4,1,1); a.c1=tela(W*2,H*2,1); a.c2=tela(W*2,H*2,1);
-  [['e',2],['f',1],['g',.5],['k',.25]].forEach(([k,s])=>{a[k+0]=tela(W*s,H*s,1);a[k+1]=tela(W*s,H*s,1);a[k+2]=tela(W*s,H*s,1)}); qualidade(Q);
+  const a=alvo={}; a.i1=tela(W,H); a.i2=tela(W*2,H*2); a.i4=tela(W*4,H*4); a.h1=tela(W*2,H*2,1,1); a.h2=tela(W*2,H*2,1,1); a.l=dupla(W,H); a.b=tela(W*2,H*2,1);
+  [['e',2],['f',1],['g',.5],['k',.25]].forEach(([k,s])=>{for(let i=0;i<3;i++)a[k+i]=tela(W*s,H*s,1)});
 }
-function qualidade(q){ Q=Math.max(0,Math.min(NIVEIS.length-1,q)); if(alvo.s){gl.deleteTexture(alvo.s.t);gl.deleteFramebuffer(alvo.s.f)} alvo.s=tela(W*NIVEIS[Q],H*NIVEIS[Q],1) }
+function qualidade(q){ Q=Math.max(0,Math.min(NIVEIS.length-1,q)); gl.canvas.width=W*NIVEIS[Q]; gl.canvas.height=H*NIVEIS[Q] }
 
 function pinta(){
   const a=alvo,esc=meio?1:.25,joga=est.modo===3||est.modo===4;
   gl.bindTexture(gl.TEXTURE_2D,a.i1.t); gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,W,H,gl.RGBA,gl.UNSIGNED_BYTE,base);
-  passo('dobra',a.i2,{t:a.i1}); passo('dobra',a.i4,{t:a.i2}); const fina=NIVEIS[Q]>2; if(fina)passo('dobra',a.i8,{t:a.i4});
-  passo('altura',a.h2,{t:a.i4},u=>gl.uniform1f(u.esc,esc)); borra(a.h2,a.h1,a.h2,2);
-  passo('corpo',a.c2,{t:a.i2}); borra(a.c2,a.c1,a.c2,3.4);
-  passo('cena',a.s,{t:fina?a.i8:a.i4,alt:a.h2,crp:a.c2},u=>{ gl.uniform1i(u.n,joga?est.n:0); gl.uniform4fv(u.la,luzA); gl.uniform4fv(u.lb,luzB); gl.uniform1fv(u.ras,raios);
-    gl.uniform4f(u.fei,est.fx+(est.vira?-4:4)+.5,est.fy+.5,est.vira?-1:1,est.vivo); gl.uniform2f(u.tam,a.s.w,a.s.h); gl.uniform1f(u.esc,esc); gl.uniform1f(u.escuro,joga?1:0) });
-  passo('emite',a.e0,{t:a.i4}); borra(a.e0,a.e1,a.e2,2.2);
-  passo('copia',a.f0,{t:a.e0}); borra(a.f0,a.f1,a.f2,3.2); passo('copia',a.g0,{t:a.f0}); borra(a.g0,a.g1,a.g2,4); passo('copia',a.k0,{t:a.g0}); borra(a.k0,a.k1,a.k2,5);
-  passo('fim',null,{t:a.s,b1:a.e2,b2:a.f2,b3:a.g2,b4:a.k2},u=>gl.uniform2f(u.tr,-est.dx/W,-est.dy/H));
+  passo('dobra',a.i2,{t:a.i1}); if(NIVEIS[Q]>2)passo('dobra',a.i4,{t:a.i2});
+  passo('altura',a.h2,{t:a.i2},u=>gl.uniform1f(u.esc,esc)); passo('borraAlt',a.h1,{t:a.h2},u=>gl.uniform2f(u.d,1/(W*2),0)); passo('borraAlt',a.h2,{t:a.h1},u=>gl.uniform2f(u.d,0,1/(H*2)));
+  passo('luz',a.l,{t:a.i1},u=>{ gl.uniform1i(u.n,joga?est.n:0); gl.uniform4fv(u.la,luzA); gl.uniform4fv(u.lb,luzB); gl.uniform1fv(u.ras,raios); gl.uniform4f(u.fei,est.fx+(est.vira?-4:4)+.5,est.fy+.5,est.vira?-1:1,est.vivo) });
+  passo('emite',a.e0,{t:a.i2}); borra(a.e0,a.e1,a.e2,2.2); passo('copia',a.f0,{t:a.e0}); borra(a.f0,a.f1,a.f2,3.2);
+  passo('copia',a.g0,{t:a.f0}); borra(a.g0,a.g1,a.g2,4); passo('copia',a.k0,{t:a.g0}); borra(a.k0,a.k1,a.k2,5); passo('soma',a.b,{b1:a.e2,b2:a.f2,b3:a.g2,b4:a.k2});
+  passo('cena',null,{t:NIVEIS[Q]>2?a.i4:a.i2,alt:a.h2,lz:a.l,dr:a.l.dir,bl:a.b},u=>{ gl.uniform1f(u.esc,esc); gl.uniform1f(u.escuro,joga?1:0) });
 }
 
 // ------------------------------------------------ placar e textos, em letra lisa
@@ -183,7 +197,8 @@ const LETRA='"Roboto Condensed","sans-serif-condensed","Liberation Sans Narrow",
 function escreve(s,x,y,t,c,al='left',esp=0){ ctx.font=`700 ${t}px ${LETRA}`; ctx.textAlign=al; ctx.textBaseline='alphabetic'; ctx.letterSpacing=esp+'px'; ctx.fillStyle='rgba(0,0,0,.85)'; ctx.fillText(s,x+.5,y+.6); ctx.fillStyle=c; ctx.fillText(s,x,y) }
 function faixa(x,y,w,h){ ctx.beginPath(); ctx.moveTo(x,y);ctx.lineTo(x+w,y);ctx.lineTo(x+w-4,y+h);ctx.lineTo(x,y+h);ctx.closePath(); ctx.fillStyle='rgba(6,9,13,.75)'; ctx.fill(); ctx.strokeStyle=cor(12,.55); ctx.lineWidth=.35; ctx.stroke() }
 function interfaceHD(){
-  const e=est, joga=e.modo===3||e.modo===4, pisca=joga&&e.vida<3&&(quadro%20<10), v=JSON.stringify([textos,joga&&[e.vida,pisca,e.arma,e.energia,e.vidas,e.pontos,e.chefe,e.troca],ui.width,[...cores].map(x=>x.toFixed(2))]);
+  const e=est, joga=e.modo===3||e.modo===4, pisca=joga&&e.vida<3&&(quadro%20<10);
+  let v=ui.width+'|'+cores[15]+cores[36]+cores[27]; if(joga)v+=`|${e.vida},${pisca},${e.arma},${e.energia},${e.vidas},${e.pontos},${e.chefe},${e.troca}`; for(const t of textos)v+='|'+t;
   if(v===uiAntes)return; uiAntes=v; ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,ui.width,ui.height); ctx.setTransform(ui.width/W,0,0,ui.height/H,0,0);
   if(joga){
     faixa(4,3,64,9); escreve('VIDA',7,9.3,5,'#bec4cc');
@@ -206,26 +221,44 @@ function acha(h){ // a memoria do TIC-80 fica em algum ponto da memoria do motor
   for(let i=h.indexOf(0x53);i>=0&&i<h.length-0x18000;i=h.indexOf(0x53,i+1)){ let k=1; while(k<8&&h[i+k]===MAGIA[k])k++; if(k===8)return i } return -1;
 }
 function desenha(m){ quadro=m[8]|m[9]<<8|m[10]<<16; monta(m); pinta(); interfaceHD() }
-let antes=0,marca=0,ultimo=0,lento=0,parado=0,medidor;
+// O motor mede o tempo por conta propria e, com qualquer variacao da tela, anda 0 ou 2 passos em vez de 1: e isso que
+// se ve como quadro pulado. Aqui a tela marca o compasso e o motor recebe um relogio que anda sempre 1/60 s.
+const PASSO=1000/60, CURTO=16, agoraReal=performance.now.bind(performance), pedeTela=window.requestAnimationFrame.bind(window);
+let fila=[], relogio=0, dentro=false, sobra=0, ultima=0;
+let desenhados=0,desde=0,lento=0,parado=0,medidor;
+function chama(ms){ const f=fila; fila=[]; relogio+=ms; dentro=true; try{for(const g of f)g(relogio)}finally{dentro=false} }
+const lido=()=>{ const h=memoria(); return ram<0||!h?-1:h[ram+8]|h[ram+9]<<8|h[ram+10]<<16 };
+function umPasso(){ // um passo do jogo, nem mais nem menos: o relogio anda um pouco menos que 1/60 s e completa se faltar
+  const q=lido(); chama(CURTO); if(q>=0)for(let i=0;i<6&&lido()===q;i++)chama(1);
+}
+function compasso(t){
+  pedeTela(compasso); let d=ultima?t-ultima:PASSO; ultima=t; if(d<=0)return;
+  if(d>250){d=PASSO;sobra=0;desde=0}                                  // voltou de uma pausa
+  const n=Math.round(d/(PASSO/2)); if(n&&Math.abs(d-n*PASSO/2)<1.6)d=n*PASSO/2; // 60 e 120 Hz: encaixa certinho
+  sobra=Math.min(sobra+d,PASSO*4); let k=0; while(sobra>=PASSO-.01&&k<3){sobra-=PASSO;umPasso();k++}
+  if(k)volta(t);
+}
+function liga(){
+  relogio=agoraReal(); performance.now=()=>dentro?relogio:agoraReal();
+  window.requestAnimationFrame=f=>{fila.push(f);return fila.length}; pedeTela(compasso);
+}
 function volta(agora){
-  requestAnimationFrame(volta); if(gl.isContextLost())return;
-  const h=memoria(); if(!h)return;
+  if(gl.isContextLost())return; const h=memoria(); if(!h)return;
   if(ram<0||h[ram]!==0x53||h[ram+4]!==0xA7){ if(++procura%15)return; ram=acha(h); if(ram<0)return }
   const m=h.subarray(ram,ram+0x18000), q=m[8]|m[9]<<8|m[10]<<16;
   if(q===quadro){ if(++parado>90){parado=0;ram=-1} return } parado=0; desenha(m);
-  // se o aparelho nao acompanha, baixa a resolucao interna
-  // conta os quadros do jogo em janelas de um segundo e meio; pausas nao valem
-  if(agora-ultimo>1000||q<marca)antes=0; ultimo=agora; if(!antes){antes=agora;marca=q;return}
-  const d=agora-antes; if(d<1500)return; const qps=(q-marca)*1000/d; antes=agora; marca=q;
-  if(qps<52){ if(++lento>1||qps<30){ lento=0; if(Q<NIVEIS.length-1)qualidade(Q+(qps<30?2:1)) } } else lento=0;
+  // conta os quadros mostrados a cada segundo e meio; se faltam muitos, baixa a resolucao da cena
+  if(!desde){desde=agora;desenhados=0;return} desenhados++; const d=agora-desde; if(d<1500)return;
+  const qps=desenhados*1000/d; desde=agora; desenhados=0;
+  if(qps<54){ if(++lento>1||qps<30){ lento=0; if(Q<NIVEIS.length-1)qualidade(Q+1) } } else lento=0;
   if(medidor)medidor.textContent=Math.round(qps)+' qps · HD '+(NIVEIS.length-Q);
 }
-function tamanho(){ const r=gl.canvas.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,1920/Math.max(1,r.width)); for(const c of [gl.canvas,ui]){c.width=Math.max(1,Math.round(r.width*d));c.height=Math.max(1,Math.round(r.height*d))} uiAntes='' }
+function tamanho(){ const r=ui.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,1440/Math.max(1,r.width)); ui.width=Math.max(1,Math.round(r.width*d)); ui.height=Math.max(1,Math.round(r.height*d)); uiAntes='' }
 function inicia(cena,textosEl,med){
   gl=cena.getContext('webgl2',{alpha:false,antialias:false,depth:false,powerPreference:'high-performance'}); if(!gl)return false;
-  ui=textosEl; ctx=ui.getContext('2d'); medidor=med; Q=0; cria(); tamanho(); addEventListener('resize',tamanho);
-  cena.addEventListener('webglcontextlost',e=>e.preventDefault()); cena.addEventListener('webglcontextrestored',()=>{alvo={};cria()});
+  ui=textosEl; ctx=ui.getContext('2d'); medidor=med; cria(); qualidade(0); tamanho(); addEventListener('resize',tamanho);
+  cena.addEventListener('webglcontextlost',e=>e.preventDefault()); cena.addEventListener('webglcontextrestored',()=>{alvo={};cria();qualidade(Q)});
   return true;
 }
-return {inicia,liga:()=>requestAnimationFrame(volta),desenha,qualidade,get estado(){return est},get nivel(){return Q},get quadro(){return quadro}};
+return {inicia,liga,desenha,qualidade,get estado(){return est},get nivel(){return Q},get quadro(){return quadro}};
 })();

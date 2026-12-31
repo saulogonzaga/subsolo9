@@ -6,7 +6,14 @@ local function w(v) v=v//1 poke(N,v&255) poke(N+1,v>>8&255) N=N+2 end
 local function op(k,c,x,y,z,q,e) if M or N>16200 then return end poke(N,k|(e or E)<<4|Y<<5) poke(N+1,c//1&255) N=N+2 w(x) if y then w(y) end if z then w(z) end if q then w(q) end end
 function map(a,b,c,d,x,y,k) op(1,k and 1 or 0,a|b<<8,c|d<<8,x,y) end
 function spr(i,x,y,k,s,f) op(2,f or 0,i,x,y,nil,B) end
-function pix(x,y,c) if c then op(3,c,x,y) end return 6 end
+-- pontos vizinhos (agua, acido) viram uma fila so: um byte por ponto em vez de seis
+local rx,ry,rn,rh,re=0,0,0,0,0
+function pix(x,y,c)
+ if not c or M then return 6 end x=x//1 y=y//1
+ if N==rn and x==rx+1 and E|Y<<1==re and abs(y-ry)<8 and N-rh<250 then poke(N,(y-ry+8)<<4|c) N=N+1 poke(rh+1,N-rh-6)
+ else rh=N op(15,1,x,y) if N==rh then return 6 end poke(N,8<<4|c) N=N+1 ry=y re=E|Y<<1 end
+ rx=x rn=N return 6
+end
 function line(x,y,a,b,c) op(4,c,x,y,a,b) end
 function rect(x,y,a,b,c) op(5,c,x,y,a,b) end
 function rectb(x,y,a,b,c) op(6,c,x,y,a,b) end
