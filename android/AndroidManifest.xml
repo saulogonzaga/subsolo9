@@ -7,7 +7,7 @@
         android:appCategory="game"
         android:hardwareAccelerated="true"
         android:icon="@mipmap/icone"
-        android:label="SUBSOLO 9"
+        android:label="SUBSOLO 9 HD"
         android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
         <activity
             android:name=".MainActivity"

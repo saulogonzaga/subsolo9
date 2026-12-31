@@ -11,14 +11,17 @@ def arquivos = [
 def pacote = layout.buildDirectory.dir('jogo').get().asFile
 
 tasks.register('juntarJogo') {
-    // o cartucho vem da raiz do repositorio: e sempre o mesmo do TIC-80
+    // o jogo e o cartucho da raiz do repositorio; hd/gerar.py so troca o jeito de desenhar (precisa do Python 3)
     def cartucho = file('../subsolo9.tic')
-    inputs.file cartucho
+    inputs.files cartucho, 'hd/hd.lua', 'hd/gerar.py'
     inputs.property 'motor', arquivos
     outputs.dir pacote
     doLast {
         pacote.mkdirs()
-        new File(pacote, 'subsolo9.tic').bytes = cartucho.bytes
+        def windows = System.getProperty('os.name').startsWith('Windows')
+        def p = [windows ? 'python' : 'python3', file('hd/gerar.py').path, cartucho.path, new File(pacote, 'subsolo9.tic').path].execute()
+        def saida = new StringBuilder(); p.waitForProcessOutput(saida, saida)
+        if (p.exitValue()) throw new GradleException("gerar.py: $saida")
         arquivos.each { nome, esperado ->
             def f = new File(pacote, nome)
             def hash = { MessageDigest.getInstance('SHA-256').digest(f.bytes).encodeHex().toString() }
@@ -36,11 +39,11 @@ android {
     namespace 'com.gonzagabrothers.subsolo9'
     compileSdk 35
     defaultConfig {
-        applicationId 'com.gonzagabrothers.subsolo9'
+        applicationId 'com.gonzagabrothers.subsolo9.hd' // instala ao lado do original
         minSdk 26
         targetSdk 35
-        versionCode 3
-        versionName '1.1.1'
+        versionCode 1
+        versionName 'HD 0.1'
     }
     sourceSets.main {
         manifest.srcFile 'AndroidManifest.xml'

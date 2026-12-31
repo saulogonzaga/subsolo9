@@ -2,7 +2,8 @@
 import glob, io, os, subprocess, sys, time
 from PIL import Image, ImageChops
 
-APP = 'com.gonzagabrothers.subsolo9'
+APP = 'com.gonzagabrothers.subsolo9.hd'
+TELA = f'{APP}/com.gonzagabrothers.subsolo9.MainActivity'
 os.makedirs('telas', exist_ok=True)
 
 
@@ -36,13 +37,14 @@ def vermelho(im):
     return sum(1 for r, g, b in t.getdata() if r > 130 and g < 90 and b < 110)
 
 
-def mudou(a, b):
+def mudou(a, b):  # a HD e escura: diferencas pequenas ja contam
     d = ImageChops.difference(a, b).convert('L')
-    return sum(d.histogram()[40:]) / (a.size[0] * a.size[1])
+    return sum(d.histogram()[16:]) / (a.size[0] * a.size[1])
 
 
 def confere(ok, texto):
     print(('OK    ' if ok else 'FALHA ') + texto, flush=True)
+    print(f"::{'notice' if ok else 'error'}::{texto}", flush=True)  # aparece no resumo da execucao
     if not ok:
         print(adb('logcat', '-d', '-s', 'chromium:*', 'cr_*:*', 'AndroidRuntime:*', 'WebViewFactory:*')[-15000:])
         sys.exit(1)
@@ -51,7 +53,7 @@ def confere(ok, texto):
 adb('logcat', '-G', '16M')
 adb('shell', 'settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed')
 adb('install', '-r', glob.glob('apk/*.apk')[0])
-adb('shell', 'am', 'start', '-W', '-n', f'{APP}/.MainActivity')
+adb('shell', 'am', 'start', '-W', '-n', TELA)
 
 if 'antigo' in sys.argv:
     time.sleep(20)
@@ -100,7 +102,7 @@ tela('5-atirou')
 
 adb('shell', 'input', 'keyevent', 'KEYCODE_HOME')
 time.sleep(2)
-adb('shell', 'am', 'start', '-W', '-n', f'{APP}/.MainActivity')
+adb('shell', 'am', 'start', '-W', '-n', TELA)
 time.sleep(3)
 volta = tela('6-voltou')
 confere(vermelho(volta) > 300, 'volta ao jogo depois de minimizar')
