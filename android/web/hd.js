@@ -67,7 +67,7 @@ function monta(m){ // m: memoria do TIC-80
       default: a=fim;
     }
   }
-  const e=est={modo:m[16],vida:m[17],arma:m[18],energia:m[19],vidas:m[20],pontos:m[21]|m[22]<<8|m[23]<<16,chefe:m[24],setor:m[25],troca:m[26],vivo:m[27],vira:m[28],fx:s16(32),fy:s16(34),n:Math.min(32,m[14])};
+  const e=est={modo:m[16],vida:m[17],arma:m[18],energia:m[19],vidas:m[20],pontos:m[21]|m[22]<<8|m[23]<<16,chefe:m[24],setor:m[25],troca:m[26],vivo:m[27],vira:m[28],fx:s16(32),fy:s16(34),x:s16(36),n:Math.min(32,m[14])};
   for(let i=0;i<e.n;i++){ const p=64+i*12; luzA.set([s16(p)+.5,s16(p+2)+.5,m[p+4]?20:34,m[p+5]],i*4);
     const f=m[p+9]/100; luzB.set([m[p+6]/255*f,m[p+7]/255*f,m[p+8]/255*f,m[p+4]],i*4) }
   for(let i=0;i<48;i++)cores[i]=m[0x3FC0+i]/255;
@@ -252,6 +252,7 @@ function volta(agora){
   const qps=desenhados*1000/d; desde=agora; desenhados=0;
   if(qps<54){ if(++lento>1||qps<30){ lento=0; if(Q<NIVEIS.length-1)qualidade(Q+1) } } else lento=0;
   if(medidor)medidor.textContent=Math.round(qps)+' qps · HD '+(NIVEIS.length-Q);
+  console.log(`HD qps=${Math.round(qps)} nivel=${NIVEIS.length-Q} setor=${est.setor} x=${est.x} vida=${est.vida}`); // o teste do APK le esta linha
 }
 function tamanho(){ const r=ui.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,1440/Math.max(1,r.width)); ui.width=Math.max(1,Math.round(r.width*d)); ui.height=Math.max(1,Math.round(r.height*d)); uiAntes='' }
 function inicia(cena,textosEl,med){

@@ -1,5 +1,5 @@
 """Instala o APK em um Android emulado, joga por toques e confere as telas."""
-import glob, io, os, subprocess, sys, time
+import glob, io, os, re, subprocess, sys, time
 from PIL import Image, ImageChops
 
 APP = 'com.gonzagabrothers.subsolo9.hd'
@@ -90,13 +90,18 @@ for _ in range(12):
         break
 confere(vermelho(jogo) > 1500, 'fase aberta, com a barra de vida')
 
-jogo = tela('3-jogo', False)
+def estado():  # ultima linha que o desenhista HD escreveu no registro
+    l = re.findall(r'HD qps=(\d+) nivel=(\d) setor=(\d) x=(-?\d+) vida=(\d)', adb('logcat', '-d', '-s', 'chromium:*'))
+    return list(map(int, l[-1])) if l else [0, 0, 0, 0, 0]
+
+
 time.sleep(3)
-parado = tela('3-parado', False)
+antes = estado()
 toque(*direita, 3000)
-andou = tela('4-andou')
-a, b = mudou(jogo, parado), mudou(parado, andou)
-confere(b > .02 and b > 2 * a, f'o direcional move o personagem (parado {a:.3f}, andando {b:.3f})')
+time.sleep(3)
+depois = estado()
+tela('4-andou')
+confere(depois[3] >= antes[3] + 8, f'o direcional move o personagem (x {antes[3]} -> {depois[3]}, {depois[0]} qps, nivel {depois[1]})')
 toque(*atirar, 600)
 tela('5-atirou')
 

@@ -68,6 +68,7 @@ function draw()
  local pp=P and pl and not P.dead
  for i,v in ipairs{MODE[mode],P and P.hp or 0,WP or 1,EN or 0,max(0,lives or 0),score and score&255 or 0,score and score>>8&255 or 0,score and score>>16&255 or 0,b,LN or 1,P and P.wm and 1 or 0,pp and 1 or 0,pp and P.f or 0} do poke(15+i,v//1) end
  N=32 w(pp and P.x+5-floor(CX) or 0) w(pp and (P.dk and P.y+P.h-15 or P.y+P.h-19)-floor(CY) or 0)
+ w(P and P.x or 0)
  for i=1,8 do poke(i-1,MG[i]) end
 end
 end
