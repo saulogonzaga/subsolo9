@@ -95,8 +95,12 @@ def estado():  # ultima linha que o desenhista HD escreveu no registro
     return list(map(int, l[-1])) if l else [0, 0, 0, 0, 0]
 
 
-time.sleep(3)
-antes = estado()
+for _ in range(10):
+    time.sleep(3)
+    antes = estado()
+    if antes[2]:
+        break
+confere(antes[2] == 1, f'desenhista HD ativo ({antes[0]} qps, nivel {antes[1]})')
 toque(*direita, 3000)
 time.sleep(3)
 depois = estado()

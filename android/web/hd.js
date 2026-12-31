@@ -233,7 +233,7 @@ function umPasso(){ // um passo do jogo, nem mais nem menos: o relogio anda um p
 }
 function compasso(t){
   pedeTela(compasso); let d=ultima?t-ultima:PASSO; ultima=t; if(d<=0)return;
-  if(d>250){d=PASSO;sobra=0;desde=0}                                  // voltou de uma pausa
+  if(d>1500){d=PASSO;sobra=0;desde=0}                                 // voltou de uma pausa
   const n=Math.round(d/(PASSO/2)); if(n&&Math.abs(d-n*PASSO/2)<1.6)d=n*PASSO/2; // 60 e 120 Hz: encaixa certinho
   sobra=Math.min(sobra+d,PASSO*4); let k=0; while(sobra>=PASSO-.01&&k<3){sobra-=PASSO;umPasso();k++}
   if(k)volta(t);
