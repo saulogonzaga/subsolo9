@@ -91,7 +91,7 @@ for _ in range(12):
 confere(vermelho(jogo) > 1500, 'fase aberta, com a barra de vida')
 
 def estado():  # ultima linha que o desenhista HD escreveu no registro
-    l = re.findall(r'HD qps=(\d+) nivel=(\d) setor=(\d) x=(-?\d+) vida=(\d)', adb('logcat', '-d', '-s', 'chromium:*'))
+    l = re.findall(r'HD qps=(\d+) pulos=\d+ nivel=(\d) setor=(\d) x=(-?\d+) vida=(\d)', adb('logcat', '-d', '-s', 'chromium:*'))
     return list(map(int, l[-1])) if l else [0, 0, 0, 0, 0]
 
 

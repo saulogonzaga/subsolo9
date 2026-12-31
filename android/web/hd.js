@@ -6,11 +6,11 @@ const HD=(()=>{
 const W=240,H=136,MAGIA=[0x53,0x39,0x48,0x44,0xA7,0x5C,0xE3,0x1B];
 const base=new Uint8Array(W*H*4), solido=new Uint8Array(W*H), RAIOS=48;
 const luzA=new Float32Array(32*4), luzB=new Float32Array(32*4), raios=new Float32Array(RAIOS), cores=new Float32Array(48);
-let gl,ui,ctx,prog={},alvo={},vao,Q,meio,quadro=-1,ram=-1,procura=0,uiAntes='',est={},textos=[];
+let gl,ui,ctx,prog={},alvo={},vao,Q,meio,quadro=-1,ram=-1,procura=0,uiAntes='',barra,cb,barraAntes=[],est={},textos=[];
 
 // ------------------------------------------------ camadas em 240x136: R fundo, G parede, B piso, A personagens
-let brilho=0,canal=3,claro=false;
-function px(x,y,c){ if(x>=0&&y>=0&&x<W&&y<H)base[(y*W+x)*4+canal]=claro&&c>0?5:c+((brilho&&(c===4||c===5||c>=7&&c<=9))?16:0) }
+let brilho=0,canal=3,claro=false,heroi=0; // o heroi leva a marca 32: ele desliza separado dos outros
+function px(x,y,c){ if(x>=0&&y>=0&&x<W&&y<H)base[(y*W+x)*4+canal]=(claro&&c>0?5:c+((brilho&&(c===4||c===5||c>=7&&c<=9))?16:0))+heroi }
 function ret(x,y,w,h,c){ for(let j=Math.max(0,y);j<Math.min(H,y+h);j++)for(let i=Math.max(0,x);i<Math.min(W,x+w);i++)px(i,j,c) }
 function lin(x,y,a,b,c){
   const dx=Math.abs(a-x),dy=-Math.abs(b-y),sx=x<a?1:-1,sy=y<b?1:-1;let e=dx+dy,n=dx-dy+2;
@@ -49,7 +49,7 @@ function monta(m){ // m: memoria do TIC-80
   for(let i=0;i<base.length;i+=4){base[i]=0;base[i+1]=base[i+2]=base[i+3]=255} solido.fill(0); textos=[]; claro=false;
   let a=448,tri=null;
   while(a<fim){
-    const b=m[a],k=b&15,c=m[a+1]; brilho=b>>4&1; canal=b>>5&1?1:3; a+=2; const v=i=>s16(a+i*2);
+    const b=m[a],k=b&15,c=m[a+1]; brilho=b>>4&1; canal=b>>5&1?1:3; heroi=b>>6&1?32:0; a+=2; const v=i=>s16(a+i*2);
     switch(k){
       case 1: mapa(m,m[a],m[a+1],m[a+2],m[a+3],v(2),v(3),c); a+=8; break;
       case 2: sprite(m,v(0),v(1),v(2),c&1); a+=6; break;
@@ -68,6 +68,9 @@ function monta(m){ // m: memoria do TIC-80
     }
   }
   const e=est={modo:m[16],vida:m[17],arma:m[18],energia:m[19],vidas:m[20],pontos:m[21]|m[22]<<8|m[23]<<16,chefe:m[24],setor:m[25],troca:m[26],vivo:m[27],vira:m[28],fx:s16(32),fy:s16(34),x:s16(36),n:Math.min(32,m[14])};
+  // a camera e o heroi andam em fracoes; aqui viram fracoes do ponto da tela final, para nada tremer
+  const z=NIVEIS[Q]||4, ar=v=>Math.round(v*z)/z, f8=a=>s16(a)/256, cx=f8(38), cy=f8(40), hx=f8(42), hy=f8(44);
+  e.cx=ar(cx); e.cy=ar(cy); e.hx=e.cx+ar(hx-cx); e.hy=e.cy+ar(hy-cy); e.bx=ar(f8(46))-e.cx; e.by=ar(f8(48))-e.cy; if(e.vivo){e.fx+=e.hx;e.fy+=e.hy}
   for(let i=0;i<e.n;i++){ const p=64+i*12; luzA.set([s16(p)+.5,s16(p+2)+.5,m[p+4]?20:34,m[p+5]],i*4);
     const f=m[p+9]/100; luzB.set([m[p+6]/255*f,m[p+7]/255*f,m[p+8]/255*f,m[p+4]],i*4) }
   for(let i=0;i<48;i++)cores[i]=m[0x3FC0+i]/255;
@@ -100,7 +103,7 @@ borra:`uniform sampler2D t;uniform vec2 d;uniform vec4 k,w;uniform float w0;void
 copia:`uniform sampler2D t;void main(){o=texture(t,uv);}`,
 emite:`uniform sampler2D t;uniform vec3 pal[16];
 void main(){vec4 v=texelFetch(t,ivec2(gl_FragCoord.xy),0);int s=int(v.a*255.+.5),m=int(v.g*255.+.5),b=int(v.b*255.+.5);
-o=vec4(s<255?(s>15?pal[s&15]:vec3(0)):b<255?vec3(0):m>15&&m<255?pal[m&15]*vec3(1.,.9,.7):vec3(0),1);}`,
+o=vec4(s<255?((s&16)>0?pal[s&15]:vec3(0)):b<255?vec3(0):m>15&&m<255?pal[m&15]*vec3(1.,.9,.7):vec3(0),1);}`,
 soma:`uniform sampler2D b1,b2,b3,b4;void main(){o=vec4((texture(b1,uv).rgb*.5+texture(b2,uv).rgb*.5+texture(b3,uv).rgb*.42+texture(b4,uv).rgb*.3)*.675,1);}`,
 luz:`layout(location=1) out vec4 dir;uniform sampler2D t;uniform vec4 la[32],lb[32];uniform int n;uniform float ras[${RAIOS}];uniform vec4 fei;
 void main(){vec2 P=gl_FragCoord.xy;vec4 v=texelFetch(t,ivec2(P),0);bool piso=v.b<.99&&v.a>.99;float z=v.a<.99?19.:v.b<.99?21.:v.g<.99?8.:1.;
@@ -115,21 +118,28 @@ void main(){vec2 P=gl_FragCoord.xy;vec4 v=texelFetch(t,ivec2(P),0);bool piso=v.b
    float w=c.r+c.g+c.b;L+=c;W+=w;Q+=normalize(vec3(-q.x*fei.z*.55,-q.y,24.))*w;
    nev=fo*(1.-smoothstep(lim-2.,lim+2.,r))*smoothstep(1.,7.,r)/(1.+r*r/3200.)*(piso?.3:1.);}}
  o=vec4(L*.2,nev);dir=vec4(Q/W*.5+.5,1);}`,
-cena:`uniform sampler2D t,alt,lz,dr,bl;uniform vec3 pal[16];uniform float esc,escuro;
+cena:`uniform sampler2D t,alt,lz,dr,bl;uniform vec3 pal[16];uniform float esc,escuro;uniform vec2 fun,hdes;uniform vec4 hcx;
 const vec3 Ld=vec3(-.519,-.619,.589),Hd=vec3(-.2911,-.3472,.8914);
 vec3 c0,c1,c2,c3,em;float m1,m2,m3,me;
-void soma(vec4 v){ivec4 i=ivec4(v*255.+.5);c0+=pal[i.r&15];if(i.g<255){c1+=pal[i.g&15];m1++;}if(i.b<255){c2+=pal[i.b&15];m2++;}if(i.a<255){c3+=pal[i.a&15];m3++;}
- int e=i.a<255?i.a:i.b<255?0:i.g<255?i.g:0;if(e>15){me++;em+=pal[e&15];}}
-vec4 f(ivec2 p,ivec2 M){return texelFetch(t,clamp(p,ivec2(0),M),0);}
+void soma(vec4 v){ivec4 i=ivec4(v*255.+.5);if(i.g<255){c1+=pal[i.g&15];m1++;}if(i.b<255){c2+=pal[i.b&15];m2++;}if(i.a<255){c3+=pal[i.a&15];m3++;}
+ int e=i.a<255?i.a:i.b<255?0:i.g<255?i.g:0;if((e&16)>0){me++;em+=pal[e&15];}}
+// f: tudo menos o heroi (marca 32); g: so o heroi, que tem o seu proprio deslize
+vec4 f(ivec2 p,ivec2 M){vec4 v=texelFetch(t,clamp(p,ivec2(0),M),0);if(v.a>.12)v.a=1.;return v;}
+float g(ivec2 p,ivec2 M){float a=texelFetch(t,clamp(p,ivec2(0),M),0).a;return a>.12?a:1.;}
 void main(){
  c0=c1=c2=c3=em=vec3(0);m1=m2=m3=me=0.;
  // o ultimo alisamento e feito aqui mesmo: os quatro filhos do ponto, ja somados
  ivec2 M=textureSize(t,0)-1,p=ivec2(floor(uv*vec2(M+1)));vec4 C=f(p,M),U=f(p+ivec2(0,-1),M),D=f(p+ivec2(0,1),M),E=f(p+ivec2(-1,0),M),R=f(p+ivec2(1,0),M);
- if(U==C&&D==C&&E==C&&R==C){soma(C);c0*=4.;c1*=4.;c2*=4.;c3*=4.;em*=4.;m1*=4.;m2*=4.;m3*=4.;me*=4.;}
- else{vec4 ok=vec4(notEqual(U,D))*vec4(notEqual(E,R));soma(mix(C,E,ok*vec4(equal(U,E))));soma(mix(C,R,ok*vec4(equal(U,R))));soma(mix(C,E,ok*vec4(equal(D,E))));soma(mix(C,R,ok*vec4(equal(D,R))));}
+ vec2 uh=uv-hdes,ua=uv;vec2 hq=abs(uh-hcx.xy);bool cx=hq.x<hcx.z&&hq.y<hcx.w;
+ vec4 h=vec4(1);if(cx){ivec2 q=ivec2(floor(uh*vec2(M+1)));float c=g(q,M),u=g(q+ivec2(0,-1),M),d=g(q+ivec2(0,1),M),l=g(q+ivec2(-1,0),M),r=g(q+ivec2(1,0),M);
+  h=vec4(c);if(u!=d&&l!=r)h=vec4(u==l?l:c,u==r?r:c,d==l?l:c,d==r?r:c);if(min(min(h.x,h.y),min(h.z,h.w))<.9)ua=uh;else cx=false;}
+ if(!cx&&U==C&&D==C&&E==C&&R==C){soma(C);c1*=4.;c2*=4.;c3*=4.;em*=4.;m1*=4.;m2*=4.;m3*=4.;me*=4.;}
+ else{vec4 ok=vec4(notEqual(U,D))*vec4(notEqual(E,R)),k0=mix(C,E,ok*vec4(equal(U,E))),k1=mix(C,R,ok*vec4(equal(U,R))),k2=mix(C,E,ok*vec4(equal(D,E))),k3=mix(C,R,ok*vec4(equal(D,R)));
+  if(h.x<.9)k0.a=h.x;if(h.y<.9)k1.a=h.y;if(h.z<.9)k2.a=h.z;if(h.w<.9)k3.a=h.w;soma(k0);soma(k1);soma(k2);soma(k3);}
+ if(m1+m2+m3<12.)c0=pal[int(texelFetch(t,clamp(ivec2(floor((uv+fun)*vec2(M+1))),ivec2(0),M),0).r*255.+.5)&15]; // o fundo tambem anda no passo dele
  float a1=m1*.25,a2=m2*.25,a3=m3*.25,ek=me*.25;
- vec3 col=mix(mix(mix(c0*.25,c1/max(m1,1.),a1),c2/max(m2,1.),a2),c3/max(m3,1.),a3);
- vec2 d=vec2(.4/240.,.4/136.);vec4 x0=texture(alt,uv-vec2(d.x,0)),x1=texture(alt,uv+vec2(d.x,0)),y0=texture(alt,uv-vec2(0,d.y)),y1=texture(alt,uv+vec2(0,d.y));
+ vec3 col=mix(mix(mix(c0,c1/max(m1,1.),a1),c2/max(m2,1.),a2),c3/max(m3,1.),a3);
+ vec2 d=vec2(.4/240.,.4/136.);vec4 x0=texture(alt,ua-vec2(d.x,0)),x1=texture(alt,ua+vec2(d.x,0)),y0=texture(alt,ua-vec2(0,d.y)),y1=texture(alt,ua+vec2(0,d.y));
  vec4 pr=vec4(0,vec3(1.25/esc)),gx=(x1-x0)*pr,gy=(y1-y0)*pr;
  vec2 gc=vec2(smoothstep(.42,1.,x1.r)-smoothstep(.42,1.,x0.r),smoothstep(.42,1.,y1.r)-smoothstep(.42,1.,y0.r))*4.5;
  vec3 N=normalize(vec3(-mix(mix(vec2(gx.g,gy.g)*.8*a1,vec2(gx.b,gy.b)*.8,a2),(vec2(gx.a,gy.a)+gc)*.62,a3),1.));
@@ -163,7 +173,7 @@ function dupla(w,h){ // dois resultados no mesmo passo: cor e direcao da luz
 function passo(nome,para,tex,uni){
   const {p,u}=prog[nome]; gl.useProgram(p); gl.bindFramebuffer(gl.FRAMEBUFFER,para?para.f:null); gl.viewport(0,0,para?para.w:gl.canvas.width,para?para.h:gl.canvas.height);
   let i=0; for(const k in tex){ gl.activeTexture(gl.TEXTURE0+i); gl.bindTexture(gl.TEXTURE_2D,tex[k].t); gl.uniform1i(u[k],i++) }
-  if(!para){gl.uniform1f(u.vira,1);gl.uniform2f(u.tr,est.dx/W,est.dy/H)} else gl.invalidateFramebuffer(gl.FRAMEBUFFER,para.dir?DUPLO:SIMPLES);
+  if(!para){gl.uniform1f(u.vira,1);gl.uniform2f(u.tr,(est.dx-est.cx)/W,(est.dy-est.cy)/H)} else gl.invalidateFramebuffer(gl.FRAMEBUFFER,para.dir?DUPLO:SIMPLES);
   if(u.pal)gl.uniform3fv(u.pal,cores); if(uni)uni(u); gl.drawArrays(gl.TRIANGLES,0,3);
 }
 const SIMPLES=[0x8CE0],DUPLO=[0x8CE0,0x8CE1];
@@ -188,25 +198,36 @@ function pinta(){
   passo('luz',a.l,{t:a.i1},u=>{ gl.uniform1i(u.n,joga?est.n:0); gl.uniform4fv(u.la,luzA); gl.uniform4fv(u.lb,luzB); gl.uniform1fv(u.ras,raios); gl.uniform4f(u.fei,est.fx+(est.vira?-4:4)+.5,est.fy+.5,est.vira?-1:1,est.vivo) });
   passo('emite',a.e0,{t:a.i2}); borra(a.e0,a.e1,a.e2,2.2); passo('copia',a.f0,{t:a.e0}); borra(a.f0,a.f1,a.f2,3.2);
   passo('copia',a.g0,{t:a.f0}); borra(a.g0,a.g1,a.g2,4); passo('copia',a.k0,{t:a.g0}); borra(a.k0,a.k1,a.k2,5); passo('soma',a.b,{b1:a.e2,b2:a.f2,b3:a.g2,b4:a.k2});
-  passo('cena',null,{t:NIVEIS[Q]>2?a.i4:a.i2,alt:a.h2,lz:a.l,dr:a.l.dir,bl:a.b},u=>{ gl.uniform1f(u.esc,esc); gl.uniform1f(u.escuro,joga?1:0) });
+  passo('cena',null,{t:NIVEIS[Q]>2?a.i4:a.i2,alt:a.h2,lz:a.l,dr:a.l.dir,bl:a.b},u=>{ gl.uniform1f(u.esc,esc); gl.uniform1f(u.escuro,joga?1:0);
+    gl.uniform2f(u.fun,est.bx/W,est.by/H); gl.uniform2f(u.hdes,est.hx/W,est.hy/H); gl.uniform4f(u.hcx,(est.fx-est.hx)/W,(est.fy-est.hy+10)/H,est.vivo?36/W:-1,26/H) });
 }
 
 // ------------------------------------------------ placar e textos, em letra lisa
 const cor=(i,a=1)=>`rgba(${[0,1,2].map(k=>Math.round(cores[i*3+k]*255))},${a})`;
 const LETRA='"Roboto Condensed","sans-serif-condensed","Liberation Sans Narrow","Arial Narrow",sans-serif';
+const TIRA=18; // altura da tira do placar, em pontos do jogo
 function escreve(s,x,y,t,c,al='left',esp=0){ ctx.font=`700 ${t}px ${LETRA}`; ctx.textAlign=al; ctx.textBaseline='alphabetic'; ctx.letterSpacing=esp+'px'; ctx.fillStyle='rgba(0,0,0,.85)'; ctx.fillText(s,x+.5,y+.6); ctx.fillStyle=c; ctx.fillText(s,x,y) }
 function faixa(x,y,w,h){ ctx.beginPath(); ctx.moveTo(x,y);ctx.lineTo(x+w,y);ctx.lineTo(x+w-4,y+h);ctx.lineTo(x,y+h);ctx.closePath(); ctx.fillStyle='rgba(6,9,13,.75)'; ctx.fill(); ctx.strokeStyle=cor(12,.55); ctx.lineWidth=.35; ctx.stroke() }
+// O placar fica numa tira pequena no alto e so redesenha o pedaco que mudou: atirar gasta energia a toda hora.
+// A folha dos textos cobre a tela toda; sem texto ela some, e a placa de video nao precisa mistura-la.
+function pedaco(i,sinal,x,w,f){
+  if(barraAntes[i]===sinal)return; barraAntes[i]=sinal; const t=ctx; ctx=cb; ctx.save(); ctx.setTransform(barra.width/W,0,0,barra.width/W,0,0);
+  ctx.beginPath(); ctx.rect(x,0,w,TIRA); ctx.clip(); ctx.clearRect(x,0,w,TIRA); f(); ctx.restore(); ctx=t;
+}
+function mostra(el,sim){ const v=sim?'block':'none'; if(el.style.display!==v)el.style.display=v }
 function interfaceHD(){
-  const e=est, joga=e.modo===3||e.modo===4, pisca=joga&&e.vida<3&&(quadro%20<10);
-  let v=ui.width+'|'+cores[15]+cores[36]+cores[27]; if(joga)v+=`|${e.vida},${pisca},${e.arma},${e.energia},${e.vidas},${e.pontos},${e.chefe},${e.troca}`; for(const t of textos)v+='|'+t;
-  if(v===uiAntes)return; uiAntes=v; ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,ui.width,ui.height); ctx.setTransform(ui.width/W,0,0,ui.height/H,0,0);
+  const e=est, joga=e.modo===3||e.modo===4, pisca=joga&&e.vida<3&&(quadro%20<10), pal=cores[15]+cores[36]+cores[27];
+  mostra(barra,joga);
   if(joga){
-    faixa(4,3,64,9); escreve('VIDA',7,9.3,5,'#bec4cc');
-    for(let i=0;i<8;i++){ const x=21+i*5.3; ctx.beginPath(); ctx.moveTo(x+1,4.8);ctx.lineTo(x+5,4.8);ctx.lineTo(x+4,10.2);ctx.lineTo(x,10.2);ctx.closePath(); ctx.fillStyle=i<e.vida?(pisca?'#7c1a20':'#d63e2e'):'#1e222c'; ctx.fill(); if(i<e.vida){ctx.fillStyle='#ff965a';ctx.fillRect(x+1,4.8,4,.9)} }
-    faixa(70,3,62,9); escreve(['PULSO','DISPERSOR','PERFURANTE'][e.arma-1]||'',73,9.3,5,e.troca?'#fff':'#7cb8e8'); ctx.fillStyle='#1e222c'; ctx.fillRect(104,6.2,22,2.6); ctx.fillStyle='#f8d870'; ctx.fillRect(104,6.2,22*e.energia/28,2.6);
-    escreve(String(e.pontos).padStart(6,'0'),235,9.3,6,'#f4f4f4','right'); escreve('x'+e.vidas+(e.vidas===1?' vida':' vidas'),235,15.6,4.4,'#aab0ba','right');
-    if(e.chefe<255){ ctx.fillStyle='rgba(0,0,0,.75)'; ctx.fillRect(66,127,108,4); ctx.fillStyle='#d63e2e'; ctx.fillRect(66.6,127.6,106.8*Math.max(0,e.chefe-0)/200,2.8); escreve('ESCAVADEIRA K-9',120,125.4,4.6,'#e6e6eb','center') }
+    pedaco(0,`${e.vida},${pisca},${pal}`,0,69,()=>{ faixa(4,3,64,9); escreve('VIDA',7,9.3,5,'#bec4cc');
+      for(let i=0;i<8;i++){ const x=21+i*5.3; ctx.beginPath(); ctx.moveTo(x+1,4.8);ctx.lineTo(x+5,4.8);ctx.lineTo(x+4,10.2);ctx.lineTo(x,10.2);ctx.closePath(); ctx.fillStyle=i<e.vida?(pisca?'#7c1a20':'#d63e2e'):'#1e222c'; ctx.fill(); if(i<e.vida){ctx.fillStyle='#ff965a';ctx.fillRect(x+1,4.8,4,.9)} } });
+    pedaco(1,`${e.arma},${e.energia},${e.troca},${pal}`,69,65,()=>{ faixa(70,3,62,9); escreve(['PULSO','DISPERSOR','PERFURANTE'][e.arma-1]||'',73,9.3,5,e.troca?'#fff':'#7cb8e8'); ctx.fillStyle='#1e222c'; ctx.fillRect(104,6.2,22,2.6); ctx.fillStyle='#f8d870'; ctx.fillRect(104,6.2,22*e.energia/28,2.6) });
+    pedaco(2,e.pontos+','+e.vidas,200,40,()=>{ escreve(String(e.pontos).padStart(6,'0'),235,9.3,6,'#f4f4f4','right'); escreve('x'+e.vidas+(e.vidas===1?' vida':' vidas'),235,15.6,4.4,'#aab0ba','right') });
   }
+  const chefe=joga&&e.chefe<255; mostra(ui,chefe||textos.length>0); if(!chefe&&!textos.length)return;
+  let v=ui.width+'|'+pal; if(chefe)v+='|'+e.chefe; for(const t of textos)v+='|'+t;
+  if(v===uiAntes)return; uiAntes=v; ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,ui.width,ui.height); ctx.setTransform(ui.width/W,0,0,ui.height/H,0,0);
+  if(chefe){ ctx.fillStyle='rgba(0,0,0,.75)'; ctx.fillRect(66,127,108,4); ctx.fillStyle='#d63e2e'; ctx.fillRect(66.6,127.6,106.8*e.chefe/200,2.8); escreve('ESCAVADEIRA K-9',120,125.4,4.6,'#e6e6eb','center') }
   for(const [k,s,x,y,c,z] of textos){
     if(k===14){ ctx.font=`700 6px ${LETRA}`; const l=ctx.measureText(s).width+12; ctx.fillStyle='rgba(0,0,0,.75)'; ctx.fillRect(120-l/2,34,l,11); escreve(s,120,41.8,6,cor(9),'center') }
     else if(k===13){ const l=s.length*6*z, t=7.6*z; ctx.font=`700 ${t}px ${LETRA}`; ctx.textAlign='left'; ctx.textBaseline='alphabetic'; ctx.letterSpacing='0px'; const f=Math.min(1.25,l/ctx.measureText(s).width);
@@ -225,7 +246,7 @@ function desenha(m){ quadro=m[8]|m[9]<<8|m[10]<<16; monta(m); pinta(); interface
 // se ve como quadro pulado. Aqui a tela marca o compasso e o motor recebe um relogio que anda sempre 1/60 s.
 const PASSO=1000/60, CURTO=16, agoraReal=performance.now.bind(performance), pedeTela=window.requestAnimationFrame.bind(window);
 let fila=[], relogio=0, dentro=false, sobra=0, ultima=0;
-let desenhados=0,desde=0,lento=0,parado=0,medidor;
+let desenhados=0,desde=0,lento=0,parado=0,medidor,pulos=0,cansaco=0;
 function chama(ms){ const f=fila; fila=[]; relogio+=ms; dentro=true; try{for(const g of f)g(relogio)}finally{dentro=false} }
 const lido=()=>{ const h=memoria(); return ram<0||!h?-1:h[ram+8]|h[ram+9]<<8|h[ram+10]<<16 };
 function umPasso(){ // um passo do jogo, nem mais nem menos: o relogio anda um pouco menos que 1/60 s e completa se faltar
@@ -236,7 +257,7 @@ function compasso(t){
   if(d>1500){d=PASSO;sobra=0;desde=0}                                 // voltou de uma pausa
   const n=Math.round(d/(PASSO/2)); if(n&&Math.abs(d-n*PASSO/2)<1.6)d=n*PASSO/2; // 60 e 120 Hz: encaixa certinho
   sobra=Math.min(sobra+d,PASSO*4); let k=0; while(sobra>=PASSO-.01&&k<3){sobra-=PASSO;umPasso();k++}
-  if(k)volta(t);
+  if(k>1)pulos+=k-1; if(k)volta(t);
 }
 function liga(){
   relogio=agoraReal(); performance.now=()=>dentro?relogio:agoraReal();
@@ -248,14 +269,19 @@ function volta(agora){
   const m=h.subarray(ram,ram+0x18000), q=m[8]|m[9]<<8|m[10]<<16;
   if(q===quadro){ if(++parado>90){parado=0;ram=-1} return } parado=0; desenha(m);
   // conta os quadros mostrados a cada segundo e meio; se faltam muitos, baixa a resolucao da cena
-  if(!desde){desde=agora;desenhados=0;return} desenhados++; const d=agora-desde; if(d<1500)return;
-  const qps=desenhados*1000/d; desde=agora; desenhados=0;
+  if(!desde){desde=agora;desenhados=pulos=0;return} desenhados++; const d=agora-desde; if(d<1500)return;
+  const qps=desenhados*1000/d, pl=pulos; desde=agora; desenhados=pulos=0;
   if(qps<54){ if(++lento>1||qps<30){ lento=0; if(Q<NIVEIS.length-1)qualidade(Q+1) } } else lento=0;
-  if(medidor)medidor.textContent=Math.round(qps)+' qps · HD '+(NIVEIS.length-Q);
-  console.log(`HD qps=${Math.round(qps)} nivel=${NIVEIS.length-Q} setor=${est.setor} x=${est.x} vida=${est.vida}`); // o teste do APK le esta linha
+  // quase 60, mas pulando sempre: troca um pouco de nitidez por folga, uma vez so
+  cansaco=pl?cansaco+1:Math.max(0,cansaco-1); if(cansaco>4&&Q===0){cansaco=0;qualidade(1)}
+  if(medidor)medidor.textContent=Math.round(qps)+' qps · '+pl+(pl===1?' pulo':' pulos')+' · HD '+(NIVEIS.length-Q);
+  console.log(`HD qps=${Math.round(qps)} pulos=${pl} nivel=${NIVEIS.length-Q} setor=${est.setor} x=${est.x} vida=${est.vida}`); // o teste do APK le esta linha
 }
-function tamanho(){ const r=ui.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,1440/Math.max(1,r.width)); ui.width=Math.max(1,Math.round(r.width*d)); ui.height=Math.max(1,Math.round(r.height*d)); uiAntes='' }
+function tamanho(){ const r=gl.canvas.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,1440/Math.max(1,r.width)), w=Math.max(1,Math.round(r.width*d));
+  ui.width=w; ui.height=Math.max(1,Math.round(r.height*d)); barra.width=w; barra.height=Math.max(1,Math.round(w*TIRA/W));
+  barra.style.cssText+=`;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.width*TIRA/W}px`; uiAntes=''; barraAntes=[] }
 function inicia(cena,textosEl,med){
+  barra=document.createElement('canvas'); barra.style.cssText='position:fixed;pointer-events:none;display:none'; textosEl.after(barra); cb=barra.getContext('2d');
   gl=cena.getContext('webgl2',{alpha:false,antialias:false,depth:false,powerPreference:'high-performance'}); if(!gl)return false;
   ui=textosEl; ctx=ui.getContext('2d'); medidor=med; cria(); qualidade(0); tamanho(); addEventListener('resize',tamanho);
   cena.addEventListener('webglcontextlost',e=>e.preventDefault()); cena.addEventListener('webglcontextrestored',()=>{alvo={};cria();qualidade(Q)});

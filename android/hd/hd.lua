@@ -1,7 +1,7 @@
 -- VERSAO HD: em vez de pintar a tela do TIC-80, o jogo anota os comandos de desenho na memoria de video.
 -- O app (web/hd.js) le essa lista a cada quadro e desenha em alta resolucao, com relevo, luz e brilho.
 do
-local N,M,E,Y,B,nl=448,false,1,0,0,0 -- posicao na lista, mudo, brilha, atras do cenario, sprite que brilha, luzes
+local N,M,E,Y,B,nl=448,false,1,0,0,0 -- posicao na lista, mudo, brilha, camada (1 = atras do cenario, 2 = heroi), sprite que brilha, luzes
 local function w(v) v=v//1 poke(N,v&255) poke(N+1,v>>8&255) N=N+2 end
 local function op(k,c,x,y,z,q,e) if M or N>16200 then return end poke(N,k|(e or E)<<4|Y<<5) poke(N+1,c//1&255) N=N+2 w(x) if y then w(y) end if z then w(z) end if q then w(q) end end
 function map(a,b,c,d,x,y,k) op(1,k and 1 or 0,a|b<<8,c|d<<8,x,y) end
@@ -31,6 +31,7 @@ local ms0=ms function ms(n,x,y,f) B=n:sub(1,4)=="boom" and 1 or 0 ms0(n,x,y,f) B
 local function quiet(t,k) local f=t[k] t[k]=function(...) local e=E E=0 f(...) E=e end end
 for _,k in ipairs{"turret","press","jet","item","lamp"} do quiet(D,k) end quiet(_G,"cables")
 local fan=D.fan D.fan=function(...) E=0 Y=1 fan(...) E=1 Y=0 end
+local dp=drawplayer function drawplayer() Y=2 dp() Y=0 end
 local hud0=hud function hud() M=true hud0() M=false if MSG and (MSG[2]%8>1 or MSG[2]<80) then text(14,MSG[1],0,0,9,1) end end
 -- luzes: tipo (0 lampada, 1 comum), posicao na tela, alcance, cor, forca
 local function lt(t,x,y,r,a,b,c,i) if nl>=32 or x<-r or x>240+r or y<-r or y>136+r then return end
@@ -69,6 +70,10 @@ function draw()
  for i,v in ipairs{MODE[mode],P and P.hp or 0,WP or 1,EN or 0,max(0,lives or 0),score and score&255 or 0,score and score>>8&255 or 0,score and score>>16&255 or 0,b,LN or 1,P and P.wm and 1 or 0,pp and 1 or 0,pp and P.f or 0} do poke(15+i,v//1) end
  N=32 w(pp and P.x+5-floor(CX) or 0) w(pp and (P.dk and P.y+P.h-15 or P.y+P.h-19)-floor(CY) or 0)
  w(P and P.x or 0)
+ -- sobras da camera, do heroi e do fundo em 1/256 de pixel: o app desliza as camadas sem degraus
+ local function fr8(v) return v*256//1 end local a,b,c,d,e,f=0,0,0,0,0,0
+ if pl then local cx,cy=floor(CX),floor(CY) a=CX-cx b=CY-cy e=CX*.4-floor(cx*.4) f=CY*.4+EO-floor(cy*.4+EO) if pp then c=P.x-floor(P.x) if not P.gr then d=P.y+P.h-floor(P.y+P.h) end end end
+ w(fr8(a)) w(fr8(b)) w(fr8(c)) w(fr8(d)) w(fr8(e)) w(fr8(f))
  for i=1,8 do poke(i-1,MG[i]) end
 end
 end

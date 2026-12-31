@@ -42,8 +42,8 @@ android {
         applicationId 'com.gonzagabrothers.subsolo9.hd' // instala ao lado do original
         minSdk 26
         targetSdk 35
-        versionCode 2
-        versionName 'HD 0.2'
+        versionCode 3
+        versionName 'HD 0.3'
     }
     sourceSets.main {
         manifest.srcFile 'AndroidManifest.xml'

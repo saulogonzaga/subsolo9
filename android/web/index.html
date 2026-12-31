@@ -11,6 +11,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;touch-action:no
 /* o motor roda escondido: quem aparece e o desenho em alta resolucao */
 #canvas{position:fixed;left:0;top:0;width:240px;height:136px;opacity:0;outline:0;pointer-events:none}
 #cena,#textos{position:fixed;inset:0;margin:auto;width:min(100vw,176.47vh);height:min(100vh,56.67vw);display:block}
+#cena{clip-path:inset(0 .42% .74% 0)} /* a beirada que o deslize fino da camera descobre */
 #medidor{position:fixed;left:50%;bottom:2px;transform:translateX(-50%);z-index:1;font:10px monospace;color:rgba(255,255,255,.4)}
 #toque{position:fixed;inset:0;z-index:2;touch-action:none;font:700 calc(var(--u)*3.2)/1.15 monospace;color:#f4d35e}
 #toque.oculto .peca{visibility:hidden}
